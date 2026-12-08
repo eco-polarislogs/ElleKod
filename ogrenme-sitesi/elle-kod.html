@@ -1,0 +1,1702 @@
+<title>Elle Kod Patikası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a winding lesson path on the left, a study sidebar on the right; a lesson takes over the page with a mini VS Code / terminal and a chunky feedback bar at the bottom. */
+:root {
+  --bg: #eef1f7; --surface: #ffffff; --surface-2: #f5f7fb; --ink: #141b2b; --muted: #5a6478; --line: #d9dfea;
+  --accent: #ff6b1a; --accent-deep: #d4520a; --accent-soft: #ffe8d9; --accent-ink: #ffffff;
+  --ok: #1e9e57; --ok-deep: #157a42; --ok-soft: #dcf5e6; --bad: #d93a5b; --bad-deep: #a92643; --bad-soft: #fde3e9;
+  --node-off: #c9d1df; --node-off-deep: #a9b3c6;
+  --ed-bg: #1e1f26; --ed-side: #17181e; --ed-bar: #2a2b33; --ed-fg: #d7dae3; --ed-dim: #7d8394; --ed-ghost: #5f6576;
+  --ed-cur: #262833; --ed-line: #33353f; --ed-acc: #4f8cff; --ed-ok: #4cc38a; --ed-bad: #ff6b86; --ed-warn: #e0b341;
+  --lap-bezel: #2b2f3a; --lap-base1: #d5d9e2; --lap-base2: #aab1bf; --lap-notch: #9aa1b0;
+  --f-display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f131c; --surface: #171c28; --surface-2: #1d2333; --ink: #e7ebf3; --muted: #9aa4b8; --line: #2a3245;
+  --accent: #ff7a33; --accent-deep: #c4530f; --accent-soft: #3a2418; --accent-ink: #1a0d05;
+  --ok: #3ccf7d; --ok-deep: #1f8a50; --ok-soft: #14301f; --bad: #ff6b86; --bad-deep: #b83a55; --bad-soft: #3a1a22;
+  --node-off: #36405a; --node-off-deep: #262e42; color-scheme: dark;
+  --lap-bezel: #3a4150; --lap-base1: #5a6273; --lap-base2: #3c4352; --lap-notch: #2c3240;
+} }
+:root[data-theme="dark"] {
+  --bg: #0f131c; --surface: #171c28; --surface-2: #1d2333; --ink: #e7ebf3; --muted: #9aa4b8; --line: #2a3245;
+  --accent: #ff7a33; --accent-deep: #c4530f; --accent-soft: #3a2418; --accent-ink: #1a0d05;
+  --ok: #3ccf7d; --ok-deep: #1f8a50; --ok-soft: #14301f; --bad: #ff6b86; --bad-deep: #b83a55; --bad-soft: #3a1a22;
+  --node-off: #36405a; --node-off-deep: #262e42; color-scheme: dark;
+  --lap-bezel: #3a4150; --lap-base1: #5a6273; --lap-base2: #3c4352; --lap-notch: #2c3240;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 40px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+a { color: var(--accent-deep); }
+:root:not([data-theme="light"]) a { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+code, kbd { font-family: var(--f-mono); font-size: .88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
+
+/* header */
+.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 700; font-size: 24px; letter-spacing: -.01em; background: none; border: 0; padding: 0; }
+.brand .mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--f-mono); font-size: 15px; font-weight: 600; box-shadow: 0 3px 0 var(--accent-deep); }
+.stats { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; }
+.stat { display: flex; align-items: center; gap: 6px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stat svg { width: 22px; height: 22px; }
+.stat.streak { color: var(--accent); }
+.stat.xp { color: var(--ok); }
+
+/* path */
+.home { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
+.unit { margin-bottom: 30px; }
+.unit-head { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; }
+.unit-head .tag { font-family: var(--f-display); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); font-weight: 600; }
+:root:not([data-theme="light"]) .unit-head .tag { color: var(--accent); }
+.unit-head p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.unit-head .count { margin-left: auto; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nodes { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-block: 24px 4px; }
+.node { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; padding: 0; transform: translateX(calc(var(--o) * 1px)); max-width: 220px; }
+.node .disc { width: 70px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--node-off); box-shadow: 0 6px 0 var(--node-off-deep); font-family: var(--f-display); font-weight: 700; font-size: 20px; color: var(--muted); transition: transform .12s; }
+.node:hover .disc { transform: translateY(-2px); }
+.node:active .disc { transform: translateY(4px); box-shadow: 0 2px 0 var(--node-off-deep); }
+.node.done .disc { background: var(--ok); box-shadow: 0 6px 0 var(--ok-deep); color: #fff; }
+.node.cur .disc { background: var(--accent); box-shadow: 0 6px 0 var(--accent-deep); color: var(--accent-ink); outline: 4px solid var(--accent-soft); outline-offset: 5px; }
+.node .disc svg { width: 28px; height: 28px; }
+.node .lbl { font-weight: 800; font-size: 14px; text-align: center; line-height: 1.25; margin-top: 6px; }
+.node .sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+.node.cur .start { font-family: var(--f-display); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; background: var(--surface); border: 2px solid var(--accent); color: var(--accent-deep); padding: 1px 10px; border-radius: 99px; margin-bottom: 2px; }
+:root:not([data-theme="light"]) .node.cur .start { color: var(--accent); }
+
+/* sidebar */
+.side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.card h3 { font-size: 18px; margin-bottom: 8px; }
+.card p, .card li { font-size: 14.5px; color: var(--muted); }
+.card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.card .ink { color: var(--ink); }
+.repo { display: grid; gap: 2px; padding-block: 8px; border-top: 1px solid var(--line); }
+.repo:first-of-type { border-top: 0; padding-top: 0; }
+.repo a { font-family: var(--f-mono); font-size: 13px; font-weight: 600; word-break: break-all; }
+.repo span { font-size: 13.5px; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; font-weight: 700; border: 2px solid var(--line); border-radius: 99px; padding: 3px 11px; text-decoration: none; color: var(--ink) !important; background: var(--surface-2); }
+.chip:hover { border-color: var(--accent); }
+
+/* lesson */
+.lesson { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; min-height: calc(100vh - 100px); }
+.ltop { display: flex; align-items: center; gap: 14px; padding-block: 6px 18px; }
+.iconbtn { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: 22px; line-height: 1; color: var(--muted); flex: none; }
+.bar { flex: 1; height: 16px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ok); border-radius: 99px; transition: width .3s; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); }
+.hearts { display: flex; gap: 3px; flex: none; }
+.hearts svg { width: 22px; height: 22px; }
+.hearts .on { color: var(--bad); }
+.hearts .off { color: var(--node-off); }
+.lbody { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--f-display); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lbody h2 { font-size: clamp(22px, 3.4vw, 30px); }
+.intro { color: var(--muted); max-width: 70ch; margin: 0; }
+.intro b, .intro code { color: var(--ink); }
+
+.www { display: grid; grid-template-columns: 96px minmax(0,1fr); border: 2px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.www > div { padding: 12px 16px; border-top: 2px solid var(--line); }
+.www > div:nth-child(-n+2) { border-top: 0; }
+.www .k { font-family: var(--f-display); font-weight: 600; background: var(--surface-2); color: var(--accent-deep); }
+:root:not([data-theme="light"]) .www .k { color: var(--accent); }
+.www .v { min-width: 0; }
+.prose { max-width: 70ch; }
+.prose p { margin: 0 0 10px; }
+.prose ol, .prose ul { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 4px; }
+
+.init { border: 2px solid var(--line); border-radius: 16px; background: var(--surface); padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.init .f { display: grid; gap: 3px; }
+.init .f span { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 800; }
+.init .f b { font-family: var(--f-mono); font-size: 14px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); padding: 5px 9px; border-radius: 8px; }
+.init .f.wide { grid-column: 1 / -1; }
+.init .deps { display: flex; gap: 8px; flex-wrap: wrap; }
+.init .deps b { background: var(--ok-soft); border-color: var(--ok); }
+
+/* quiz */
+.q { font-weight: 800; font-size: 19px; max-width: 70ch; margin: 0; }
+.opts { display: grid; gap: 10px; }
+.opt { text-align: left; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; background: var(--surface); padding: 12px 16px; font-weight: 700; display: flex; gap: 12px; align-items: flex-start; }
+.opt .n { flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); }
+.opt:hover { background: var(--surface-2); }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.sel .n { border-color: var(--accent); color: var(--accent-deep); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt:disabled { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+.opt code { font-weight: 600; }
+
+/* VS Code mock */
+.vsc { border-radius: 12px; overflow: hidden; background: var(--ed-bg); color: var(--ed-fg); font-family: var(--f-mono); font-size: 13.5px; box-shadow: 0 10px 30px rgba(10,15,30,.18); border: 1px solid #000; }
+.vsc-title { display: flex; align-items: center; gap: 10px; background: var(--ed-bar); color: var(--ed-dim); font-family: var(--f-body); font-size: 12.5px; padding: 6px 12px; }
+.vsc-title .t { flex: 1; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vsc-title .logo { width: 16px; height: 16px; border-radius: 3px; background: var(--ed-acc); }
+.vsc-body { display: grid; grid-template-columns: 44px 210px minmax(0,1fr); }
+.act { background: var(--ed-side); display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 12px; border-right: 1px solid var(--ed-line); }
+.act i { width: 20px; height: 20px; border: 2px solid var(--ed-dim); border-radius: 4px; opacity: .6; }
+.act i:first-child { border-color: var(--ed-fg); opacity: 1; }
+.exp { background: var(--ed-side); border-right: 1px solid var(--ed-line); padding: 8px 0; font-size: 12.5px; min-width: 0; }
+.exp .h { font-family: var(--f-body); font-size: 11px; letter-spacing: .08em; color: var(--ed-dim); padding: 0 12px 6px; font-weight: 800; }
+.exp div.it { padding: 2px 8px 2px calc(10px + var(--d) * 12px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ed-dim); }
+.exp div.it.dir::before { content: "▾ "; }
+.exp div.it.on { background: #37373d; color: var(--ed-fg); }
+.exp div.it.new { color: var(--ed-ok); }
+.ed { min-width: 0; display: flex; flex-direction: column; }
+.tabs { display: flex; background: var(--ed-side); border-bottom: 1px solid var(--ed-line); overflow-x: auto; }
+.tab { padding: 7px 14px; background: var(--ed-bg); border-top: 2px solid var(--ed-acc); white-space: nowrap; font-size: 12.5px; }
+.crumb { padding: 4px 14px; color: var(--ed-dim); font-size: 12px; white-space: nowrap; overflow-x: auto; border-bottom: 1px solid var(--ed-line); }
+.ghostbar { display: flex; align-items: center; gap: 6px; padding: 6px 12px; font-family: var(--f-body); font-size: 12px; color: var(--ed-dim); border-bottom: 1px solid var(--ed-line); flex-wrap: wrap; }
+.ghostbar button { background: transparent; border: 1px solid var(--ed-line); color: var(--ed-dim); border-radius: 6px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
+.ghostbar button.on { background: var(--ed-acc); border-color: var(--ed-acc); color: #fff; }
+.lines { padding: 8px 0 12px; overflow-x: auto; }
+.ln { display: grid; grid-template-columns: 46px minmax(0,1fr); align-items: start; min-height: 24px; }
+.ln .g { text-align: right; padding-right: 14px; color: var(--ed-dim); user-select: none; line-height: 24px; font-size: 12.5px; position: relative; }
+.ln.ok .g { color: var(--ed-ok); }
+.ln.bad .g { color: var(--ed-bad); }
+.ln.bad .g::after { content: ""; position: absolute; right: 4px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--ed-bad); }
+.lc { padding-left: calc(var(--ind) * 4ch); min-width: 0; padding-right: 12px; }
+.li { width: 100%; background: transparent; border: 0; outline: 0; color: var(--ed-fg); font: inherit; line-height: 24px; padding: 0 4px; border-radius: 3px; caret-color: var(--ed-acc); }
+.li::placeholder { color: var(--ed-ghost); opacity: 1; }
+.mode-desc .li::placeholder { font-style: italic; }
+.li:focus { background: var(--ed-cur); }
+.ln.bad .li { text-decoration: underline wavy var(--ed-bad); text-underline-offset: 4px; }
+.sqp { margin: 2px 4px 6px; padding: 6px 10px; border-left: 3px solid var(--ed-bad); background: rgba(255,107,134,.08); border-radius: 0 6px 6px 0; font-size: 12.5px; }
+.sqp .code { white-space: pre-wrap; word-break: break-all; color: var(--ed-fg); }
+.sqp .msg { font-family: var(--f-body); font-size: 13.5px; color: #f3c9d2; margin-top: 3px; }
+.sq { text-decoration: underline wavy var(--ed-bad); text-underline-offset: 4px; text-decoration-thickness: 1.5px; background: rgba(255,107,134,.16); }
+.panel { border-top: 1px solid var(--ed-line); }
+.panel .ph { display: flex; gap: 18px; padding: 6px 14px; font-family: var(--f-body); font-size: 11.5px; letter-spacing: .06em; color: var(--ed-dim); font-weight: 800; }
+.panel .ph span.on { color: var(--ed-fg); border-bottom: 1px solid var(--ed-fg); }
+.panel .ph .cnt { display: inline-block; min-width: 18px; text-align: center; background: var(--ed-line); color: var(--ed-fg); border-radius: 99px; padding: 0 5px; margin-left: 4px; }
+.probs { padding: 4px 0 10px; font-family: var(--f-body); font-size: 13.5px; max-height: 190px; overflow-y: auto; }
+.probs button { display: flex; gap: 8px; width: 100%; text-align: left; background: none; border: 0; padding: 3px 14px; color: var(--ed-fg); }
+.probs button:hover { background: var(--ed-cur); }
+.probs .dot { color: var(--ed-bad); flex: none; }
+.probs .where { color: var(--ed-dim); flex: none; font-family: var(--f-mono); font-size: 12px; padding-top: 2px; }
+.probs .none { color: var(--ed-dim); padding: 3px 14px; }
+
+/* terminal */
+.term-body { padding: 10px 14px 14px; min-height: 180px; max-height: 380px; overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.term-body .row { white-space: pre-wrap; word-break: break-word; }
+.term-body .ps { color: var(--ed-ok); }
+.term-body .out { color: var(--ed-fg); }
+.term-body .err { color: var(--ed-bad); }
+.term-body .coach { font-family: var(--f-body); font-size: 13.5px; color: #ffe0a8; border-left: 3px solid var(--ed-warn); padding: 4px 10px; margin: 4px 0 8px; background: rgba(224,179,65,.08); border-radius: 0 6px 6px 0; }
+.term-body .coach b { color: var(--ed-warn); }
+.prompt { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+.prompt .ps { flex: none; max-width: 100%; word-break: break-all; }
+.prompt input { flex: 1; min-width: 160px; background: transparent; border: 0; outline: 0; color: var(--ed-fg); font: inherit; caret-color: var(--ed-acc); padding: 0; }
+.prompt input::placeholder { color: var(--ed-ghost); }
+.cmdlist { display: flex; flex-wrap: wrap; gap: 8px; }
+.cmdlist span { font-family: var(--f-mono); font-size: 12.5px; padding: 3px 10px; border-radius: 99px; border: 2px solid var(--line); color: var(--muted); background: var(--surface); }
+.cmdlist span.done { border-color: var(--ok); color: var(--ok); }
+.cmdlist span.cur { border-color: var(--accent); color: var(--ink); }
+
+/* hint + footer */
+.hintbox { border: 2px dashed var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; margin-top: 16px; }
+.hintbox .ht { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-weight: 800; margin-bottom: 4px; }
+.tier { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; padding: 1px 8px; border-radius: 99px; border: 2px solid var(--line); color: var(--muted); background: var(--surface); }
+.tier.on { border-color: var(--accent); color: var(--ink); }
+.hintbox pre { margin: 6px 0 0; font-family: var(--f-mono); font-size: 13.5px; white-space: pre-wrap; word-break: break-word; background: var(--surface); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); }
+.fb { position: sticky; bottom: 0; margin-top: 22px; border-top: 2px solid var(--line); background: var(--bg); padding-block: 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; z-index: 5; }
+.fb.ok { background: var(--ok-soft); border-color: var(--ok); }
+.fb.bad { background: var(--bad-soft); border-color: var(--bad); }
+.fb .msg { flex: 1; min-width: 220px; }
+.fb .msg h3 { font-size: 21px; }
+.fb.ok .msg h3 { color: var(--ok); }
+.fb.bad .msg h3 { color: var(--bad); }
+.fb .msg p { margin: 2px 0 0; font-size: 15px; max-width: 75ch; }
+.btn { border: 0; border-radius: 14px; padding: 12px 26px; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 0 var(--accent-deep); transition: transform .08s; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-deep); }
+.btn.g { background: var(--ok); color: #fff; box-shadow: 0 4px 0 var(--ok-deep); }
+.btn.r { background: var(--bad); color: #fff; box-shadow: 0 4px 0 var(--bad-deep); }
+.btn.ghost { background: var(--surface); color: var(--muted); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); }
+.btn:disabled { background: var(--node-off); color: var(--muted); box-shadow: 0 4px 0 var(--node-off-deep); cursor: not-allowed; }
+.fb .right { margin-left: auto; display: flex; gap: 10px; }
+
+/* done + overlay */
+.done-wrap { max-width: 720px; margin: 20px auto 0; display: grid; gap: 18px; }
+.done-wrap h2 { font-size: clamp(28px, 5vw, 40px); color: var(--ok); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.tile { border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); text-align: center; }
+.tile .h { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; padding: 4px; color: #fff; }
+.tile .v { font-family: var(--f-display); font-size: 28px; font-weight: 700; padding: 8px; font-variant-numeric: tabular-nums; }
+.vs-task { border: 2px solid var(--accent); background: var(--accent-soft); border-radius: 16px; padding: 14px 18px; }
+.vs-task h3 { font-size: 18px; margin-bottom: 4px; }
+.vs-task p { margin: 0; }
+.row-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.overlay { position: fixed; inset: 0; background: rgba(8,10,18,.55); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.overlay .card { max-width: 420px; text-align: center; display: grid; gap: 12px; }
+
+/* real-world steps */
+.tasks { display: grid; gap: 10px; }
+.task { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; background: var(--surface); padding: 12px 16px; cursor: pointer; }
+.task input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ok); flex: none; cursor: pointer; }
+.task:has(input:checked) { border-color: var(--ok); background: var(--ok-soft); }
+.task span { min-width: 0; }
+.paste { width: 100%; min-height: 200px; resize: vertical; background: var(--ed-bg); color: var(--ed-fg); border: 1px solid #000; border-radius: 12px; padding: 12px 14px; font-family: var(--f-mono); font-size: 13px; line-height: 1.5; }
+.paste::placeholder { color: var(--ed-ghost); }
+.checks { display: grid; gap: 8px; }
+.chk { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+.chk .ic { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; background: var(--node-off); }
+.chk .ic svg { width: 15px; height: 15px; }
+.chk.ok { border-color: var(--ok); } .chk.ok .ic { background: var(--ok); }
+.chk.bad { border-color: var(--bad); background: var(--bad-soft); } .chk.bad .ic { background: var(--bad); }
+.chk.warn { border-color: var(--accent); background: var(--accent-soft); } .chk.warn .ic { background: var(--accent); }
+.chk div div { font-size: 14.5px; margin-top: 2px; }
+.pick { display: inline-flex; align-self: flex-start; }
+.pick input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.pick:focus-within .btn { outline: 3px solid var(--accent); outline-offset: 2px; }
+.small { font-size: 13.5px; color: var(--muted); margin: 0; max-width: 70ch; }
+.ro { display: block; white-space: pre; line-height: 24px; padding: 0 4px; min-height: 24px; }
+.ln.bad .ro { text-decoration: underline wavy var(--ed-bad); text-underline-offset: 4px; }
+.ln.miss .g { color: var(--ed-bad); }
+.probs .pr { display: flex; gap: 8px; padding: 3px 14px; color: var(--ed-fg); }
+
+/* lesson + laptop layout */
+.lesson.wide { max-width: 1260px; }
+.lgrid { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; flex: 1; }
+.lesson.wide .lgrid { grid-template-columns: minmax(0,1fr) 310px; }
+.lgrid > .lbody { min-width: 0; }
+.lap-wrap { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); align-self: start; padding-inline: 14px; }
+.laptop .screen { background: var(--lap-bezel); padding: 14px 9px 9px; border-radius: 14px 14px 4px 4px; position: relative; box-shadow: 0 12px 28px rgba(10,15,30,.18); }
+.laptop .cam { position: absolute; top: 5px; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: var(--lap-notch); transform: translateX(-50%); }
+.laptop .kb { height: 14px; margin: 0 -14px; background: linear-gradient(var(--lap-base1), var(--lap-base2)); border-radius: 2px 2px 12px 12px; position: relative; }
+.laptop .kb::before { content: ""; position: absolute; left: 50%; top: 0; width: 64px; height: 5px; transform: translateX(-50%); background: var(--lap-notch); border-radius: 0 0 6px 6px; }
+.lap { background: var(--ed-bg); color: var(--ed-fg); font-family: var(--f-body); font-size: 13px; padding: 10px 12px; min-height: 300px; max-height: 64vh; overflow: auto; display: grid; gap: 6px; align-content: start; border-radius: 3px; }
+.lap .lh { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: var(--ed-dim); margin-top: 4px; }
+.lap .lpath { font-family: var(--f-mono); font-size: 11.5px; color: var(--ed-dim); word-break: break-all; }
+.lap .lpath b { color: var(--ed-ok); font-weight: 600; }
+.lap .lmap { font-family: var(--f-mono); font-size: 10.5px; line-height: 1.6; max-height: 230px; overflow: auto; position: relative; background: var(--ed-side); border-radius: 6px; padding: 6px 4px; }
+.lap .lr { padding-left: calc(var(--ind, 0) * 2ch + 4px); white-space: pre; overflow: hidden; text-overflow: ellipsis; color: var(--ed-ghost); border-radius: 3px; min-height: 1.6em; }
+.lap .lr.ok { color: var(--ed-ok); }
+.lap .lr.cur { background: rgba(79,140,255,.2); color: var(--ed-fg); box-shadow: inset 2px 0 0 var(--ed-acc); }
+.lap .lr .bar { display: inline-block; height: .7em; background: var(--ed-line); border-radius: 3px; vertical-align: middle; max-width: 100%; }
+.lap .lwhat pre { margin: 0; font-family: var(--f-mono); font-size: 13px; white-space: pre-wrap; word-break: break-word; background: var(--ed-cur); padding: 8px; border-radius: 6px; color: var(--ed-fg); border-left: 3px solid var(--ed-acc); }
+.lap .lwhat p { margin: 0; }
+.lap .lwhat code, .lap .lwhy kbd { background: var(--ed-cur); border-color: var(--ed-line); color: var(--ed-fg); }
+.lap .lwhy { color: #c8cdd8; font-size: 13px; }
+.lap .lk { font-family: var(--f-mono); font-size: 12px; padding-left: calc(var(--d) * 10px); color: var(--ed-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lap .lk.miss { color: var(--ed-warn); }
+.lap .lk.miss::after { content: "  ← oluştur"; font-family: var(--f-body); font-size: 11px; }
+.lap-cap { font-size: 12.5px; color: var(--muted); text-align: center; margin: 14px 0 0; }
+
+/* levels, mastery, roadmap */
+.level { margin-bottom: 34px; }
+.lv-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.lv-badge { font-family: var(--f-display); font-weight: 700; font-size: 18px; padding: 6px 16px; border-radius: 12px; background: var(--ink); color: var(--bg); flex: none; }
+.lv-head b { font-size: 16px; }
+.pips { display: flex; gap: 4px; }
+.pips i { width: 9px; height: 9px; border-radius: 50%; background: var(--node-off); display: block; }
+.pips i.on { background: var(--accent); }
+.node.lock { cursor: default; }
+.node.lock .disc { opacity: .7; }
+.node.lock .disc svg { width: 22px; height: 22px; }
+.node.lock:hover .disc { transform: none; }
+.unit.soon .unit-head { border-style: dashed; }
+.unit .repos { margin-top: 14px; }
+
+/* create workspace */
+.vsc-body.ws { grid-template-columns: 44px 290px minmax(0,1fr); min-height: 330px; }
+.exp2 { background: var(--ed-side); border-right: 1px solid var(--ed-line); padding: 6px 0 10px; font-size: 13px; min-width: 0; overflow-x: auto; }
+.exp2 .h2 { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 8px 6px 12px; font-family: var(--f-body); font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--ed-dim); flex-wrap: wrap; }
+.exp2 .tools { display: flex; gap: 4px; }
+.exp2 .tools button { background: transparent; border: 1px solid var(--ed-line); color: var(--ed-fg); border-radius: 5px; font-size: 11.5px; padding: 2px 8px; font-weight: 700; }
+.exp2 .tools button:hover { border-color: var(--ed-acc); }
+.it2 { display: flex; align-items: center; gap: 5px; padding: 2px 8px 2px calc(8px + var(--d) * 14px); cursor: pointer; color: var(--ed-fg); white-space: nowrap; min-height: 24px; border: 1px solid transparent; }
+.it2:hover { background: #2a2d2e; }
+.it2.on { background: #37373d; border-color: var(--ed-acc); }
+.it2 .chev { width: 10px; color: var(--ed-dim); font-size: 10px; flex: none; }
+.it2 .ico { flex: none; } .it2 .ico svg { width: 14px; height: 14px; display: block; }
+.it2.dir .ico { color: #dcb67a; } .it2.file .ico { color: var(--ed-dim); }
+.it2 .nm { overflow: hidden; text-overflow: ellipsis; }
+.it2.new .nm { color: var(--ed-ok); }
+.it2.bad .nm { color: var(--ed-bad); text-decoration: underline wavy var(--ed-bad); text-underline-offset: 3px; }
+.it2 .del { margin-left: auto; background: var(--ed-bad); color: #fff; border: 0; border-radius: 4px; font-size: 11px; padding: 1px 8px; font-weight: 800; }
+.newrow input { flex: 1; min-width: 80px; background: #3c3c3c; border: 1px solid var(--ed-acc); color: var(--ed-fg); font: inherit; padding: 1px 4px; outline: 0; }
+.newrow input::placeholder { color: var(--ed-ghost); }
+.cinfo { padding: 14px 16px; font-family: var(--f-body); font-size: 14px; color: var(--ed-fg); display: grid; gap: 8px; align-content: start; }
+.cinfo .lbl { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--ed-dim); text-transform: uppercase; }
+.cinfo code { background: var(--ed-cur); border-color: var(--ed-line); color: var(--ed-fg); word-break: break-all; }
+.cinfo p, .cinfo ul { margin: 0; }
+.cinfo ul { padding-left: 18px; color: var(--ed-dim); display: grid; gap: 3px; }
+.cmsg { border-left: 3px solid var(--ed-line); padding: 6px 10px; border-radius: 0 6px 6px 0; }
+.cmsg.ok { border-color: var(--ed-ok); background: rgba(76,195,138,.1); }
+.cmsg.bad { border-color: var(--ed-bad); background: rgba(255,107,134,.1); color: #f3c9d2; }
+
+/* tour */
+.tour-grid { display: grid; grid-template-columns: 48px 210px minmax(0,1fr); }
+.hs { display: flex; flex-direction: column; gap: 2px; background: transparent; border: 0; color: var(--ed-fg); font: inherit; text-align: left; position: relative; padding: 8px; cursor: pointer; min-width: 0; }
+.hs::after { content: attr(data-n); position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font: 800 12px/22px var(--f-body); text-align: center; box-shadow: 0 0 0 3px rgba(255,122,51,.3); }
+.hs.seen::after { background: var(--ed-ok); box-shadow: none; }
+.hs:hover, .hs.cur { outline: 2px solid var(--accent); outline-offset: -2px; background: rgba(255,122,51,.08); }
+.ta { background: var(--ed-side); align-items: center; gap: 14px; padding-top: 12px; border-right: 1px solid var(--ed-line); }
+.ta::after { top: auto; bottom: 8px; right: auto; left: 13px; }
+.ta .ai { width: 20px; height: 20px; border: 2px solid var(--ed-dim); border-radius: 4px; display: block; flex: none; }
+.ta .ai:first-child { border-color: var(--ed-fg); }
+.te { background: var(--ed-side); border-right: 1px solid var(--ed-line); font-size: 12.5px; padding-right: 34px; }
+.tl { display: block; padding-left: calc(var(--d, 0) * 10px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ed-dim); max-width: 100%; }
+.tl.h { font-family: var(--f-body); font-weight: 800; font-size: 11px; letter-spacing: .08em; margin-bottom: 4px; }
+.tl.on { color: var(--ed-fg); background: #37373d; }
+.tour-main { display: flex; flex-direction: column; min-width: 0; }
+.tt { background: var(--ed-side); border-bottom: 1px solid var(--ed-line); font-size: 12.5px; padding-right: 36px; }
+.tabx { display: inline-block; align-self: flex-start; background: var(--ed-bg); border-top: 2px solid var(--ed-acc); padding: 4px 10px; }
+.crumbx { color: var(--ed-dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tc { flex: 1; min-height: 170px; padding-right: 36px; }
+.cl { display: block; white-space: pre; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.cl i { display: inline-block; width: 2.5ch; color: var(--ed-dim); font-style: normal; margin-right: 1.5ch; text-align: right; }
+.tc u { text-decoration: underline wavy var(--ed-bad); text-underline-offset: 4px; }
+.tour-panel { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ed-line); }
+.tour-panel .hs + .hs { border-left: 1px solid var(--ed-line); }
+.tour-panel .hs { padding-right: 36px; }
+.ph2 { font-family: var(--f-body); font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--ed-dim); }
+.tp .cl, .tm .cl { white-space: normal; word-break: break-word; font-size: 12.5px; }
+.tp .cl { color: var(--ed-bad); }
+.tm b { color: var(--ed-ok); font-weight: 400; }
+.ts { flex-direction: row; gap: 18px; width: 100%; background: var(--ed-acc); color: #fff; font-family: var(--f-body); font-size: 12px; padding: 4px 40px 4px 12px; flex-wrap: wrap; }
+.ts::after { top: 1px; }
+#tourinfo .card { border-color: var(--accent); }
+
+@media (max-width: 1020px) {
+  .lesson.wide .lgrid { grid-template-columns: minmax(0,1fr); }
+  .lap-wrap { position: static; max-width: 460px; width: 100%; margin: 0 auto; }
+  .lap { min-height: 0; max-height: 50vh; }
+}
+@media (max-width: 900px) {
+  .vsc-body.ws { grid-template-columns: minmax(0,1fr); }
+  .exp2 { border-right: 0; border-bottom: 1px solid var(--ed-line); }
+}
+@media (max-width: 640px) {
+  .tour-grid { grid-template-columns: minmax(0,1fr); }
+  .ta { flex-direction: row; padding: 10px 40px 10px 10px; border-right: 0; border-bottom: 1px solid var(--ed-line); }
+  .ta::after { top: 9px; bottom: auto; right: 6px; left: auto; }
+  .te { border-right: 0; }
+  .tour-panel { grid-template-columns: minmax(0,1fr); }
+  .tour-panel .hs + .hs { border-left: 0; border-top: 1px solid var(--ed-line); }
+}
+@media (max-width: 900px) {
+  .home { grid-template-columns: minmax(0,1fr); }
+  .side { position: static; }
+  .vsc-body { grid-template-columns: minmax(0,1fr); }
+  .act, .exp { display: none; }
+}
+@media (max-width: 520px) {
+  .www { grid-template-columns: minmax(0,1fr); }
+  .www .k { border-top: 2px solid var(--line); padding-bottom: 2px; }
+  .www > div:nth-child(2) { border-top: 0; }
+  .www .v { border-top: 0 !important; }
+  .tiles { grid-template-columns: minmax(0,1fr); }
+  .fb .right { width: 100%; }
+  .fb .right .btn { flex: 1; }
+  .node { max-width: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <button class="brand" data-act="home" aria-label="Ana sayfa"><span class="mark">{ }</span>Elle Kod</button>
+    <div class="stats" id="stats"></div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const L = (c, d, i = 0, x = {}) => ({ c, d, i, ...x });
+const ROOT = 'C:\\Users\\solma\\OneDrive\\Desktop\\ElleKodYazmayiOgren';
+const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+const BTK = 'https://www.btkakademi.gov.tr';
+const BE = ROOT + '\\backend', MO = ROOT + '\\mobile';
+const INFO = (title, where, what, why, body) => ({ type: 'info', title, where, what, why, body });
+const CODE = (lang, path, intro, lines, x = {}) => ({ type: 'code', lang, title: path.split('/').pop(), path: path.split('/'), intro, lines, ...x });
+const Q = (q, opts, hint) => ({ type: 'quiz', q, hint, options: opts.map(([t, why, ok]) => ({ t, why, ok: !!ok })) });
+const TERM = (intro, cwd, cmds) => ({ type: 'terminal', intro, cwd, cmds });
+const CMD = (ghost, d, re, out, x = {}) => ({ ghost, d, ok: [{ re, out, err: x.err, note: x.note, cd: x.cd }], m: x.m || [] });
+const PASTE = (title, intro, need, errs, okMsg, hint) => ({ type: 'paste', title, intro, ph: 'Çıktıyı buraya yapıştır…', need, errs, okMsg, hint });
+const TASK = (title, intro, items, hint) => ({ type: 'task', once: true, title, intro, items, hint });
+const LES = (id, title, o, steps) => ({ id, title, ghost: o.ghost || 'code', vs: o.vs, study: o.study || [], file: o.file, steps });
+const EB = q => ['Enes Bayram: ' + q, yt('Enes Bayram ' + q)];
+const ED = q => ['Engin Demiroğ: ' + q, yt('Engin Demiroğ ' + q)];
+const SDT = q => ['Sadık Turan: ' + q, yt('Sadık Turan ' + q)];
+const BTKL = q => ['BTK Akademi: ' + q, BTK];
+const REPO = (n, why) => [n, 'https://github.com/' + n, why];
+</script>
+<script src="u-junior.js"></script>
+<script src="u-mid.js"></script>
+<script src="u-senior.js"></script>
+<script>
+
+/* ---------- Ders içerikleri ---------- */
+const HEALTH_LINES = [
+  L('package com.ellekod.bankapi.controller;', 'paket adı: dosyanın klasör yolu, noktalarla', 0, { h: 'Dosya src/main/java altındaki com/ellekod/bankapi/controller klasöründe. Paket adı bu yolun noktalı hâli.', m: [
+    [/^Package/, 'Java anahtar kelimeleri küçük harfle yazılır: package.'],
+    [/\//, 'Paket adında / değil . kullanılır: com.ellekod.bankapi.controller'],
+    [/bank-api/, 'Paket adında tire (-) olamaz. Initializr, bank-api adını bankapi paketine çevirdi.'],
+    [/^package com\.ellekod\.bankapi;?$/, 'Bu ana paket. Dosya controller klasöründe olduğu için sonuna .controller eklenmeli.']] }),
+  null,
+  L('import org.springframework.web.bind.annotation.GetMapping;', 'GetMapping anotasyonunu içeri al', 0, { h: 'Kullanacağın anotasyonlar Spring Web içinde: org.springframework.web.bind.annotation paketi.', m: [
+    [/^Import/, 'import küçük harfle yazılır.'], [/annotations/, 'Paket adı tekil: annotation (sonunda s yok).']] }),
+  L('import org.springframework.web.bind.annotation.RestController;', 'RestController anotasyonunu içeri al', 0, { h: 'Bir önceki satırla aynı paket, sadece sınıf adı farklı.', m: [
+    [/^Import/, 'import küçük harfle yazılır.'], [/annotations/, 'Paket adı tekil: annotation (sonunda s yok).']] }),
+  null,
+  L('@RestController', 'sınıfı REST controller olarak işaretle', 0, { h: 'Bu anotasyon @Controller + @ResponseBody demek: metodun döndürdüğü değer doğrudan HTTP cevabına yazılır.', m: [
+    [/^RestController/, 'Anotasyonlar @ işaretiyle başlar.'],
+    [/^@Controller$/, '@Controller tek başına bir HTML şablonu arar ve "OK" adında şablon bulamaz. Doğrudan veri döndürmek için @RestController kullan.'],
+    [/;$/, 'Anotasyonun sonuna ; konmaz. Altındaki sınıfa ya da metoda yapışır.']] }),
+  L('public class HealthController {', 'sınıf tanımı: adı dosya adıyla birebir aynı', 0, { h: 'public bir sınıfın adı dosya adıyla birebir aynı olmak zorunda: HealthController.java', m: [
+    [/\bClass\b/, 'class küçük harfle yazılır.'],
+    [/class (healthController|Healthcontroller|healthcontroller)/, 'Sınıf adı dosya adıyla birebir aynı olmalı: HealthController (PascalCase).'],
+    [/HealthController\s*\(/, 'Sınıf tanımında parantez olmaz. Parantez metotlara aittir.']] }),
+  null,
+  L('@GetMapping("/api/health")', 'GET /api/health isteğini bu metoda bağla', 1, { h: 'Anotasyon, hangi adresi dinlediğini parantez içinde String olarak alır.', alts: ['@GetMapping(value = "/api/health")', '@GetMapping(path = "/api/health")'], m: [
+    [/'/, "Java'da String çift tırnakla yazılır. Tek tırnak yalnızca tek karakter (char) içindir."],
+    [/\(\s*"api/, 'Adres / ile başlamalı: "/api/health".'],
+    [/@PostMapping/, 'Tarayıcının adres çubuğu GET isteği atar. Okuma işlemleri için @GetMapping.'],
+    [/@RequestMapping/, '@RequestMapping de çalışır ama tüm HTTP metotlarını yakalar. Sadece GET için @GetMapping daha net.']] }),
+  L('public String health() {', 'String döndüren, parametresiz metot', 1, { h: 'Sıra: erişim belirleyici, dönüş tipi, metot adı, parametre parantezi, blok açılışı.', m: [
+    [/\bstring\b/, 'String bir sınıftır ve büyük S ile yazılır.'],
+    [/\bvoid\b/, 'void hiçbir şey döndürmez. Bu metot "OK" yazısını döndürecek, dönüş tipi String olmalı.'],
+    [/health\s*\{/, 'Metot adından sonra parametre parantezi gelir: health()']] }),
+  L('return "OK";', '"OK" yazısını döndür', 2, { h: 'return, metottan değer döndürür. Değer bir String, yani çift tırnak içinde.', m: [
+    [/^return OK;?$/, 'Tırnaksız OK, Java için bir değişken adıdır ve öyle bir değişken yok. Yazı (String) için çift tırnak kullan.'],
+    [/print/, 'System.out.println konsola yazar, HTTP cevabına değil. Değeri döndürmek için return.']] }),
+  L('}', 'metodu kapat', 1),
+  L('}', 'sınıfı kapat', 0),
+];
+const HEALTH_TREE = [['bank-api', 0, 'dir'], ['src/main/java', 1, 'dir'], ['com/ellekod/bankapi', 2, 'dir'], ['controller', 3, 'dir'], ['HealthController.java', 4, 'on new'], ['BankApiApplication.java', 3], ['src/main/resources', 1, 'dir'], ['application.properties', 2], ['mvnw', 1], ['pom.xml', 1]];
+
+const COURSE = [
+ { id: 'u1', level: 'Junior', tag: 'Ünite 1', title: 'Backend temelleri', sub: 'Kurulum, proje iskeleti ve ilk endpoint', lessons: [
+  { id: 'l-vscode', title: 'VS Code turu', ghost: 'code',
+    vs: 'Gerçek VS Code\'u aç ve turdaki yedi bölgeyi kendi ekranında bul. Ctrl+` ile terminali, Ctrl+Shift+X ile eklentileri açıp kapat.',
+    study: [['VS Code başlangıç', yt('VS Code nasıl kullanılır başlangıç Türkçe')], ['Enes Bayram: VS Code', yt('Enes Bayram VS Code kurulum eklentiler')]],
+    steps: [
+    { type: 'tour' },
+    { type: 'quiz', q: 'Terminali açıp kapatan kısayol hangisi?', options: [
+      { t: '<kbd>Ctrl</kbd>+<kbd>`</kbd> (Esc tuşunun altındaki tırnak)', ok: true, why: 'Doğru. Aynı kısayol terminali gizler de. Yeni terminal için panelin sağındaki + düğmesi.' },
+      { t: '<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>', why: 'Bu Extensions panelini açar.' },
+      { t: '<kbd>Ctrl</kbd>+<kbd>S</kbd>', why: 'Bu dosyayı kaydeder.' },
+      { t: '<kbd>Ctrl</kbd>+<kbd>P</kbd>', why: 'Bu adıyla dosya açar (Quick Open). Çok işine yarayacak ama terminal değil.' }] },
+    { type: 'quiz', q: 'Sekmede dosya adının yanında <b>●</b> işareti var. Ne anlama gelir?', options: [
+      { t: 'Dosyada kaydedilmemiş değişiklik var', ok: true, why: 'Doğru. Ctrl+S ile kaydedince kaybolur. Kaydetmediğin kod derlenmez ve çalışan uygulamaya yansımaz.' },
+      { t: 'Dosyada hata var', why: 'Hatalar dosya adının kırmızı olması ve yanında hata sayısıyla gösterilir.' },
+      { t: 'Dosya silinmiş', why: 'Silinen dosyanın sekmesinde ad üstü çizili görünür.' },
+      { t: 'Dosya GitHub\'a gönderilmiş', why: 'Git durumu Explorer\'daki harflerle (M, U) gösterilir, sekmedeki ● ile değil.' }] },
+    { type: 'quiz', q: 'Kodu değiştirdin ama tarayıcıda hâlâ eski cevabı görüyorsun. İlk neye bakarsın?', options: [
+      { t: 'Dosyayı kaydettim mi (sekmede ● var mı)?', ok: true, why: 'Doğru. En sık sebep budur. Sonra uygulamanın yeniden başlayıp başlamadığına bakılır.' },
+      { t: 'Bilgisayarı yeniden başlatırım', why: 'Gereksiz. Önce kaydet, sonra uygulamayı yeniden başlat.' },
+      { t: 'Projeyi silip yeniden oluştururum', why: 'Çok büyük bir adım. Sorun büyük ihtimalle kaydedilmemiş dosya.' },
+      { t: 'VS Code eklentilerini kaldırırım', why: 'Eklentiler çalışan uygulamayı etkilemez.' }] },
+  ] },
+  { id: 'l-tools', title: 'Araçlar hazır mı?', ghost: 'code',
+    vs: 'VS Code terminalinde aynı üç komutu gerçekten çalıştır ve çıktıları buradakilerle karşılaştır.',
+    study: [['Enes Bayram: Java kurulumu', yt('Enes Bayram Java JDK kurulumu')], ['VS Code Java eklentileri', yt('VS Code Extension Pack for Java Spring Boot kurulum')]],
+    steps: [
+    { type: 'info', title: 'Önce terminal', where: 'VS Code menüsünde <b>Terminal → New Terminal</b> (kısayol <kbd>Ctrl</kbd>+<kbd>`</kbd>)', what: 'Java, Node ve Maven sürümlerini soracaksın.', why: 'Spring Boot Java ile, React Native (Expo) Node ile çalışır. Bir hata aldığında ilk soru hep şudur: hangi sürüm kurulu?',
+      body: '<p>Bu sitedeki terminal bir benzetim. Komutu yazıp <kbd>Enter</kbd>\'a bas. Soluk yazı, ne yazacağını gösterir. Aynı komutları sonra kendi terminalinde de çalıştır.</p>' },
+    { type: 'terminal', intro: 'Sırayla üç komutu yaz. Her biri bir programın sürümünü sorar.', cwd: ROOT, cmds: [
+      { ghost: 'java -version', d: 'Java\'ya sürümünü sor (tek tire, tam kelime)', ok: [{ re: /^java -{1,2}version$/i, out: 'java version "26.0.1" 2026-04-21\nJava(TM) SE Runtime Environment (build 26.0.1+8-34)\nJava HotSpot(TM) 64-Bit Server VM (build 26.0.1+8-34, mixed mode, sharing)' }],
+        m: [[/^java -v$/i, 'Java\'da -v kısaltması yok. Tam kelime yaz: -version'], [/^java version/i, 'Seçenekler tire ile başlar: java -version'], [/^javac/i, 'javac derleyicidir. Çalışma ortamının sürümü için java -version.']] },
+      { ghost: 'node -v', d: 'Node\'a sürümünü sor (kısa hâli)', ok: [{ re: /^node (-v|--version)$/i, out: 'v24.15.0' }], m: [[/^node -version$/i, 'Node\'da tek tireli -version yok. Kısa: -v, uzun: --version.'], [/^npm/i, 'npm paket yöneticisi. Node\'un kendisini sor: node -v']] },
+      { ghost: 'mvn -v', d: 'Maven\'a sürümünü sor', ok: [{ re: /^mvn (-v|--version|-version)$/i, err: "mvn : The term 'mvn' is not recognized as the name of a cmdlet, function, script file, or operable program.", note: 'Beklenen buydu. Bilgisayarında Maven kurulu değil. Bu bir sorun mu? Sonraki soruda göreceğiz.' }] },
+    ] },
+    { type: 'quiz', q: 'mvn komutu tanınmadı. Spring Boot projesini yine de nasıl çalıştıracaksın?', hint: 'Spring Initializr projeyi indirirken içine küçük bir çalıştırıcı dosya koyar.', options: [
+      { t: 'Projeyle birlikte gelen Maven Wrapper ile: <code>.\\mvnw</code>', ok: true, why: 'Doğru. mvnw (Maven Wrapper) projenin doğru Maven sürümünü kendisi indirir. Global kurulum gerekmez ve takımdaki herkes aynı sürümü kullanır.' },
+      { t: 'Java\'yı silip yeniden kurarak', why: 'Java sorunsuz çalışıyor, sürümünü gördün. Eksik olan Maven, ve onun için de kurulum şart değil.' },
+      { t: 'React Native CLI ile', why: 'React Native CLI mobil uygulamayı çalıştırır. Java projesini derleyemez.' },
+      { t: 'Önce Gradle kurmak zorundayım', why: 'Gradle başka bir derleme aracı. Projeyi Maven ile oluşturacağız ve wrapper zaten geliyor.' }] },
+    { type: 'quiz', q: 'VS Code\'da Java ve Spring Boot yazmak için hangi eklentileri kurmalısın?', options: [
+      { t: '<b>Extension Pack for Java</b> ve <b>Spring Boot Extension Pack</b>', ok: true, why: 'Doğru. İlki Java dil desteğini (hata altı çizme, otomatik import, çalıştırma), ikincisi Spring\'e özel desteği getirir. Kırmızı altı çizgileri buradan göreceksin.' },
+      { t: 'Sadece Prettier', why: 'Prettier biçimlendirici. Java\'yı anlamaz, hata göstermez.' },
+      { t: 'Live Server', why: 'Live Server statik HTML sayfaları için. Spring Boot kendi sunucusunu (Tomcat) getirir.' },
+      { t: 'Hiçbiri, VS Code Java\'yı kendiliğinden anlar', why: 'VS Code çıplak hâliyle Java\'yı düz metin gibi görür. Eklenti olmadan hata altı çizme yok.' }] },
+    { type: 'task', once: true, title: 'Şimdi gerçekte', intro: 'Bunları kendi bilgisayarında yap, yaptıkça işaretle.', items: [
+      'VS Code\'u <code>ElleKodYazmayiOgren</code> klasöründe açtım (<b>File → Open Folder</b>)',
+      'Terminal açtım (<kbd>Ctrl</kbd>+<kbd>`</kbd>) ve <code>java -version</code> ile <code>node -v</code> çalıştı',
+      'Extensions panelinden (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) <b>Extension Pack for Java</b> eklentisini kurdum',
+      'Aynı yerden <b>Spring Boot Extension Pack</b> eklentisini kurdum'] },
+  ] },
+  { id: 'l-init', title: 'Spring Initializr ile iskelet', ghost: 'code',
+    vs: 'Backend projen kurulu ve çalışıyor. Yarın VS Code\'u açınca uygulamayı bakmadan tekrar başlatmayı dene.',
+    study: [['Enes Bayram: Spring Boot proje oluşturma', yt('Enes Bayram Spring Boot proje oluşturma Initializr')], ['BTK Akademi: Spring Boot', BTK]],
+    steps: [
+    { type: 'info', title: 'Proje iskeletini araçla üret', where: 'Tarayıcıda <a href="https://start.spring.io" target="_blank" rel="noopener">start.spring.io</a>', what: 'Aşağıdaki ayarlarla <b>GENERATE</b>\'e bas, zip\'i <code>ElleKodYazmayiOgren/backend</code> klasörüne aç.', why: 'pom.xml ve klasör iskeletini şirkette de araçlar üretir. Senin elle yazacağın şey iş mantığı: controller, service, model.', mock: 'init' },
+    { type: 'quiz', q: 'Group <code>com.ellekod</code>, Artifact <code>bank-api</code>. Projenin ana Java paketi ne olur?', options: [
+      { t: '<code>com.ellekod.bankapi</code>', ok: true, why: 'Doğru. Java paket adlarında tire olamaz, Initializr bank-api adını bankapi yapar. Bütün sınıfların bu paketin altında olacak.' },
+      { t: '<code>com.ellekod.bank-api</code>', why: 'Java paket adında tire (-) geçersizdir. Derleyici bunu eksi işareti sanır.' },
+      { t: '<code>bank-api.com.ellekod</code>', why: 'Paket adı ters alan adı düzeniyle başlar: önce com, sonra şirket, sonra proje.' },
+      { t: '<code>com.bankapi</code>', why: 'Group kısmı (com.ellekod) kaybolmaz. Paket = group + artifact.' }] },
+    { type: 'quiz', q: 'Bağımlılıklardan <b>Spring Web</b> sana ne kazandırır?', options: [
+      { t: 'REST controller yazma ve gömülü Tomcat sunucusu', ok: true, why: 'Doğru. @RestController, @GetMapping gibi anotasyonlar ve 8080 portunda çalışan sunucu bu bağımlılıktan gelir.' },
+      { t: 'Veritabanı bağlantısı', why: 'Veritabanı için Spring Data JPA ve bir sürücü (H2, PostgreSQL) gerekir. Onları sonraki ünitelerde ekleyeceğiz.' },
+      { t: 'Mobil ekran bileşenleri', why: 'Mobil ekranlar React Native tarafında. Spring Boot yalnızca API sunar.' },
+      { t: 'Kodun her kaydedişte yeniden başlaması', why: 'Bu Spring Boot DevTools\'un işi.' }] },
+    { type: 'quiz', q: 'Java sınıflarını hangi klasöre yazacaksın?', options: [
+      { t: '<code>src/main/java</code>', ok: true, why: 'Doğru. Maven bu klasörü kaynak kod olarak derler.' },
+      { t: '<code>src/main/resources</code>', why: 'resources ayar dosyaları içindir (application.properties gibi). Buraya konan .java dosyası derlenmez.' },
+      { t: '<code>src/test/java</code>', why: 'Burası testlerin yeri. Uygulama kodu main altında durur.' },
+      { t: '<code>target</code>', why: 'target derleme çıktısıdır, her derlemede yeniden oluşur. Elle dokunulmaz.' }] },
+    { type: 'task', once: true, title: 'Projeyi gerçekten oluştur', intro: 'Bu adımları kendi bilgisayarında yap, yaptıkça işaretle. Sonraki adımda site klasörünü okuyup kontrol edecek.', items: [
+      'VS Code\'da <b>Extension Pack for Java</b> ve <b>Spring Boot Extension Pack</b> kurulu',
+      '<a href="https://start.spring.io" target="_blank" rel="noopener">start.spring.io</a>\'da bu dersin ilk adımındaki ayarları seçtim, <b>GENERATE</b>\'e bastım ve <code>bank-api.zip</code> indi',
+      '<code>ElleKodYazmayiOgren</code> içinde <code>backend</code> adında bir klasör oluşturdum',
+      'Zip\'i açtım ve içindekileri <code>backend</code>\'e koydum. Dikkat: zip\'in içinden bir <code>bank-api</code> klasörü daha çıkar. <code>pom.xml</code> doğrudan <code>backend\\pom.xml</code> yolunda olmalı.'],
+      hint: 'Windows\'ta zip\'e sağ tıkla → Tümünü ayıkla. Açılan bank-api klasörünün İÇİNE gir, oradaki her şeyi seç (Ctrl+A) ve backend klasörüne taşı.' },
+    { type: 'folder', mode: 'project', once: true, title: 'Klasörünü kontrol edelim', intro: 'Aşağıdaki düğmeyle <code>ElleKodYazmayiOgren\\backend</code> klasörünü seç. Site pom.xml\'in yerini, paket adını ve bağımlılıkları kontrol edecek.',
+      hint: 'Düğmeye basınca açılan pencerede backend klasörüne tıkla ve "Yükle" / "Upload" de. Tarayıcı öyle sorsa da dosyalar hiçbir yere gönderilmez, sadece bu sayfada okunur.' },
+    { type: 'terminal', intro: 'Önce burada komutları bir kez dene. Sonraki adımda aynısını gerçek terminalinde yapacaksın.', cwd: ROOT, cmds: [
+      { ghost: 'cd backend', d: 'backend klasörüne gir', ok: [{ re: /^cd \.?[\\/]?backend[\\/]?$/i, cd: ROOT + '\\backend' }], m: [[/^cd$/i, 'cd tek başına bir yere götürmez. Hangi klasöre gireceğini yaz: cd backend']] },
+      { ghost: '.\\mvnw spring-boot:run', d: 'Maven Wrapper ile uygulamayı başlat', ok: [{ re: /^(\.[\\/])?mvnw(\.cmd)? spring-boot:run$/i, need: /^\.[\\/]/, out: '[INFO] Scanning for projects...\n[INFO] Building bank-api 0.0.1-SNAPSHOT\n[INFO] --- spring-boot:run (default-cli) @ bank-api ---\n... o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)\n... o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path \'/\'\n... c.ellekod.bankapi.BankApiApplication     : Started BankApiApplication in 2.1 seconds', note: 'İlk çalıştırmada mvnw, Maven\'ı ve bağımlılıkları indirir. Gerçekte birkaç dakika sürebilir.' }],
+        m: [[/^mvnw/i, 'PowerShell, bulunduğun klasördeki bir dosyayı başında .\\ olmadan çalıştırmaz. Güvenlik önlemi: yanlışlıkla klasördeki bir programı çalıştırma diye.'], [/^mvn /i, 'mvn kurulu değil, az önce gördün. Wrapper\'ı kullan: .\\mvnw'], [/spring-boot run|springboot:run|spring-boot-run/i, 'Hedefin adı iki nokta üst üste ile yazılır: spring-boot:run']] },
+    ] },
+    { type: 'paste', once: true, title: 'Gerçekten çalıştır', intro: 'VS Code terminalinde <code>backend</code> klasörüne gir ve uygulamayı az önceki komutla başlat. <code>Started BankApiApplication</code> satırı görününce terminaldeki çıktıyı seç (<kbd>Ctrl</kbd>+<kbd>A</kbd> çalışmazsa fareyle), kopyala ve buraya yapıştır. Hata alırsan hatayı yapıştır, ne olduğunu açıklarım.',
+      ph: 'Terminal çıktısını buraya yapıştır…', hint: 'Komutlar: önce cd backend, sonra .\\mvnw spring-boot:run. İlk çalıştırmada indirme birkaç dakika sürebilir.',
+      need: [[/Tomcat started on port.{0,3}8080/i, 'Tomcat 8080 portunda başladı'], [/Started BankApiApplication/i, 'BankApiApplication başladı']],
+      errs: [
+        [/running scripts is disabled|betiklerin çalıştırılması devre dışı/i, 'PowerShell betik çalıştırmayı engelliyor. Bunun yerine .\\mvnw.cmd spring-boot:run yaz.'],
+        [/is not recognized|tanınmıyor/i, 'PowerShell komutu tanımadı. İki şeye bak: backend klasöründe misin (cd backend)? Komutun başında .\\ var mı?'],
+        [/JAVA_HOME/i, 'JAVA_HOME ayarlı değil ya da yanlış klasörü gösteriyor. mvnw, Java\'yı bu ortam değişkeniyle bulur. Windows aramasına "sistem ortam değişkenleri" yaz, JAVA_HOME\'u JDK klasörüne ayarla (ör. C:\\Program Files\\Java\\jdk-26), sonra VS Code\'u kapatıp aç.'],
+        [/already in use|Port 8080 was already/i, '8080 portu dolu. Büyük ihtimalle uygulama başka bir terminalde zaten çalışıyor. O terminalde Ctrl+C ile durdur ya da çöp kutusu simgesiyle kapat.'],
+        [/release version \d+ not supported|invalid target release|Unsupported class file major version/i, 'pom.xml\'deki Java sürümü ile kurulu JDK uyuşmuyor. Initializr\'da Java 21 seçtiğinden emin ol.'],
+        [/Could not (transfer|resolve)|UnknownHost|Unknown host/i, 'Maven bağımlılıkları indiremedi. İnternet bağlantını kontrol et. Şirket ağındaysan proxy engelliyor olabilir.'],
+        [/BUILD FAILURE/i, 'Maven derlemesi başarısız oldu. Çıktıda [ERROR] ile başlayan ilk satır asıl sebebi söyler. Onu oku. Dosya adı ve satır numarası yazıyorsa o satıra git.']],
+      okMsg: 'Spring Boot uygulaman kendi bilgisayarında çalışıyor. Şimdi terminalde Ctrl+C ile durdurabilirsin.' },
+    { type: 'quiz', q: 'Uygulama terminalde çalışıyor. Durdurmak için ne yaparsın?', options: [
+      { t: 'Terminalde <kbd>Ctrl</kbd>+<kbd>C</kbd>', ok: true, why: 'Doğru. Çalışan süreci durdurur. Terminali kapatmana gerek yok.' },
+      { t: 'VS Code\'u kapatırım', why: 'Çalışır ama gereksiz. Ctrl+C ile durdurup aynı terminalde yeniden başlatırsın.' },
+      { t: 'exit yazarım', why: 'Uygulama terminali meşgul ederken yazdığın komutlar çalışmaz. Önce Ctrl+C.' },
+      { t: 'Ctrl+Z', why: 'Ctrl+Z bazı terminallerde süreci arka plana atar, durdurmaz. 8080 portu meşgul kalır.' }] },
+  ] },
+  { id: 'l-health', title: 'İlk endpoint: HealthController', ghost: 'code',
+    vs: 'Gerçek HealthController.java dosyan kontrol edildi ve çalışıyor. Bir sonraki ders aynı dosyayı hafızandan yazdıracak.',
+    study: [['Enes Bayram: RestController ve GetMapping', yt('Enes Bayram Spring Boot RestController GetMapping')], ['BTK Akademi: Spring Boot REST API', BTK]],
+    steps: [
+    { type: 'info', title: 'Nereye, ne, neden?', where: '<code>src/main/java/com/ellekod/bankapi/controller/HealthController.java</code><br>(controller klasörünü sen oluşturacaksın)', what: '<code>GET /api/health</code> isteğine <code>"OK"</code> döndüren bir sınıf.', why: 'Bankacılık servislerinin hepsinde "sistem ayakta mı?" sorusuna cevap veren bir endpoint olur. Ayrıca en küçük Controller örneği: bir sınıf, iki anotasyon, bir metot.' },
+    { type: 'code', lang: 'java', title: 'HealthController.java', path: ['bank-api', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'controller', 'HealthController.java'], tree: HEALTH_TREE,
+      intro: 'Her satıra soluk yazıyla gösterileni yaz. <kbd>Enter</kbd> bir alt satıra geçer, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> kontrol eder. Girinti (boşluk) otomatik.', lines: HEALTH_LINES },
+    { type: 'terminal', intro: 'Uygulama ilk terminalde çalışıyor. VS Code\'da <b>+</b> ile ikinci bir terminal aç ve endpoint\'i dene.', cwd: ROOT + '\\backend', cmds: [
+      { ghost: 'curl.exe http://localhost:8080/api/health', d: 'localhost:8080/api/health adresine istek at', ok: [
+        { re: /^curl\.exe (-s )?https?:\/\/localhost:8080\/api\/health\/?$/i, out: 'OK' },
+        { re: /^(curl|invoke-webrequest|iwr) (-uri )?https?:\/\/localhost:8080\/api\/health\/?$/i, out: 'StatusCode        : 200\nStatusDescription : \nContent           : OK', note: 'Çalıştı ama PowerShell\'de curl aslında Invoke-WebRequest\'in takma adı, o yüzden çıktı kalabalık. Sade çıktı için curl.exe yaz.' }],
+        m: [[/8081|8000|3000/, 'Spring Boot varsayılan olarak 8080 portunda çalışır. Loglarda "Tomcat started on port 8080" yazıyordu.'], [/api\/healt$|api\/helth|apı/i, 'Adres, @GetMapping içine yazdığınla harfi harfine aynı olmalı: /api/health'], [/localhost\/api/i, 'Port eksik. localhost:8080 şeklinde yaz.']] },
+    ] },
+    { type: 'paste', title: 'Gerçek istek', intro: 'Uygulaman ilk terminalde çalışırken ikinci bir terminal aç ve aynı <code>curl.exe</code> komutunu gerçekten çalıştır. Çıktıyı buraya yapıştır.',
+      ph: 'curl.exe çıktısını buraya yapıştır…', hint: 'Önce ilk terminalde uygulama çalışıyor olmalı (.\\mvnw spring-boot:run). Dosyayı değiştirdikten sonra uygulamayı yeniden başlattın mı?',
+      need: [[/(^|\n)\s*OK\s*($|\n)|Content\s*:\s*OK/, 'Cevap: OK']],
+      errs: [
+        [/404|Not Found|Whitelabel/i, '404: Sunucu çalışıyor ama bu adresi tanımıyor. Ya controller com.ellekod.bankapi paketinin dışında, ya @GetMapping içindeki adres farklı, ya da dosyayı kaydettikten sonra uygulamayı yeniden başlatmadın.'],
+        [/Failed to connect|Could not connect|Unable to connect|bağlanılamıyor|Connection refused/i, 'Sunucuya bağlanılamadı. Uygulama çalışmıyor. İlk terminalde .\\mvnw spring-boot:run komutu çalışıyor mu, hata vermiş mi bak.'],
+        [/500|Internal Server Error/i, '500: Kodun çalışırken hata verdi. Uygulamanın çalıştığı terminalde kırmızı hata satırına bak.']],
+      okMsg: 'Kendi bilgisayarında, kendi yazdığın ilk endpoint cevap verdi.' },
+    { type: 'quiz', q: 'Tarayıcıda <code>localhost:8080/api/health</code> açtın ve <b>404 Not Found</b> aldın. En olası neden hangisi?', options: [
+      { t: 'HealthController, <code>com.ellekod.bankapi</code> paketinin dışında bir pakette', ok: true, why: 'Doğru. @SpringBootApplication yalnızca kendi paketini ve alt paketlerini tarar. Controller dışarıdaysa Spring onu hiç görmez ve adres yokmuş gibi 404 döner.' },
+      { t: 'Port yanlış', why: 'Port yanlış olsaydı hiçbir sunucu cevap vermezdi: "bağlantı reddedildi" hatası alırdın, 404 değil. 404, sunucunun cevap verdiğini ama bu adresi bilmediğini söyler.' },
+      { t: 'return "OK" yerine return OK yazdım', why: 'Bu bir derleme hatası. Uygulama hiç başlamazdı, 404 bile göremezdin.' },
+      { t: 'Tarayıcı önbelleği', why: 'İlk kez açtığın bir adreste önbellek suçlu olamaz.' }] },
+  ] },
+  { id: 'l-health2', title: 'Tekrar: HealthController', ghost: 'desc',
+    vs: 'VS Code\'daki dosyanı sil ve bu sefer hiç bakmadan baştan yaz. Takıldığın satırı not et.',
+    study: [['Enes Bayram: Java anotasyonlar', yt('Enes Bayram Java annotation nedir')]],
+    steps: [
+    { type: 'info', title: 'Şimdi hafızandan', where: 'Aynı dosya: <code>controller/HealthController.java</code>', what: 'Aynı kodu bu kez soluk yazıda <b>sadece açıklama</b> varken yaz.', why: 'Duolingo\'daki gibi: önce görerek, sonra hatırlayarak, en son ezbere. Hatırlamaya çalışmak, beynin bilgiyi kalıcı yapan kısmıdır.' },
+    { type: 'code', lang: 'java', title: 'HealthController.java', path: ['bank-api', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'controller', 'HealthController.java'], tree: HEALTH_TREE,
+      intro: 'Soluk yazıda artık kod değil, açıklama var. Takılırsan önce <b>İpucu</b>: 1. mantık, 2. iskelet, 3. kopya.', lines: HEALTH_LINES },
+  ] },
+ ] },
+ { id: 'u2', level: 'Junior', tag: 'Ünite 2', title: 'Hesap (Account) modeli', sub: 'Katmanlar, para tipi ve ilk JSON cevabı', lessons: [
+  { id: 'l-layers', title: 'Katmanlar: nereye ne yazılır?', ghost: 'code',
+    vs: 'VS Code\'da bankapi paketinin altına controller, service, repository, dto ve model klasörlerini oluştur. Henüz içleri boş kalsın.',
+    study: [['Enes Bayram: katmanlı mimari', yt('Enes Bayram Spring Boot katmanlı mimari controller service repository')], ['BTK Akademi: Spring Boot', BTK]],
+    steps: [
+    { type: 'info', title: 'Bir isteğin yolculuğu', where: '<code>com.ellekod.bankapi</code> altında klasörler: <code>controller</code>, <code>service</code>, <code>repository</code>, <code>dto</code>, <code>model</code>', what: 'Her katmanın tek bir işi var. Bir istek şu sırayla geçer:', why: 'Banka kodunda iş kuralı (bakiye yetersizse reddet) tek bir yerde durmalı ki test edilebilsin ve iki kez yazılmasın.',
+      body: '<ol><li><b>controller</b>: HTTP isteğini karşılar, service\'i çağırır, cevabı döner.</li><li><b>service</b>: iş kuralları. "Bakiye yetersiz mi?" burada sorulur.</li><li><b>repository</b>: veritabanından okur, yazar.</li><li><b>model</b>: veritabanındaki kaydın Java karşılığı (Account).</li><li><b>dto</b>: dışarıya giden veya dışarıdan gelen JSON\'un şekli.</li></ol><p>Not: <a href="https://github.com/spring-projects/spring-petclinic" target="_blank" rel="noopener">spring-petclinic</a> özellik bazlı paketler kullanır (<code>owner/</code> içinde Owner, OwnerController, OwnerRepository yan yana). Bu da geçerli bir düzen. Biz şirkette daha sık göreceğin katman bazlı düzenle başlıyoruz.</p>' },
+    { type: 'quiz', q: 'Mobil uygulamadan gelen <code>GET /api/accounts</code> isteğini ilk karşılayan sınıf hangi katmanda?', options: [
+      { t: 'controller', ok: true, why: 'Doğru. HTTP ile ilgili her şey (adres, metot, status code) controller\'da durur.' },
+      { t: 'service', why: 'Service HTTP\'den habersizdir. Onu controller çağırır.' },
+      { t: 'repository', why: 'Repository yalnızca veritabanıyla konuşur.' },
+      { t: 'dto', why: 'DTO bir veri taşıyıcı. Kendisi istek karşılamaz.' }] },
+    { type: 'quiz', q: '"Bakiye yetersizse para çekme reddedilsin" kuralı nereye yazılır?', options: [
+      { t: 'service', ok: true, why: 'Doğru. İş kuralları service\'tedir. Böylece aynı kural hem mobil API\'den hem başka bir yerden çağrıldığında tek yerden çalışır ve kolay test edilir.' },
+      { t: 'controller', why: 'Controller ince kalmalı: isteği al, service\'e ver, cevabı dön. Kural buraya yazılırsa başka bir giriş noktası kuralı atlayabilir.' },
+      { t: 'repository', why: 'Repository "ne kaydedilecek"e karar vermez, sadece kaydeder.' },
+      { t: 'mobil uygulama', why: 'İstemci kontrolü kullanıcı deneyimi içindir. Güvenlik kuralı her zaman sunucuda olmalı, istemci atlatılabilir.' }] },
+    { type: 'quiz', q: 'Mobil uygulamaya dönen JSON\'da IBAN\'ın sadece son 4 hanesi görünsün istiyorsun. Bu şekli hangi sınıf belirler?', options: [
+      { t: 'dto (örneğin AccountResponse)', ok: true, why: 'Doğru. Model veritabanındaki tam veriyi tutar. DTO dışarıya ne gideceğini seçer, böylece hassas alanlar sızmaz.' },
+      { t: 'model (Account)', why: 'Modeli değiştirirsen veritabanındaki IBAN da bozulur. Dışarıya giden şekil ayrı bir sınıf olmalı.' },
+      { t: 'repository', why: 'Repository veri getirir, nasıl gösterileceğine karışmaz.' },
+      { t: 'application.properties', why: 'Bu dosya ayarlar içindir (port, veritabanı adresi), veri şekli için değil.' }] },
+  ] },
+  { id: 'l-account', title: 'Account sınıfı', ghost: 'code',
+    vs: 'VS Code\'da model/Account.java dosyasını oluşturup yaz. Neden double değil BigDecimal kullandığını kendi cümlelerinle bir yorum satırı olarak ekle.',
+    study: [['Enes Bayram: Java sınıf, constructor, this', yt('Enes Bayram Java constructor this anahtar kelimesi')], ['BigDecimal neden?', yt('Java BigDecimal double para hesaplama')]],
+    steps: [
+    { type: 'info', title: 'Para için doğru tip', where: '<code>src/main/java/com/ellekod/bankapi/model/Account.java</code>', what: 'id, ownerName, iban, balance alanları olan bir sınıf, bir constructor ve getBalance().', why: '<code>0.1 + 0.2</code> double ile <code>0.30000000000000004</code> eder. Bankada kuruş kaybolamaz, bu yüzden para her zaman <code>BigDecimal</code>.' },
+    { type: 'code', lang: 'java', title: 'Account.java', path: ['bank-api', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'model', 'Account.java'],
+      tree: [['bank-api', 0, 'dir'], ['src/main/java', 1, 'dir'], ['com/ellekod/bankapi', 2, 'dir'], ['controller', 3, 'dir'], ['HealthController.java', 4], ['model', 3, 'dir'], ['Account.java', 4, 'on new'], ['BankApiApplication.java', 3], ['pom.xml', 1]],
+      intro: 'Alanlar <b>private</b>, dışarıya erişim metotla. Bu kapsülleme (encapsulation).', lines: [
+      L('package com.ellekod.bankapi.model;', 'paket: model klasörü', 0, { m: [[/controller/, 'Bu dosya model klasöründe. Paket adı klasörle aynı olmalı.']] }),
+      null,
+      L('import java.math.BigDecimal;', 'BigDecimal sınıfını içeri al (java.math paketi)', 0, { h: 'BigDecimal, java.math paketinde. String gibi otomatik gelmez.', m: [[/java\.util/, 'BigDecimal java.util\'de değil, java.math paketinde.'], [/bigdecimal|Bigdecimal/, 'Sınıf adı: BigDecimal (B ve D büyük).']] }),
+      null,
+      L('public class Account {', 'Account sınıfını aç', 0),
+      null,
+      L('private Long id;', 'id alanı, tipi Long (büyük L)', 1, { h: 'Henüz kaydedilmemiş bir hesabın id\'si yoktur (null). Bu yüzden ilkel long değil, null alabilen sarmalayıcı Long.', m: [[/\blong\b/, 'long ilkel tiptir ve null olamaz. Kaydedilmemiş hesabın id\'si null olacağı için sarmalayıcı Long kullanılır.'], [/\bint\b|Integer/, 'Banka hesap sayısı int sınırını (2,1 milyar) aşabilir. id için Long standarttır.'], [/^public/, 'Alanlar private olur. Dışarıdan doğrudan değiştirilmesin diye: kapsülleme.']] }),
+      L('private String ownerName;', 'hesap sahibinin adı', 1, { m: [[/\bstring\b/, 'String büyük S ile yazılır.'], [/owner_name|ownername|OwnerName/, 'Java\'da alan adları camelCase: ownerName.'], [/^public/, 'Alanlar private olur.']] }),
+      L('private String iban;', 'IBAN, yazı olarak', 1, { m: [[/\b(long|Long|int)\b/, 'IBAN içinde harf var (TR...) ve hesaplama yapılmaz. Sayı gibi görünen ama hesaplanmayan değerler String tutulur.'], [/^public/, 'Alanlar private olur.']] }),
+      L('private BigDecimal balance;', 'bakiye: para tipi', 1, { h: 'Bu dersin en önemli satırı. Para tipini hatırla.', m: [[/double|float/i, 'Para için double/float kullanılmaz: 0.1 + 0.2 = 0.30000000000000004. Bankalar BigDecimal kullanır.'], [/\bint\b|\blong\b/i, 'Tam sayı kuruşu tutamaz (150,75 TL). BigDecimal kullan.'], [/^public/, 'Alanlar private olur.']] }),
+      null,
+      L('public Account(Long id, String ownerName, String iban, BigDecimal balance) {', 'constructor: dört alanı da parametre olarak al', 1, { h: 'Constructor\'ın dönüş tipi yoktur ve adı sınıf adıyla aynıdır. Parametre sırası alanlarla aynı olsun.', m: [[/public void Account/, 'Constructor\'ın dönüş tipi olmaz. void yazarsan sıradan bir metot olur ve new Account(...) çalışmaz.'], [/public account\(/, 'Constructor adı sınıf adıyla birebir aynı: Account.']] }),
+      L('this.id = id;', 'parametreyi alana ata', 2, { h: 'Parametre ile alanın adı aynı. Alanı belirtmek için this. kullanılır.', m: [[/^id\s*=\s*id;?$/, 'id = id parametreyi kendine atar, alan boş kalır. Alanı this.id ile belirt.']] }),
+      L('this.ownerName = ownerName;', 'ownerName ata', 2, { m: [[/^ownerName\s*=/, 'Alanı this. ile belirt: this.ownerName']] }),
+      L('this.iban = iban;', 'iban ata', 2, { m: [[/^iban\s*=/, 'Alanı this. ile belirt: this.iban']] }),
+      L('this.balance = balance;', 'balance ata', 2, { m: [[/^balance\s*=/, 'Alanı this. ile belirt: this.balance']] }),
+      L('}', 'constructor\'ı kapat', 1),
+      null,
+      L('public BigDecimal getBalance() {', 'bakiyeyi dışarı veren getter', 1, { h: 'Getter adı: get + alan adının ilk harfi büyük. Dönüş tipi alanın tipi.', m: [[/getbalance/, 'Getter adı camelCase: getBalance. Spring JSON\'a çevirirken bu isme bakar.'], [/\bvoid\b/, 'Getter değer döndürür, void olamaz.']] }),
+      L('return balance;', 'alanı döndür', 2),
+      L('}', 'getter\'ı kapat', 1),
+      L('}', 'sınıfı kapat', 0),
+    ] },
+    { type: 'quiz', q: 'Bu dosyada <code>BigDecimal</code> için import yazdın ama <code>String</code> ve <code>Long</code> için yazmadın. Neden?', options: [
+      { t: 'String ve Long <code>java.lang</code> paketinde, bu paket otomatik import edilir', ok: true, why: 'Doğru. java.lang her Java dosyasına sessizce eklenir. Geri kalan her şey (java.math, java.util...) import ister.' },
+      { t: 'String ve Long ilkel tiplerdir', why: 'İkisi de sınıftır (büyük harfle başlarlar). İlkel olanlar long, int, double gibi küçük harflilerdir.' },
+      { t: 'VS Code onları kendisi ekler', why: 'VS Code eklentisi import önerebilir ama dosyaya yazılmadan derleyici görmez. Burada sebep java.lang.' },
+      { t: 'Unutuldu, derleme hatası verir', why: 'Hata vermez. java.lang otomatik gelir.' }] },
+  ] },
+  { id: 'l-accctrl', title: 'AccountController: ilk JSON', ghost: 'code',
+    vs: 'VS Code\'da controller/AccountController.java yaz, uygulamayı yeniden başlat ve localhost:8080/api/accounts adresini tarayıcıda aç. Gördüğün JSON\'u buradakiyle karşılaştır.',
+    study: [['Enes Bayram: RequestMapping', yt('Enes Bayram Spring Boot RequestMapping List döndürme')], ['Jackson getter ve JSON', yt('Spring Boot Jackson getter JSON serialization')]],
+    steps: [
+    { type: 'info', title: 'Hesapları liste olarak döndür', where: '<code>controller/AccountController.java</code>', what: '<code>GET /api/accounts</code> çağrılınca içinde bir örnek hesap olan bir liste döndür.', why: 'Henüz veritabanı yok, o yüzden örnek veriyi elle oluşturuyoruz. Sonraki ünitede bu satır service\'e taşınacak.' },
+    { type: 'code', lang: 'java', title: 'AccountController.java', path: ['bank-api', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'controller', 'AccountController.java'],
+      tree: [['bank-api', 0, 'dir'], ['src/main/java', 1, 'dir'], ['com/ellekod/bankapi', 2, 'dir'], ['controller', 3, 'dir'], ['AccountController.java', 4, 'on new'], ['HealthController.java', 4], ['model', 3, 'dir'], ['Account.java', 4], ['pom.xml', 1]],
+      intro: '<code>@RequestMapping</code> sınıfın tüm metotlarına ortak bir ön ek verir. Metottaki <code>@GetMapping</code> boş kalırsa adres tam olarak <code>/api/accounts</code> olur.', lines: [
+      L('package com.ellekod.bankapi.controller;', 'controller paketi', 0),
+      null,
+      L('import com.ellekod.bankapi.model.Account;', 'kendi Account sınıfını içeri al', 0, { h: 'Account başka bir pakette (model). Kendi sınıflarını da tam paket adıyla import edersin.', m: [[/model\.account;/, 'Sınıf adı büyük harfle: Account.']] }),
+      L('import java.math.BigDecimal;', 'BigDecimal', 0),
+      L('import java.util.List;', 'List arayüzü (java.util)', 0, { m: [[/java\.lang\.List|java\.awt\.List/, 'Doğru List java.util paketinde. java.awt.List bir pencere bileşenidir, sık yapılan bir otomatik import hatası.']] }),
+      L('import org.springframework.web.bind.annotation.GetMapping;', 'GetMapping', 0),
+      L('import org.springframework.web.bind.annotation.RequestMapping;', 'RequestMapping', 0),
+      L('import org.springframework.web.bind.annotation.RestController;', 'RestController', 0),
+      null,
+      L('@RestController', 'REST controller', 0),
+      L('@RequestMapping("/api/accounts")', 'sınıftaki tüm adreslerin ön eki', 0, { alts: ['@RequestMapping(value = "/api/accounts")', '@RequestMapping(path = "/api/accounts")'], m: [[/'/, 'String için çift tırnak.'], [/\/api\/account"/, 'REST\'te koleksiyon adları çoğuldur: /api/accounts']] }),
+      L('public class AccountController {', 'sınıfı aç', 0),
+      null,
+      L('@GetMapping', 'GET, ek adres yok', 1, { alts: ['@GetMapping()', '@GetMapping("")'], m: [[/@GetMapping\("\/api\/accounts"\)/, 'Sınıfta zaten /api/accounts var. Buraya da yazarsan adres /api/accounts/api/accounts olur.']] }),
+      L('public List<Account> getAll() {', 'Account listesi döndüren metot', 1, { h: 'Dönüş tipi generic bir liste: köşeli parantez içinde elemanın tipi.', m: [[/List\(Account\)|List\[Account\]/, 'Generic tip açılı parantezle yazılır: List<Account>'], [/Account\[\]/, 'Dizi de çalışır ama Java\'da koleksiyonlar için List kullanılır.']] }),
+      L('return List.of(new Account(1L, "Ayşe Yılmaz", "TR00 0001", new BigDecimal("1500.00")));', 'tek elemanlı liste: yeni bir Account', 2, { h: 'List.of(...) değiştirilemez bir liste yapar. İçine new Account(...) ile constructor\'ı çağır. Parametre sırası: id, ownerName, iban, balance.',
+        m: [[/new Account\(1,/, '1 bir int. Constructor Long bekliyor, sonuna L ekle: 1L'], [/BigDecimal\(1500/, 'BigDecimal\'ı double\'dan üretme, aynı yuvarlama sorunu taşınır. String ver: new BigDecimal("1500.00")'], [/new list/i, 'List bir arayüzdür, new ile oluşturulamaz. List.of(...) kullan.']] }),
+      L('}', 'metodu kapat', 1),
+      L('}', 'sınıfı kapat', 0),
+    ] },
+    { type: 'terminal', intro: 'Uygulamayı yeniden başlattın (DevTools varsa kaydetmen yeter). Şimdi listeyi iste.', cwd: ROOT + '\\backend', cmds: [
+      { ghost: 'curl.exe http://localhost:8080/api/accounts', d: '/api/accounts adresine istek at', ok: [{ re: /^curl(\.exe)? (-s )?https?:\/\/localhost:8080\/api\/accounts\/?$/i, out: '[{"balance":1500.00}]', note: 'Dur. ownerName ve iban nerede? Sonraki soru bunun hakkında.' }],
+        m: [[/api\/account$/i, 'Adres çoğul: /api/accounts']] },
+    ] },
+    { type: 'quiz', q: 'JSON\'da sadece <code>{"balance":1500.00}</code> var. id, ownerName ve iban neden yok?', options: [
+      { t: 'Spring (Jackson) JSON\'a çevirirken getter\'lara bakar, sadece getBalance() var', ok: true, why: 'Doğru. private alanlar görünmez. Jackson getX() metotlarını bulur ve "x" alanı olarak yazar. Sonraki derste eksik getter\'ları ekleyeceksin.' },
+      { t: 'List.of sadece ilk alanı alır', why: 'List.of nesneyi bütün olarak tutar. Sorun nesnenin JSON\'a nasıl çevrildiğinde.' },
+      { t: 'BigDecimal diğer alanları siler', why: 'BigDecimal yalnızca balance\'ın tipi, diğer alanlara etkisi yok.' },
+      { t: 'Veritabanı olmadığı için', why: 'Veri bellekte duruyor, nesnede dört alan da dolu. Eksik olan, onları dışarı veren metotlar.' }] },
+  ] },
+  { id: 'l-getters', title: 'Eksik getter\'lar', ghost: 'desc',
+    vs: 'VS Code\'da Account.java\'ya üç getter\'ı ekle, curl ile tekrar dene. JSON\'da dört alanı da görmelisin.',
+    study: [['Enes Bayram: getter setter', yt('Enes Bayram Java getter setter kapsülleme')]],
+    steps: [
+    { type: 'info', title: 'Getter yazma kalıbı', where: '<code>model/Account.java</code>, <code>getBalance()</code> metodunun üstüne', what: 'getId, getOwnerName, getIban.', why: 'Aynı kalıbı üç kez yazmak parmaklarını alıştırır. Şirkette Lombok\'un @Getter\'ını göreceksin, ama ne ürettiğini bilmek için önce elle yaz.' },
+    { type: 'code', lang: 'java', title: 'Account.java', path: ['bank-api', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'model', 'Account.java'],
+      tree: [['bank-api', 0, 'dir'], ['src/main/java', 1, 'dir'], ['com/ellekod/bankapi', 2, 'dir'], ['model', 3, 'dir'], ['Account.java', 4, 'on']],
+      intro: 'Sadece yeni satırlar gösteriliyor. Kalıp: <code>public Tip getAlan() { return alan; }</code>', lines: [
+      L('public Long getId() {', 'id için getter', 1, { m: [[/getid\(/, 'camelCase: getId']] }),
+      L('return id;', 'id döndür', 2),
+      L('}', 'kapat', 1),
+      null,
+      L('public String getOwnerName() {', 'ownerName için getter', 1, { m: [[/getownerName|getOwnername/, 'get\'ten sonra alan adının ilk harfi büyür, gerisi aynı kalır: getOwnerName']] }),
+      L('return ownerName;', 'ownerName döndür', 2),
+      L('}', 'kapat', 1),
+      null,
+      L('public String getIban() {', 'iban için getter', 1, { m: [[/getIBAN/, 'Alan adı iban ise getter getIban olur. getIBAN yazarsan JSON\'da "iban" yerine "IBAN" çıkabilir.']] }),
+      L('return iban;', 'iban döndür', 2),
+      L('}', 'kapat', 1),
+    ] },
+  ] },
+ ] },
+ { id: 'u3', level: 'Junior', tag: 'Ünite 3', title: 'React Native: ilk ekran', sub: 'Expo projesi ve ilk bileşen', lessons: [
+  { id: 'l-expo', title: 'Expo projesi', ghost: 'code',
+    vs: 'ElleKodYazmayiOgren klasöründe npx create-expo-app@latest mobile çalıştır, telefona Expo Go kur ve QR kodu okut.',
+    study: [['Enes Bayram: React Native', yt('Enes Bayram React Native Expo kurulum')], ['Expo Router dosya yapısı', yt('Expo Router file based routing tutorial')]],
+    steps: [
+    { type: 'info', title: 'Mobil taraf backend\'in yanında', where: '<code>ElleKodYazmayiOgren/mobile</code> (backend klasörünün kardeşi)', what: 'Expo ile yeni bir React Native projesi.', why: 'İncelediğin banka repolarından <a href="https://github.com/edrickleong/smartbank" target="_blank" rel="noopener">smartbank</a> ve <a href="https://github.com/FreeAppSource/bank-finance-app" target="_blank" rel="noopener">bank-finance-app</a> Expo + Expo Router kullanıyor. Şirkette göreceğin yapıya en yakın başlangıç bu.' },
+    { type: 'terminal', intro: 'Ana klasördesin. Projeyi oluştur, içine gir ve geliştirme sunucusunu başlat.', cwd: ROOT, cmds: [
+      { ghost: 'npx create-expo-app@latest mobile', d: 'npx ile create-expo-app\'in son sürümünü çalıştır, klasör adı mobile', ok: [{ re: /^npx create-expo-app(@latest)? mobile( --template [\w-]+)?$/i, out: 'Creating an Expo project using the default template.\n✔ Downloaded and extracted project files.\n✔ Installed JavaScript dependencies.\n\n✅ Your project is ready!' }],
+        m: [[/^npm create-expo/i, 'npm paket kurar, npx paketi indirip çalıştırır. Burada npx gerekiyor.'], [/^npx create-react-native-app/i, 'Bu eski araç. Güncel olan create-expo-app.']] },
+      { ghost: 'cd mobile', d: 'mobile klasörüne gir', ok: [{ re: /^cd \.?[\\/]?mobile[\\/]?$/i, cd: ROOT + '\\mobile' }] },
+      { ghost: 'npx expo start', d: 'Expo geliştirme sunucusunu başlat', ok: [{ re: /^npx expo start$/i, out: 'Starting Metro Bundler\n▄▄▄▄▄▄▄ (QR kod) ▄▄▄▄▄▄▄\n› Metro waiting on exp://192.168.1.24:8081\n› Scan the QR code above with Expo Go (Android) or the Camera app (iOS)\n\n› Press a │ open Android\n› Press w │ open web\n› Press r │ reload app' }],
+        m: [[/^npm start$/i, 'npm start de çalışır (içinde expo start var). Burada komutun kendisini öğrenelim: npx expo start'], [/^expo start$/i, 'Global expo komutu artık kullanılmıyor. Başına npx ekle.']] },
+    ] },
+    { type: 'quiz', q: 'Expo Router kullanan bir projede yeni bir ekran (örneğin <b>Kartlarım</b>) nereye yazılır?', options: [
+      { t: '<code>src/app/</code> klasörüne bir dosya: <code>src/app/cards.tsx</code>. Dosya adı adres olur.', ok: true, why: 'Doğru. Dosya tabanlı yönlendirme: bank-finance-app\'te src/app/cards.jsx, smartbank\'te src/app/(onboarding)/ böyle çalışır. Parantezli klasörler adrese eklenmeyen gruplardır.' },
+      { t: '<code>components/</code> klasörüne', why: 'components tekrar kullanılan parçalar içindir (BalanceText gibi). Ekranlar app/ altında durur.' },
+      { t: '<code>App.tsx</code> içine bir if ile', why: 'Expo Router\'dan önceki eski düzende böyleydi. Artık her ekran kendi dosyası.' },
+      { t: '<code>node_modules/</code>', why: 'node_modules indirilen paketlerdir. Oraya asla kod yazılmaz, silinip yeniden kurulabilir.' }] },
+  ] },
+  { id: 'l-balance', title: 'BalanceText bileşeni', ghost: 'code',
+    vs: 'VS Code\'da mobile/src/components/BalanceText.tsx dosyasını yaz ve src/app/index.tsx içinde <BalanceText amount={1500} /> olarak kullan.',
+    study: [['Enes Bayram: React props', yt('Enes Bayram React props nedir')], ['TypeScript type ve props', yt('React Native TypeScript props type tutorial')]],
+    steps: [
+    { type: 'info', title: 'İlk bileşen', where: '<code>mobile/src/components/BalanceText.tsx</code>', what: 'Bir tutar alıp onu <code>1500.00 TL</code> şeklinde gösteren küçük bir bileşen.', why: 'Hesap kartı, işlem satırı, özet ekranı: hepsi bakiye gösterir. Bir kez yaz, her yerde kullan.' },
+    { type: 'code', lang: 'ts', title: 'BalanceText.tsx', path: ['mobile', 'src', 'components', 'BalanceText.tsx'],
+      tree: [['mobile', 0, 'dir'], ['src', 1, 'dir'], ['app', 2, 'dir'], ['_layout.tsx', 3], ['index.tsx', 3], ['components', 2, 'dir'], ['BalanceText.tsx', 3, 'on new'], ['package.json', 1]],
+      intro: 'TypeScript\'te satır sonundaki <code>;</code> isteğe bağlıdır. Tırnak tek veya çift olabilir.', lines: [
+      L('import { Text } from "react-native";', 'Text bileşenini react-native paketinden al', 0, { h: 'Ekranda yazı göstermek için Text kullanılır. Adlandırılmış (named) import süslü parantezle yapılır.', m: [[/import Text from/, 'Text adlandırılmış bir export. Süslü parantez gerekir: import { Text } from ...'], [/from ['"]react['"]/, 'Text, react paketinde değil, react-native paketinde.']] }),
+      null,
+      L('type Props = {', 'bileşenin alacağı props\'un tipi', 0, { h: 'TypeScript\'te type ile bir nesnenin şeklini tarif edersin. Bileşen props\'u için ad genelde Props.', alts: ['interface Props {'] }),
+      L('amount: number;', 'amount alanı sayı', 1, { alts: ['amount: number,'], m: [[/Number/, 'TypeScript ilkel tipleri küçük harfle: number.'], [/\b(int|double|BigDecimal)\b/, 'TypeScript\'te int, double, BigDecimal yok. Hepsi number.']] }),
+      L('};', 'tipi kapat', 0, { alts: ['}'] }),
+      null,
+      L('export function BalanceText({ amount }: Props) {', 'Props alan, dışa açılan bileşen fonksiyonu', 0, { h: 'Bileşen bir fonksiyondur ve adı büyük harfle başlar. Props nesnesini parametrede parçalayarak (destructuring) amount\'u alırsın.', alts: ['export default function BalanceText({ amount }: Props) {'],
+        m: [[/function balanceText/, 'Bileşen adı büyük harfle başlar: BalanceText. Küçük harfle başlarsa React onu bir HTML etiketi sanar.'], [/\(\s*amount\s*:\s*Props\s*\)/, 'amount: Props yazarsan amount bütün props nesnesi olur. Süslü parantezle parçala: ({ amount }: Props)']] }),
+      L('return <Text>{amount.toFixed(2)} TL</Text>;', 'tutarı iki ondalıkla Text içinde göster', 1, { h: 'JSX içinde JavaScript ifadesi süslü parantez içinde yazılır. toFixed(2) sayıyı iki ondalıklı yazıya çevirir.',
+        m: [[/<text>/, '<text> küçük harfle olmaz. React Native bileşeni: <Text>'], [/<(div|p|span)>/, 'React Native\'de HTML etiketleri yok. Yazı her zaman <Text> içinde olur.'], [/toFixed\(\)/, 'toFixed kaç ondalık istediğini parametre olarak alır: toFixed(2)'], [/\{amount\} TL/, 'Bu çalışır ama 1500 için "1500 TL" yazar. Para için iki ondalık: amount.toFixed(2)']] }),
+      L('}', 'fonksiyonu kapat', 0),
+    ] },
+    { type: 'quiz', q: 'Backend <code>BigDecimal</code> gönderiyor. JavaScript tarafında <code>amount</code> hangi tipe dönüşür ve ne anlama gelir?', options: [
+      { t: '<code>number</code> (içi double). Göstermek için yeter, ama para hesabını mobilde yapma.', ok: true, why: 'Doğru. JSON\'daki sayı JS\'de number olur, yani double. 0.1 + 0.2 sorunu burada da var. Toplama, faiz gibi hesaplar backend\'de BigDecimal ile yapılır. Mobil sadece gösterir.' },
+      { t: 'JavaScript\'te de BigDecimal olur', why: 'JavaScript\'te yerleşik BigDecimal yok. JSON sayıları number olur.' },
+      { t: 'string olur', why: 'Backend sayı olarak gönderirse number olur. String istersen backend\'de ayrıca ayarlaman gerekir.' },
+      { t: 'Hiç fark etmez, her şey güvenli', why: 'Gösterim için öyle, ama mobilde para toplarsan kuruş hataları çıkabilir.' }] },
+  ] },
+ ] },
+ { id: 'u4', level: 'Junior', tag: 'Ünite 4', title: 'Service katmanı ve para yatırma', sub: 'İş kuralı service\'e, para BigDecimal ile, istek DTO ile', lessons: [
+  { id: 'l-service', title: 'AccountService', ghost: 'code',
+    vs: 'Ünite 2\'deki katman bilgisini hatırla: controller sadece service\'i çağırır. Yarın bu dosyayı ezbere yazmayı dene.',
+    study: [['Enes Bayram: @Service ve bağımlılık', yt('Enes Bayram Spring Boot Service katmanı')], ['Java for-each ve equals', yt('Java equals == farkı Long Integer cache')]],
+    steps: [
+    { type: 'info', title: 'Veriyi service tutsun', where: '<code>src/main/java/com/ellekod/bankapi/service/AccountService.java</code>', what: 'Hesapları bellekte bir listede tutan, hepsini ve id ile birini getiren bir service.', why: 'Controller\'daki örnek veri buraya taşınır. Veritabanı geldiğinde (Ünite 5) sadece bu sınıfın içi değişir, controller hiç değişmez. Katmanların asıl faydası bu.' },
+    { type: 'code', lang: 'java', title: 'AccountService.java', path: ['backend', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'service', 'AccountService.java'],
+      tree: [['backend', 0, 'dir'], ['src/main/java', 1, 'dir'], ['com/ellekod/bankapi', 2, 'dir'], ['controller', 3, 'dir'], ['model', 3, 'dir'], ['service', 3, 'dir'], ['AccountService.java', 4, 'on new']],
+      intro: '<code>@Service</code>, Spring\'e "bu sınıftan bir tane oluştur ve isteyene ver" der. Bu dersin tuzağı: <code>Long</code> değerleri <code>==</code> ile karşılaştırmak.', lines: [
+      L('package com.ellekod.bankapi.service;', 'service paketi', 0),
+      null,
+      L('import com.ellekod.bankapi.model.Account;', 'Account modeli', 0),
+      L('import java.math.BigDecimal;', 'BigDecimal', 0),
+      L('import java.util.ArrayList;', 'ArrayList: değiştirilebilir liste', 0),
+      L('import java.util.List;', 'List arayüzü', 0),
+      L('import org.springframework.stereotype.Service;', 'Service anotasyonu (stereotype paketi)', 0, { m: [[/web\.bind\.annotation\.Service/, 'Service, web paketinde değil: org.springframework.stereotype.Service']] }),
+      null,
+      L('@Service', 'Spring bu sınıfın tek bir örneğini yönetsin', 0, { h: 'Bu anotasyon olmadan Spring sınıfı tanımaz ve controller\'a veremez.' }),
+      L('public class AccountService {', 'sınıfı aç', 0),
+      null,
+      L('private final List<Account> accounts = new ArrayList<>();', 'hesap listesi: final, ArrayList ile başlat', 1, { h: 'Tip List (arayüz), nesne ArrayList (gerçek sınıf). final: referans bir kez atanır. <> sağ tarafta tipi tekrar yazmamanı sağlar (diamond).',
+        m: [[/new List/, 'List bir arayüzdür, new ile oluşturulamaz. Gerçek sınıf: new ArrayList<>()'], [/^private List/, 'final ekle: bu liste referansı bir kez atanır ve değişmez. Kazara başka bir listeyle değiştirilmesini engeller.'], [/List\.of\(/, 'List.of değiştirilemez bir liste verir. Sonra add() çağırınca hata alırsın. ArrayList kullan.']] }),
+      null,
+      L('public AccountService() {', 'constructor: başlangıç verisi', 1),
+      L('accounts.add(new Account(1L, "Ayşe Yılmaz", "TR00 0001", new BigDecimal("1500.00")));', 'listeye örnek bir hesap ekle', 2, { h: 'Controller\'daki örnek hesabı buraya taşıyorsun. add() listeye eleman ekler.', m: [[/new Account\(1,/, 'Long için 1L yaz.'], [/BigDecimal\(1500/, 'BigDecimal\'ı String\'den üret: new BigDecimal("1500.00")']] }),
+      L('}', 'constructor\'ı kapat', 1),
+      null,
+      L('public List<Account> findAll() {', 'tüm hesapları döndüren metot', 1),
+      L('return accounts;', 'listeyi döndür', 2),
+      L('}', 'kapat', 1),
+      null,
+      L('public Account findById(Long id) {', 'id ile tek hesap bulan metot', 1),
+      L('for (Account account : accounts) {', 'listedeki her hesap için dön (for-each)', 2, { h: 'for-each: "accounts listesindeki her account için". İki nokta üst üste "içindeki" diye okunur.', m: [[/for \(int/, 'Bu da çalışır, ama indeks gerekmiyorsa for-each daha okunaklı: for (Account account : accounts)'], [/ in accounts/, 'Java\'da "in" yok. İki nokta üst üste kullan: for (Account account : accounts)']] }),
+      L('if (account.getId().equals(id)) {', 'id eşit mi? equals ile karşılaştır', 3, { h: 'Long bir nesnedir. Nesnelerin değerini karşılaştırmak için equals kullanılır.', m: [[/==/, 'Long nesnedir. == aynı nesne mi diye bakar, değer eşit mi diye değil. -128..127 arasında tesadüfen çalışır, 1000 numaralı hesapta bozulur. equals kullan.'], [/getid\(/, 'Getter adı: getId()']] }),
+      L('return account;', 'bulunanı döndür', 4),
+      L('}', 'if\'i kapat', 3),
+      L('}', 'for\'u kapat', 2),
+      L('throw new IllegalArgumentException("Hesap bulunamadı: " + id);', 'bulunamadıysa hata fırlat', 2, { h: 'Döngü bitti ve return olmadıysa hesap yok demektir. null döndürmek yerine açıkça hata fırlat.', m: [[/^return null/, 'null döndürmek hatayı ertelemektir. Çağıran kontrol etmeyi unutursa ileride NullPointerException alırsın. Burada açıkça hata fırlat.'], [/new Exception\(/, 'Exception checked bir istisnadır, metot imzasına throws eklemen gerekir. Geçersiz argüman için IllegalArgumentException.']] }),
+      L('}', 'metodu kapat', 1),
+      L('}', 'sınıfı kapat', 0),
+    ] },
+    { type: 'quiz', q: '<code>account.getId() == id</code> yazsaydın, id 1 olan hesap bulunurdu ama id 1000 olan bulunmazdı. Neden?', options: [
+      { t: 'Java küçük Long değerlerini (-128..127) önbellekte tutar. == nesne kimliğine bakar, 1000 için iki farklı nesne olur.', ok: true, why: 'Doğru. Bu, kod incelemelerinde çok yakalanan gerçek bir hatadır. Nesne tiplerinde (Long, String, BigDecimal) değer karşılaştırması için equals ya da compareTo kullanılır.' },
+      { t: '1000 Long sınırını aşar', why: 'Long\'un sınırı yaklaşık 9 kentilyondur. 1000 çok küçük.' },
+      { t: 'for-each 127. elemandan sonra durur', why: 'for-each listenin tamamını dolaşır.' },
+      { t: 'İkisi de çalışır, fark yok', why: 'Fark var: == ilkel tiplerde değeri, nesnelerde kimliği karşılaştırır.' }] },
+  ] },
+  { id: 'l-deposit', title: 'Para yatırma kuralı', ghost: 'code',
+    vs: 'Account.java\'ya deposit metodunu, AccountService.java\'ya deposit metodunu ekle. İkisini de kaydet.',
+    study: [['BigDecimal compareTo ve add', yt('Java BigDecimal compareTo add immutable')], ['Enes Bayram: Java exception', yt('Enes Bayram Java exception handling throw')]],
+    steps: [
+    { type: 'info', title: 'Kural nesnenin içinde', where: 'İki dosya: <code>model/Account.java</code> (yeni metot) ve <code>service/AccountService.java</code> (yeni metot)', what: 'Account\'a kendi bakiyesini artıran bir <code>deposit</code> metodu, service\'e de hesabı bulup ona para yatıran bir metot.', why: '"Tutar sıfırdan büyük olmalı" kuralı, bakiyeyi değiştiren tek yerde durursa hiçbir kod onu atlayamaz. Bu, banka kodunda en çok önemsenen şeylerden biri.' },
+    { type: 'code', lang: 'java', title: 'Account.java', path: ['backend', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'model', 'Account.java'],
+      intro: 'Account sınıfının içine, getter\'ların altına ekle. Bu dersin tuzağı: BigDecimal <b>değişmez</b> (immutable).', lines: [
+      L('public void deposit(BigDecimal amount) {', 'tutarı alan, değer döndürmeyen metot', 1),
+      L('if (amount.compareTo(BigDecimal.ZERO) <= 0) {', 'tutar sıfır ya da negatifse', 2, { h: 'BigDecimal\'lar < > ile karşılaştırılamaz. a.compareTo(b) a<b ise negatif, eşitse 0, büyükse pozitif döner.', m: [[/amount\s*<=\s*0/, 'BigDecimal bir nesnedir, < ve > ile karşılaştırılamaz. compareTo kullan: amount.compareTo(BigDecimal.ZERO) <= 0'], [/equals\(BigDecimal\.ZERO\)/, 'equals ölçeğe (scale) de bakar: 0.00 ile 0 eşit sayılmaz. Para karşılaştırmasında compareTo kullan.']] }),
+      L('throw new IllegalArgumentException("Tutar sıfırdan büyük olmalı");', 'geçersiz tutar hatası', 3),
+      L('}', 'if\'i kapat', 2),
+      L('this.balance = this.balance.add(amount);', 'yeni bakiye = eski bakiye + tutar', 2, { h: 'add() mevcut BigDecimal\'ı değiştirmez, yeni bir BigDecimal döndürür. Sonucu alana geri atamalısın.', alts: ['balance = balance.add(amount);', 'this.balance = balance.add(amount);'],
+        m: [[/^(this\.)?balance\.add\(amount\);$/, 'BigDecimal değişmezdir: add() yeni bir nesne döndürür, eskisini değiştirmez. Sonucu atamazsan para kaybolur. this.balance = this.balance.add(amount);'], [/\+/, 'BigDecimal + ile toplanmaz. add() metodunu kullan.']] }),
+      L('}', 'metodu kapat', 1),
+    ] },
+    { type: 'code', lang: 'java', title: 'AccountService.java', path: ['backend', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'service', 'AccountService.java'],
+      intro: 'AccountService\'in içine, <code>findById</code>\'nin altına ekle. Service sadece yönetir: hesabı bulur, kuralı hesaba bırakır.', lines: [
+      L('public Account deposit(Long id, BigDecimal amount) {', 'id ve tutar alan, güncel hesabı döndüren metot', 1),
+      L('Account account = findById(id);', 'hesabı bul (yoksa findById hata fırlatır)', 2),
+      L('account.deposit(amount);', 'kuralı hesaba bırak', 2, { m: [[/setBalance|balance\.add/, 'Bakiyeyi service\'te değiştirme. Kural Account.deposit içinde. Onu çağır: account.deposit(amount);']] }),
+      L('return account;', 'güncel hesabı döndür', 2),
+      L('}', 'metodu kapat', 1),
+    ] },
+    { type: 'quiz', q: '<code>this.balance.add(amount);</code> yazıp sonucu hiçbir yere atamasaydın ne olurdu?', options: [
+      { t: 'Hiçbir şey değişmezdi. add yeni bir BigDecimal döndürür, o da kaybolurdu.', ok: true, why: 'Doğru. BigDecimal, String gibi değişmezdir (immutable). Sessizce para kaybettiren bu hata derleyici tarafından yakalanmaz. Testlerin (Mid seviye) bu yüzden önemli.' },
+      { t: 'Bakiye artardı', why: 'add mevcut nesneyi değiştirmez. Yeni bir nesne döndürür.' },
+      { t: 'Derleme hatası', why: 'Derlenir. Dönen değeri kullanmamak Java\'da hata değil, işin kötü yanı da bu.' },
+      { t: 'Bakiye sıfırlanırdı', why: 'Hiçbir şey değişmez. Ne artar ne sıfırlanır.' }] },
+  ] },
+  { id: 'l-dto', title: 'DTO ve POST endpoint', ghost: 'code',
+    vs: 'AccountController\'ı güncelle, uygulamayı yeniden başlat ve PowerShell\'den gerçekten para yatır.',
+    study: [['Enes Bayram: PostMapping ve RequestBody', yt('Enes Bayram Spring Boot PostMapping RequestBody')], ['Java record', yt('Java record nedir DTO')], ['Constructor injection', yt('Spring constructor injection vs Autowired field')]],
+    steps: [
+    { type: 'info', title: 'İstek gövdesi için DTO', where: '<code>dto/DepositRequest.java</code> (yeni) ve <code>controller/AccountController.java</code> (güncelle)', what: '<code>POST /api/accounts/1/deposit</code> isteği <code>{"amount": 250.00}</code> gövdesiyle gelsin, güncel hesap dönsün.', why: 'Dışarıdan gelen JSON\'un şeklini ayrı bir sınıf (DTO) belirler. Java record bunun için biçilmiş kaftan: alanlar, constructor ve erişim metotları tek satırda.' },
+    { type: 'code', lang: 'java', title: 'DepositRequest.java', path: ['backend', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'dto', 'DepositRequest.java'],
+      intro: 'record\'ın parantezindeki her bileşen için Java otomatik olarak alan, constructor ve <code>amount()</code> metodu üretir.', lines: [
+      L('package com.ellekod.bankapi.dto;', 'dto paketi', 0),
+      null,
+      L('import java.math.BigDecimal;', 'BigDecimal', 0),
+      null,
+      L('public record DepositRequest(BigDecimal amount) {', 'tek alanlı record', 0, { h: 'record AdI(Tip ad) { } kalıbı. Gövde boş kalabilir.', m: [[/public class DepositRequest/, 'class da olur ama getter, constructor ve equals elle yazılır. Veri taşıyan DTO için record daha kısa ve değişmez.'], [/double/, 'Para için BigDecimal.']] }),
+      L('}', 'record\'ı kapat', 0),
+    ] },
+    { type: 'code', lang: 'java', title: 'AccountController.java', path: ['backend', 'src', 'main', 'java', 'com', 'ellekod', 'bankapi', 'controller', 'AccountController.java'],
+      intro: 'Sınıfın içini bununla değiştir. Eksik importları (AccountService, DepositRequest, PathVariable, PostMapping, RequestBody) en üste kendin ekle. Bu dersin konusu <b>constructor injection</b>: service\'i <code>new</code> ile oluşturmazsın, Spring constructor\'dan verir.', lines: [
+      L('private final AccountService accountService;', 'service alanı: final', 1, { m: [[/= new AccountService/, 'Service\'i kendin new\'leme. O zaman Spring\'in yönettiği nesne değil, ayrı bir kopya olur ve iki farklı hesap listesi oluşur. Constructor\'dan al.']] }),
+      null,
+      L('public AccountController(AccountService accountService) {', 'Spring service\'i buradan verir', 1, { h: 'Sınıfın tek constructor\'ı varsa Spring onu kullanır ve parametreleri kendisi doldurur. @Autowired yazmana gerek yok.' }),
+      L('this.accountService = accountService;', 'alana ata', 2),
+      L('}', 'constructor\'ı kapat', 1),
+      null,
+      L('@GetMapping', 'GET /api/accounts', 1),
+      L('public List<Account> getAll() {', 'tüm hesaplar', 1),
+      L('return accountService.findAll();', 'artık veriyi service verir', 2, { m: [[/List\.of/, 'Örnek veri artık service\'te. Buradan sadece service\'i çağır: accountService.findAll()']] }),
+      L('}', 'kapat', 1),
+      null,
+      L('@PostMapping("/{id}/deposit")', 'POST /api/accounts/{id}/deposit', 1, { h: 'Süslü parantezli kısım bir yol değişkenidir: /api/accounts/1/deposit isteğinde id = 1.', m: [[/@GetMapping/, 'Veriyi değiştiren işlemler GET ile yapılmaz. Para yatırma için @PostMapping.'], [/\/api\/accounts/, 'Sınıfta zaten /api/accounts var. Buraya sadece devamını yaz: "/{id}/deposit"']] }),
+      L('public Account deposit(@PathVariable Long id, @RequestBody DepositRequest request) {', 'yoldan id, gövdeden istek', 1, { h: '@PathVariable adresteki {id}\'yi, @RequestBody JSON gövdesini parametreye çevirir.', m: [[/@RequestParam/, '@RequestParam adresin sonundaki ?amount=... için. JSON gövde için @RequestBody.'], [/@PathVariable\("id"\)/, 'Bu da çalışır. Parametre adı id olduğu için ("id") yazmasan da olur.']], alts: ['public Account deposit(@PathVariable("id") Long id, @RequestBody DepositRequest request) {'] }),
+      L('return accountService.deposit(id, request.amount());', 'işi service\'e ver', 2, { m: [[/getAmount\(\)/, 'record\'larda erişim metodu get ile başlamaz: request.amount()']] }),
+      L('}', 'kapat', 1),
+    ] },
+    { type: 'terminal', intro: 'Uygulamayı yeniden başlattın. PowerShell\'in kendi aracıyla POST isteği at. Gövdeyi tek tırnak içine yaz ki PowerShell çift tırnaklara dokunmasın.', cwd: ROOT + '\\backend', cmds: [
+      { ghost: 'Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/accounts/1/deposit -ContentType application/json -Body \'{"amount": 250.00}\'', d: 'POST isteği: adres, içerik tipi JSON, gövde', ok: [{ re: /^(invoke-restmethod|irm) (?=.*-method post)(?=.*\/api\/accounts\/1\/deposit)(?=.*-contenttype ["']?application\/json)(?=.*-body).*$/i, out: 'id        : 1\nownerName : Ayşe Yılmaz\niban      : TR00 0001\nbalance   : 1750.00' }],
+        m: [[/^curl/i, 'curl.exe de olur ama PowerShell 5.1\'de JSON içindeki tırnaklar bozulur. Invoke-RestMethod ile yaz.'], [/-method get/i, 'Para yatırma POST ister: -Method Post'], [/^(?!.*-contenttype)/i, 'İçerik tipini söylemezsen Spring gövdeyi JSON olarak okumaz (415 hatası). -ContentType application/json ekle.']] },
+    ] },
+    { type: 'paste', title: 'Gerçekten para yatır', intro: 'Aynı komutu kendi PowerShell\'inde çalıştır (uygulama başka terminalde çalışıyor olmalı) ve çıktıyı yapıştır.', ph: 'Invoke-RestMethod çıktısını buraya yapıştır…', hint: 'Uygulamayı yeniden başlattıysan bakiye 1500.00\'den başlar, 250 yatırınca 1750.00 olur.',
+      need: [[/balance\s*:?\s*"?1750(\.00?)?/i, 'Bakiye 1750.00 oldu']],
+      errs: [
+        [/\(405\)|Method Not Allowed/i, '405: Bu adres POST kabul etmiyor. @PostMapping yazdın mı? Komutta -Method Post var mı?'],
+        [/\(415\)|Unsupported Media Type/i, '415: Gövde JSON olarak gönderilmedi. -ContentType application/json ekle.'],
+        [/\(400\)|Bad Request/i, '400: Gövde okunamadı. JSON\'u tek tırnak içinde yaz: \'{"amount": 250.00}\'. DepositRequest\'teki alan adı amount mı?'],
+        [/\(404\)|Not Found/i, '404: Adres bulunamadı. @PostMapping("/{id}/deposit") ve sınıftaki @RequestMapping("/api/accounts") birleşince /api/accounts/1/deposit olmalı.'],
+        [/\(500\)|Internal Server Error/i, '500: Sunucuda hata. Uygulama terminalindeki kırmızı satıra bak. "Hesap bulunamadı" ise id\'yi kontrol et.'],
+        [/Unable to connect|bağlanılamıyor|actively refused/i, 'Sunucu çalışmıyor. İlk terminalde .\\mvnw spring-boot:run çalışıyor mu?']],
+      okMsg: 'Kendi yazdığın service, DTO ve controller ile gerçekten para yatırdın.' },
+    { type: 'quiz', q: 'Aynı isteği <code>{"amount": -50}</code> ile atarsan şu an ne döner?', options: [
+      { t: '500 Internal Server Error. Fırlattığın hatayı kimse yakalamadı.', ok: true, why: 'Doğru. Kural çalıştı, para yatmadı, ama istemci "sunucu bozuldu" sanıyor. Doğrusu 400 Bad Request ve anlaşılır bir mesaj. Bunu Mid seviyede @RestControllerAdvice ile çözeceksin.' },
+      { t: '400 Bad Request ve "Tutar sıfırdan büyük olmalı" mesajı', why: 'Olması gereken bu, ama Spring IllegalArgumentException\'ı kendiliğinden 400\'e çevirmez. Henüz bir hata işleyici yazmadın.' },
+      { t: 'Bakiye 1450 olur', why: 'Hayır, deposit içindeki compareTo kontrolü bunu engeller.' },
+      { t: '200 OK, bakiye değişmez', why: 'Hata fırlatıldığı için başarılı bir cevap dönmez.' }] },
+  ] },
+ ] },
+
+ ...UNITS_JUNIOR, ...UNITS_MID, ...UNITS_SENIOR,
+];
+COURSE.forEach((u, ui) => (u.lessons || []).forEach((l, li) => { l.unit = u; l.num = (ui + 1) + '.' + (li + 1); }));
+const ALL = COURSE.flatMap(u => u.lessons || []);
+/* Her kod adımından sonra: aynı dosyayı VS Code'da yaz, site gerçek dosyayı kontrol etsin */
+const FILECHECK = {
+  'l-health': ['backend', 'src/main/java/com/ellekod/bankapi/controller/HealthController.java'],
+  'l-health2': ['backend', 'src/main/java/com/ellekod/bankapi/controller/HealthController.java'],
+  'l-account': ['backend', 'src/main/java/com/ellekod/bankapi/model/Account.java'],
+  'l-accctrl': ['backend', 'src/main/java/com/ellekod/bankapi/controller/AccountController.java'],
+  'l-balance': ['mobile', 'src/components/BalanceText.tsx'],
+  'l-service': ['backend', 'src/main/java/com/ellekod/bankapi/service/AccountService.java'],
+  'l-dto': ['backend', 'src/main/java/com/ellekod/bankapi/dto/DepositRequest.java'],
+};
+ALL.forEach(l => { if (l.file) FILECHECK[l.id] = l.file; });
+ALL.forEach(l => {
+  const fc = FILECHECK[l.id]; if (!fc || (fc[2] && fc[2].check === false)) return;
+  const k = l.steps.findIndex(s => s.type === 'code'), code = l.steps[k];
+  l.steps.splice(k + 1, 0, { type: 'folder', mode: 'file', once: l.id !== 'l-health2', root: fc[0], file: fc[1], lines: code.lines, lang: code.lang, title: 'Şimdi VS Code\'da yaz',
+    intro: `VS Code'da <code>${fc[0]}/${fc[1]}</code> dosyasını oluştur (yoksa klasörlerini de). Az önce yazdığını <b>bu sayfaya bakmadan</b> yaz ve kaydet (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Sonra <code>${fc[0]}</code> klasörünü seç: site gerçek dosyanı satır satır kontrol eder.`,
+    hint: 'VS Code\'da Explorer\'da klasöre sağ tıkla → New File. Yol içinde olmayan klasörleri New Folder ile oluştur. Dosyayı kaydetmeden kontrol edersen eski hâli okunur.' });
+});
+/* Her yeni dosyadan önce: Explorer'da doğru yere oluşturma adımı */
+const STD = {
+  backend: ['backend/', 'backend/.mvn/', 'backend/src/', 'backend/src/main/', 'backend/src/main/java/', 'backend/src/main/java/com/', 'backend/src/main/java/com/ellekod/', 'backend/src/main/java/com/ellekod/bankapi/', 'backend/src/main/java/com/ellekod/bankapi/BankApiApplication.java', 'backend/src/main/resources/', 'backend/src/main/resources/application.properties', 'backend/src/test/', 'backend/src/test/java/', 'backend/mvnw', 'backend/mvnw.cmd', 'backend/pom.xml'],
+  mobile: ['mobile/', 'mobile/assets/', 'mobile/src/', 'mobile/src/app/', 'mobile/src/app/_layout.tsx', 'mobile/src/app/index.tsx', 'mobile/src/components/', 'mobile/app.json', 'mobile/package.json', 'mobile/tsconfig.json'],
+  ElleKodYazmayiOgren: ['ElleKodYazmayiOgren/', 'ElleKodYazmayiOgren/backend/', 'ElleKodYazmayiOgren/mobile/', 'ElleKodYazmayiOgren/ogrenme-sitesi/'],
+};
+const parentsOf = p => { const g = p.split('/'), out = []; for (let k = 1; k < g.length; k++) out.push(g.slice(0, k).join('/') + '/'); return out; };
+const MADE = { backend: [], mobile: [] };
+ALL.forEach(l => {
+  const fc = FILECHECK[l.id]; if (!fc || l.id === 'l-health2' || (fc[2] && fc[2].create === false)) return;
+  MADE[fc[0]] = MADE[fc[0]] || [];
+  const full = fc[0] + '/' + fc[1], start = [...STD[fc[0]], ...MADE[fc[0]]];
+  if (start.includes(full)) return;
+  const goal = [...parentsOf(full).filter(p => !start.includes(p)), full];
+  MADE[fc[0]].push(...goal);
+  l.steps.splice(l.steps.findIndex(s => s.type === 'code'), 0, { type: 'create', root: fc[0], start, goal, why: fc[2] && fc[2].why, title: 'Önce dosyayı doğru yere oluştur' });
+});
+
+/* ---------- İlerleme (yalnızca bu tarayıcıda) ---------- */
+const KEY = 'ellekod-v1';
+let P = { done: {}, count: {}, xp: 0, streak: 0, last: null };
+try { Object.assign(P, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+
+let S = null; // aktif ders
+const main = $('#main');
+
+/* ---------- İkonlar ---------- */
+const ICON = {
+  flame: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-7 1-9.5z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.3 1 5 3 1.7-2 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>',
+};
+
+function renderStats() {
+  const n = ALL.filter(l => P.done[l.id]).length;
+  $('#stats').innerHTML = `<span class="stat streak" title="Gün serisi">${ICON.flame}${P.streak}</span><span class="stat xp" title="Toplam XP">${ICON.bolt}${P.xp} XP</span><span class="stat" title="Tamamlanan ders" style="color:var(--muted)">${n}/${ALL.length} ders</span>`;
+}
+
+/* ---------- Ana sayfa: patika ---------- */
+const OFFS = [0, 44, 64, 44, 0, -44, -64, -44];
+const cntOf = id => (P.count && P.count[id] != null) ? P.count[id] : (P.done[id] ? 1 : 0);
+const LEVELS = [['Junior', 'Temeller: küçük bir özelliği uçtan uca kendi başına yazabilmek'], ['Mid', 'Gerçek projede güvenle çalışmak: tutarlılık, test, güvenlik, altyapı'], ['Senior', 'Sistemi tasarlamak: mimari, ölçek, gözlemlenebilirlik, banka domain\'i, ekip']];
+function renderHome() {
+  S = null;
+  const curId = (ALL.find(l => !P.done[l.id]) || {}).id;
+  let k = 0;
+  const unitHtml = u => {
+    if (u.soon) {
+      const nodes = u.topics.map(t => `<div class="node lock" style="--o:${OFFS[k++ % OFFS.length]}"><span class="disc">${ICON.lock}</span><span class="lbl">${esc(t)}</span></div>`).join('');
+      return `<section class="unit soon"><div class="unit-head"><div><div class="tag">${u.tag} · yakında</div><h2>${esc(u.title)}</h2><p>${esc(u.sub)}</p></div></div><div class="nodes">${nodes}</div>
+        <div class="card repos"><h3>Bu ünitede incelenecek açık kaynak</h3>${u.repos.map(([n, url, why]) => `<div class="repo"><a href="${url}" target="_blank" rel="noopener">${esc(n)}</a><span>${esc(why)}</span></div>`).join('')}
+        <p class="small" style="margin-top:8px">Bu üniteye geldiğinde Claude Code'a <code>${u.tag}'i siteye ekle</code> yazman yeter. Dersler bu projeler incelenerek yazılır.</p></div></section>`;
+    }
+    const dn = u.lessons.filter(l => P.done[l.id]).length;
+    const nodes = u.lessons.map(l => {
+      const st = P.done[l.id] ? 'done' : (l.id === curId ? 'cur' : '');
+      const cnt = Math.min(cntOf(l.id), 3);
+      return `<button class="node ${st}" style="--o:${OFFS[k++ % OFFS.length]}" data-act="start" data-id="${l.id}" aria-label="Ders ${l.num}: ${esc(l.title)}, seviye ${cnt}/3">
+        ${st === 'cur' ? '<span class="start">Başla</span>' : ''}
+        <span class="disc">${st === 'done' ? ICON.check : (st === 'cur' ? ICON.star : l.num)}</span>
+        <span class="pips">${[0, 1, 2].map(i => `<i class="${i < cnt ? 'on' : ''}"></i>`).join('')}</span>
+        <span class="lbl">${esc(l.title)}</span><span class="sub">Ders ${l.num}${P.done[l.id] ? (cnt >= 3 ? ' · ustalaştın' : ' · tekrar et') : ''}</span></button>`;
+    }).join('');
+    const repos = u.repos ? `<details class="card repos"><summary><b>Bu ünitenin kaynak kodları</b></summary>${u.repos.map(([n, url, why]) => `<div class="repo"><a href="${url}" target="_blank" rel="noopener">${esc(n)}</a><span>${esc(why)}</span></div>`).join('')}</details>` : '';
+    return `<section class="unit"><div class="unit-head"><div><div class="tag">${u.tag}</div><h2>${esc(u.title)}</h2><p>${esc(u.sub)}</p></div><span class="count">${dn}/${u.lessons.length}</span></div><div class="nodes">${nodes}</div>${repos}</section>`;
+  };
+  const levels = LEVELS.map(([lv, desc]) => {
+    const us = COURSE.filter(u => u.level === lv), ls = us.flatMap(u => u.lessons || []);
+    const dn = ls.filter(l => P.done[l.id]).length;
+    return `<div class="level"><div class="lv-head"><span class="lv-badge">${lv}</span><div><b>${esc(desc)}</b><div class="small">${ls.length ? `${dn}/${ls.length} ders bitti · ` : ''}${us.length} ünite</div></div></div>${us.map(unitHtml).join('')}</div>`;
+  }).join('');
+  main.innerHTML = `<div class="home"><div>${levels}</div><aside class="side">${sideHtml()}</aside></div>`;
+  renderStats();
+}
+
+function sideHtml() {
+  return `
+  <div class="card"><h3>Nasıl çalışır?</h3><ul>
+    <li><b class="ink">Soluk yazı</b> nereye ne yazacağını gösterir. Üç seviye: <b class="ink">Kod</b> (bakarak), <b class="ink">Açıklama</b> (hatırlayarak), <b class="ink">Kapalı</b> (ezbere).</li>
+    <li>Bitirdiğin her dersi <b class="ink">istediğin kadar tekrar edebilirsin</b>. Her tekrarda soluk yazı bir kademe azalır. Üç nokta dolunca o derste ustalaşmış olursun.</li>
+    <li>Yazarken sağdaki <b class="ink">mini laptop</b> nereye ne yazdığını ve nedenini gösterir.</li>
+    <li><b class="ink">İpucu</b> üç kademe: mantık → iskelet → kopya. Kopya 2 XP götürür.</li>
+    <li>Yanlış satırın <b class="ink">altı dalgalı çizilir</b>, sorunlar panelinde nedeni yazar. Düzeltmeyi sen yaparsın.</li>
+    <li>5 kalbin var. Biterse ders baştan başlar.</li>
+    <li>Her dersin sonunda aynısını <b class="ink">VS Code'da gerçek dosyaya</b> yaz. Buradaki sadece ısınma.</li></ul></div>
+  <div class="card"><h3>Gerçek dosyaların da kontrol edilir</h3><p>Derslerdeki <b class="ink">Klasörü seç</b> adımında VS Code'daki projeni seçersin. Site, dosyanı satır satır okuyup hataların altını çizer. Terminalde hata alırsan çıktıyı <b class="ink">yapıştır</b> adımına koy, ne olduğunu açıklar. Dosyaların bilgisayarından çıkmaz.</p></div>
+  <div class="card"><h3>İncelenecek kaynak kodlar</h3><p style="margin:0 0 8px">Kopyalama, sadece klasör yapısına ve isimlendirmeye bak.</p>
+    <div class="repo"><a href="https://github.com/edrickleong/smartbank" target="_blank" rel="noopener">edrickleong/smartbank</a><span>Expo Router + TypeScript. <code>src/app/(onboarding)</code> gibi grup klasörleri, react-hook-form + zod ile form doğrulama.</span></div>
+    <div class="repo"><a href="https://github.com/FreeAppSource/bank-finance-app" target="_blank" rel="noopener">FreeAppSource/bank-finance-app</a><span>Expo Router, JavaScript. Her ekran bir dosya: <code>src/app/cards.jsx</code>, <code>earnings.jsx</code>.</span></div>
+    <div class="repo"><a href="https://github.com/codingwithashu/spendy-react-native" target="_blank" rel="noopener">codingwithashu/spendy-react-native</a><span>TypeScript. <code>src/screens/Accounts</code>, <code>Transactions</code>; API çağrıları ekranlardan ayrı, <code>src/lib/api</code> içinde.</span></div>
+    <div class="repo"><a href="https://github.com/spring-projects/spring-petclinic" target="_blank" rel="noopener">spring-projects/spring-petclinic</a><span>Spring Boot örneği. Özellik bazlı paketler: <code>owner/</code> içinde Owner, OwnerController, OwnerRepository.</span></div>
+    <div class="repo"><a href="https://github.com/ReactNativeNews/React-Native-Apps" target="_blank" rel="noopener">ReactNativeNews/React-Native-Apps</a><span>Açık kaynak React Native uygulama listesi. Yeni proje fikri için.</span></div></div>
+  <div class="card"><h3>Konu tekrarı</h3><div class="links">
+    <a class="chip" href="${yt('Enes Bayram Spring Boot')}" target="_blank" rel="noopener">Enes Bayram · Spring Boot</a>
+    <a class="chip" href="${yt('Enes Bayram Java dersleri')}" target="_blank" rel="noopener">Enes Bayram · Java</a>
+    <a class="chip" href="${yt('Enes Bayram React Native')}" target="_blank" rel="noopener">Enes Bayram · React Native</a>
+    <a class="chip" href="${BTK}" target="_blank" rel="noopener">BTK Akademi</a></div>
+    <p style="margin:10px 0 0">İlerlemen sadece bu tarayıcıda saklanır.</p>
+    <button class="chip" data-act="reset" style="margin-top:8px;cursor:pointer">İlerlemeyi sıfırla</button></div>`;
+}
+
+/* ---------- Ders ---------- */
+const GH = ['code', 'desc', 'none'], GHN = { code: 'Kod', desc: 'Açıklama', none: 'Kapalı' };
+function startLesson(id) {
+  const lesson = ALL.find(l => l.id === id), cnt = cntOf(id);
+  const ghost = GH[Math.max(GH.indexOf(lesson.ghost || 'code'), Math.min(cnt, 2))];
+  const steps = lesson.steps.filter(s => !(s.once && cnt > 0));
+  S = { lesson, steps, cnt, i: 0, hearts: 5, wrong: 0, kopya: 0, ghost, fb: null, st: {}, hint: null };
+  renderLesson();
+  window.scrollTo(0, 0);
+}
+const step = () => S.steps[S.i];
+const LAPTOP = '<aside class="lap-wrap" aria-label="Mini ekran: nereye ne yazılır"><div class="laptop"><div class="screen"><span class="cam"></span><div class="lap" id="lap"></div></div><div class="kb"></div></div><p class="lap-cap">Mini ekran: nereye, ne ve neden</p></aside>';
+
+function renderLesson() {
+  const s = step(), l = S.lesson;
+  const pct = Math.round(S.i / S.steps.length * 100);
+  S.st = {}; S.fb = null; S.hint = null;
+  const lap = ['code', 'terminal', 'create'].includes(s.type);
+  let body = `<div class="eyebrow">Ders ${l.num} · ${esc(l.title)} · Adım ${S.i + 1}/${S.steps.length}${S.cnt ? ` · ${S.cnt + 1}. tekrar, soluk yazı: ${GHN[S.ghost]}` : ''}</div>`;
+  if (s.type === 'info') body += infoHtml(s);
+  if (s.type === 'quiz') body += quizHtml(s);
+  if (s.type === 'code') body += codeHtml(s);
+  if (s.type === 'terminal') body += termHtml(s);
+  if (s.type === 'task') { body += taskHtml(s); S.st.tk = []; }
+  if (s.type === 'paste') body += pasteHtml(s);
+  if (s.type === 'folder') body += folderHtml(s);
+  if (s.type === 'create') body += createHtml(s);
+  if (s.type === 'tour') { body += tourHtml(); S.st.seen = new Set(); }
+  main.innerHTML = `<div class="lesson${lap ? ' wide' : ''}">
+    <div class="ltop"><button class="iconbtn" data-act="home" aria-label="Dersten çık">×</button>
+      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+      <div class="hearts" id="hearts"></div></div>
+    <div class="lgrid"><div class="lbody">${body}</div>${lap ? LAPTOP : ''}</div>
+    <div id="hintbox"></div>
+    <footer class="fb" id="fb"></footer></div>`;
+  renderHearts(); renderFooter();
+  if (s.type === 'code') { initCode(s); }
+  if (s.type === 'create') initCreate(s);
+  if (s.type === 'terminal') { S.st = { k: 0, log: [], cwd: s.cwd, tier: 0 }; renderTerm(); }
+}
+function renderHearts() {
+  $('#hearts').innerHTML = Array.from({ length: 5 }, (_, i) => `<span class="${i < S.hearts ? 'on' : 'off'}">${ICON.heart}</span>`).join('');
+}
+function loseHeart() {
+  S.hearts--; S.wrong++; renderHearts();
+  if (S.hearts <= 0) {
+    const ov = document.createElement('div'); ov.className = 'overlay';
+    ov.innerHTML = `<div class="card"><h3>Kalplerin bitti</h3><p>Sorun değil. Yanlışlar öğrenmenin parçası. Dersi baştan alıp aynı hataları bu sefer yakalayalım.</p><div class="row-btns" style="justify-content:center"><button class="btn" data-act="restart">Baştan başla</button><button class="btn ghost" data-act="home">Patikaya dön</button></div></div>`;
+    document.body.appendChild(ov);
+  }
+}
+
+function infoHtml(s) {
+  let h = `<h2>${s.title}</h2><div class="www"><div class="k">Nereye</div><div class="v">${s.where}</div><div class="k">Ne</div><div class="v">${s.what}</div><div class="k">Neden</div><div class="v">${s.why}</div></div>`;
+  if (s.mock === 'init') h += `<div class="init" aria-label="Spring Initializr ayarları">
+    <div class="f"><span>Project</span><b>Maven</b></div><div class="f"><span>Language</span><b>Java</b></div>
+    <div class="f"><span>Spring Boot</span><b>en güncel kararlı (SNAPSHOT değil)</b></div><div class="f"><span>Java</span><b>21</b></div>
+    <div class="f"><span>Group</span><b>com.ellekod</b></div><div class="f"><span>Artifact</span><b>bank-api</b></div>
+    <div class="f"><span>Packaging</span><b>Jar</b></div><div class="f"><span>Configuration</span><b>Properties</b></div>
+    <div class="f wide"><span>Dependencies (ADD DEPENDENCIES)</span><div class="deps"><b>Spring Web</b><b>Spring Boot DevTools</b></div></div></div>`;
+  if (s.body) h += `<div class="prose">${s.body}</div>`;
+  return h;
+}
+
+/* quiz */
+function quizHtml(s) {
+  return `<p class="q">${s.q}</p><div class="opts">${s.options.map((o, i) => `<button class="opt" data-act="pick" data-i="${i}"><span class="n">${i + 1}</span><span>${o.t}</span></button>`).join('')}</div>`;
+}
+function pick(i) {
+  if (S.fb && S.fb.kind === 'ok') return;
+  S.st.sel = i; S.fb = null;
+  document.querySelectorAll('.opt').forEach((b, j) => { b.classList.toggle('sel', j === i); b.classList.remove('wrong'); });
+  renderFooter();
+}
+function checkQuiz() {
+  const s = step(), o = s.options[S.st.sel];
+  const btn = document.querySelectorAll('.opt')[S.st.sel];
+  if (o.ok) { btn.classList.add('right'); btn.classList.remove('sel'); S.fb = { kind: 'ok', title: 'Doğru!', msg: o.why }; }
+  else { btn.classList.add('wrong'); btn.classList.remove('sel'); S.fb = { kind: 'bad', title: 'Bu değil', msg: o.why + ' Başka bir seçeneği dene.' }; loseHeart(); }
+  renderFooter();
+}
+
+/* code editor */
+function codeHtml(s) {
+  const ghostBtns = [['code', 'Kod'], ['desc', 'Açıklama'], ['none', 'Kapalı']].map(([k, t]) => `<button data-act="ghost" data-g="${k}" class="${S.ghost === k ? 'on' : ''}">${t}</button>`).join('');
+  const tree = (s.tree || []).map(([n, d, c]) => `<div class="it ${c || ''}" style="--d:${d}">${esc(n)}</div>`).join('');
+  let n = 0;
+  const lines = s.lines.map((ln, idx) => {
+    n++;
+    if (!ln) return `<div class="ln" data-i="${idx}"><span class="g">${n}</span><div class="lc"></div></div>`;
+    return `<div class="ln" data-i="${idx}"><span class="g">${n}</span><div class="lc" style="--ind:${ln.i}"><input class="li" id="ln-${S.lesson.id}-${S.i}-${idx}" data-i="${idx}" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Satır ${n}: ${esc(ln.d)}"><div class="sqp" hidden></div></div></div>`;
+  }).join('');
+  return `<h2>${esc(s.title)}</h2><p class="intro">${s.intro}</p>
+  <div class="vsc mode-${S.ghost}" id="vsc">
+    <div class="vsc-title"><span class="logo"></span><span class="t">${esc(s.title)} — ${esc(s.path[0])} — Visual Studio Code</span></div>
+    <div class="vsc-body"><div class="act"><i></i><i></i><i></i><i></i></div>
+      <div class="exp"><div class="h">EXPLORER</div>${tree}</div>
+      <div class="ed"><div class="tabs"><span class="tab">${esc(s.title)}</span></div>
+        <div class="crumb">${s.path.map(esc).join(' › ')}</div>
+        <div class="ghostbar">Soluk yazı: ${ghostBtns}</div>
+        <div class="lines" id="lines">${lines}</div>
+        <div class="panel"><div class="ph"><span class="on">PROBLEMS <span class="cnt" id="pcnt">0</span></span><span>OUTPUT</span><span>TERMINAL</span></div><div class="probs" id="probs"><div class="none">Henüz kontrol edilmedi. Yazınca KONTROL ET'e bas.</div></div></div>
+      </div></div></div>`;
+}
+function initCode(s) {
+  S.st = { vals: {}, res: {}, tier: {} };
+  applyGhost();
+  const box = $('#lines');
+  box.addEventListener('focusin', e => { if (e.target.classList.contains('li')) lapCode(+e.target.dataset.i); });
+  lapCode(null);
+  box.addEventListener('input', e => {
+    const i = +e.target.dataset.i; S.st.vals[i] = e.target.value;
+    if (S.st.res[i]) { delete S.st.res[i]; markLine(i); }
+    if (S.fb) { S.fb = null; renderFooter(); }
+  });
+  box.addEventListener('keydown', e => {
+    if (!e.target.classList.contains('li')) return;
+    const ins = [...document.querySelectorAll('.li')], k = ins.indexOf(e.target);
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); mainAction(); return; }
+    if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); (ins[k + 1] || ins[k]).focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (ins[k - 1] || ins[k]).focus(); }
+  });
+  const first = $('.li'); if (first) first.focus({ preventScroll: true });
+}
+function applyGhost() {
+  const s = step();
+  document.querySelectorAll('.li').forEach(inp => {
+    const ln = s.lines[+inp.dataset.i];
+    inp.placeholder = S.ghost === 'code' ? ln.c : S.ghost === 'desc' ? '// ' + ln.d : '';
+  });
+  const v = $('#vsc'); v.classList.remove('mode-code', 'mode-desc', 'mode-none'); v.classList.add('mode-' + S.ghost);
+  document.querySelectorAll('.ghostbar button').forEach(b => b.classList.toggle('on', b.dataset.g === S.ghost));
+  if (S.st.cur != null) lapCode(S.st.cur);
+}
+
+/* Mini laptop: nereye, ne, neden */
+function explain(ln) {
+  if (ln.h) return ln.h;
+  const R = [
+    [/^package /, 'Bu dosyanın paketini bildirir. Paket adı, dosyanın klasör yolunun noktalı hâlidir.'],
+    [/^import /, 'Başka bir paketteki sınıfı ya da bileşeni bu dosyada kullanabilmek için içeri alır.'],
+    [/^@/, 'Anotasyon: altındaki sınıfa ya da metoda Spring için bir anlam yükler.'],
+    [/\b(class|record) /, 'Tür tanımı. Süslü parantez gövdeyi açar. public olan tür, dosya adıyla aynı adı taşır.'],
+    [/^private /, 'Alan (field): nesnenin tuttuğu veri. private, dışarıdan doğrudan değiştirilmesin diye.'],
+    [/^this\./, 'Parametrenin değerini nesnenin kendi alanına kopyalar.'],
+    [/^return /, 'Sonucu, bu metodu çağıran yere geri verir.'],
+    [/^throw /, 'Hata fırlatır: metot burada durur ve hata çağırana iletilir.'],
+    [/^(if|for) /, 'Kontrol yapısı: parantezdeki koşula göre süslü parantezdeki kod çalışır.'],
+    [/^\}/, 'Açık olan son bloğu kapatır. Her { için bir } olmalı.'],
+    [/^(public|private).*\(.*\)\s*\{$/, 'Metot tanımı: erişim belirleyici, dönüş tipi, ad ve parantez içinde parametreler.'],
+    [/^(type|interface) /, 'TypeScript tipi: bir nesnenin hangi alanlara sahip olduğunu tarif eder.'],
+    [/^export /, 'export: bu fonksiyon başka dosyalardan import edilebilir.'],
+  ];
+  const m = R.find(([re]) => re.test(ln.c));
+  return m ? m[1] : ln.d;
+}
+const lapShow = (code, desc) => S.ghost === 'code' ? `<pre>${esc(code)}</pre>` : S.ghost === 'desc' ? `<p>${esc(desc)}</p>` : '<p>Ezbere mod: hatırlamaya çalış. Takılırsan İPUCU.</p>';
+const lapLine = (code, desc, n) => S.ghost === 'code' ? esc(code) : S.ghost === 'desc' ? '// ' + esc(desc) : `<span class="bar" style="width:${Math.min(n, 44)}ch"></span>`;
+function lapCode(i) {
+  const s = step(), lap = $('#lap'); if (!lap) return;
+  if (i == null || !s.lines[i]) i = s.lines.findIndex(Boolean);
+  S.st.cur = i; const ln = s.lines[i];
+  const rows = s.lines.map((l, k) => !l ? '<div class="lr"></div>' : `<div class="lr${k === i ? ' cur' : ''}${S.st.res[k] && S.st.res[k].ok ? ' ok' : ''}" style="--ind:${l.i}">${lapLine(l.c, l.d, l.c.length)}</div>`).join('');
+  lap.innerHTML = `<div class="lh">NEREYE</div><div class="lpath">${s.path.slice(0, -1).map(esc).join(' › ')} › <b>${esc(s.path[s.path.length - 1])}</b></div>
+    <div class="lh">DOSYANIN HARİTASI</div><div class="lmap" id="lmap">${rows}</div>
+    <div class="lh">SATIR ${i + 1} · NE YAZILACAK</div><div class="lwhat">${lapShow(ln.c, ln.d)}</div>
+    <div class="lh">NEDEN</div><div class="lwhy">${esc(explain(ln))}</div>`;
+  const map = $('#lmap'), cur = map.querySelector('.cur');
+  if (cur) map.scrollTop = cur.offsetTop - map.clientHeight / 2;
+}
+function lapTerm() {
+  const s = step(), st = S.st, lap = $('#lap'); if (!lap) return;
+  const c = s.cmds[st.k];
+  lap.innerHTML = `<div class="lh">NEREYE</div><div class="lwhy">VS Code → Terminal (<kbd>Ctrl</kbd>+<kbd>\`</kbd>). Komut bu klasörde çalışır:</div><div class="lpath"><b>${esc(st.cwd)}</b></div>
+    <div class="lh">KOMUTLAR</div><div class="lmap">${s.cmds.map((x, k) => `<div class="lr${k === st.k ? ' cur' : ''}${k < st.k ? ' ok' : ''}">${k < st.k ? esc(x.ghost) : lapLine(x.ghost, x.d, x.ghost.length)}</div>`).join('')}</div>
+    ${c ? `<div class="lh">ŞİMDİ YAZILACAK</div><div class="lwhat">${lapShow(c.ghost, c.d)}</div><div class="lh">NE YAPAR</div><div class="lwhy">${esc(c.d)}</div>` : '<div class="lwhy">Bütün komutlar çalıştı.</div>'}`;
+}
+function lapCreate() {
+  const s = step(), st = S.st, lap = $('#lap'); if (!lap) return;
+  const g = s.goal.find(x => !st.paths.has(x)), target = s.goal[s.goal.length - 1];
+  const chain = [...parentsOf(target), target].map((p, d) => `<div class="lk ${st.paths.has(p) ? '' : 'miss'}" style="--d:${d}">${isDir(p) ? '▾ ' : ''}${esc(base(p))}</div>`).join('');
+  const pkg = target.replace(/^backend\/src\/main\/java\//, '').replace(/\/[^/]+$/, '').replace(/\//g, '.');
+  lap.innerHTML = `<div class="lh">NEREYE</div><div class="lchain">${chain}</div>
+    <div class="lh">ŞİMDİ</div><div class="lwhat">${g ? `<p><b>${esc(base(parentOf(g)))}</b> klasörünü seç → <b>${isDir(g) ? '+ Klasör' : '+ Dosya'}</b> → ${S.ghost === 'none' ? 'adını hatırla' : `<code>${esc(base(g))}</code>`}</p>` : '<p>Hepsi doğru yerde.</p>'}</div>
+    <div class="lh">NEDEN BURASI</div><div class="lwhy">${esc(s.why ? s.why : !/\.java$/.test(target) && s.root !== 'mobile' ? 'Bu dosya gösterilen yolda durur; araçlar (Maven, Docker, Flyway, git) onu bu yolda arar.' : s.root === 'mobile' ? 'Tekrar kullanılan bileşenler components/ içinde durur. app/ içindeki her dosya ise bir ekran olur.' : `Java'da klasör yolu = paket adı. Bu dosyanın paketi ${pkg} olacak. Ana uygulamanın (com.ellekod.bankapi) altında olduğu için Spring onu bulur.`)}</div>`;
+}
+
+const norm = (s, lang) => {
+  let r = s.trim().replace(/\s+/g, ' ').replace(/\s*([(){};,=<>:\[\]])\s*/g, '$1');
+  if (lang === 'ts') r = r.replace(/'/g, '"').replace(/;$/, '');
+  if (lang === 'sql') r = r.toLowerCase();
+  return r;
+};
+function diffHtml(raw, exp, lang) {
+  const ne = norm(exp, lang);
+  let j = 0;
+  for (let k = 1; k <= raw.length; k++) { if (ne.startsWith(norm(raw.slice(0, k), lang))) j = k; }
+  const tail = raw.slice(j);
+  return esc(raw.slice(0, j)) + `<span class="sq">${tail ? esc(tail) : '&nbsp;&nbsp;&nbsp;'}</span>`;
+}
+function evalLine(ln, typed, lang) {
+  const t = typed.trim();
+  if (!t) return { ok: false, msg: 'Bu satır boş.', html: '<span class="sq">&nbsp;&nbsp;&nbsp;&nbsp;</span>' };
+  const answers = [ln.c, ...(ln.alts || [])];
+  if (answers.some(a => norm(a, lang) === norm(t, lang))) return { ok: true };
+  if (ln.any && ln.any.test(t)) return { ok: true };
+  const html = diffHtml(t, ln.c, lang);
+  for (const [re, msg] of (ln.m || [])) if (re.test(t)) return { ok: false, msg, html };
+  const nt = norm(t, lang), ne = norm(ln.c, lang);
+  if (nt.toLowerCase() === ne.toLowerCase()) return { ok: false, msg: 'Büyük/küçük harf hatası. Java ve JavaScript harfe duyarlıdır: altı çizili yerden itibaren harflere bak.', html };
+  if (lang === 'java' && ln.c.includes('"') && t.includes("'")) return { ok: false, msg: "Java'da String çift tırnakla yazılır. Tek tırnak yalnızca tek karakter (char) içindir.", html };
+  if (lang === 'java' && ln.c.endsWith(';') && !t.endsWith(';') && norm(t + ';', lang) === ne) return { ok: false, msg: "Satır sonunda ; eksik. Java'da her ifade (statement) noktalı virgülle biter.", html };
+  if (ln.c.endsWith('{') && !t.endsWith('{') && norm(t + '{', lang) === ne) return { ok: false, msg: 'Blok açan { eksik. Sınıf, metot ve if gibi yapıların gövdesi süslü parantezle açılır.', html };
+  if (ne.startsWith(nt)) return { ok: false, msg: 'Satır yarım kalmış. Altı çizili yerden sonra devamı gelmeli.', html };
+  if (nt.startsWith(ne)) return { ok: false, msg: 'Satırın sonunda fazladan bir şey var.', html };
+  return { ok: false, msg: 'Altı çizili yerden itibaren beklenen yapıdan ayrılıyor. Takıldıysan İPUCU\'ya bas.', html };
+}
+function markLine(i) {
+  const row = document.querySelector(`.ln[data-i="${i}"]`); if (!row) return;
+  const r = S.st.res[i], p = row.querySelector('.sqp');
+  row.classList.toggle('ok', !!(r && r.ok)); row.classList.toggle('bad', !!(r && !r.ok));
+  if (r && !r.ok) { p.hidden = false; p.innerHTML = `<div class="code">${r.html}</div><div class="msg">${esc(r.msg)}</div>`; }
+  else { p.hidden = true; p.innerHTML = ''; }
+}
+function checkCode() {
+  const s = step(); const probs = [];
+  s.lines.forEach((ln, i) => {
+    if (!ln) return;
+    const r = evalLine(ln, S.st.vals[i] || '', s.lang);
+    S.st.res[i] = r; markLine(i);
+    if (!r.ok) probs.push([i, r.msg]);
+  });
+  $('#pcnt').textContent = probs.length;
+  $('#probs').innerHTML = probs.length ? probs.map(([i, m]) => `<button data-act="goline" data-i="${i}"><span class="dot">●</span><span>${esc(m)}</span><span class="where">[Ln ${i + 1}]</span></button>`).join('') : '<div class="none">Sorun yok. Derleyici mutlu.</div>';
+  if (probs.length) { S.fb = { kind: 'bad', title: probs.length + ' satırda sorun var', msg: 'Altı çizili yerleri ve PROBLEMS panelini oku, düzelt ve tekrar kontrol et.' }; loseHeart(); }
+  lapCode(S.st.cur);
+  if (!probs.length) S.fb = { kind: 'ok', title: 'Kod derlenir!', msg: S.kopyaStep ? 'Bu adımda kopya aldın. Bir sonraki tekrarında o satırı kendin hatırlamayı dene.' : 'Bütün satırlar doğru. Şimdi bunu VS Code\'da gerçek dosyaya da yazacaksın.' };
+  renderFooter();
+}
+
+/* terminal */
+function termHtml(s) {
+  return `<h2>Terminal</h2><p class="intro">${s.intro}</p><div class="cmdlist" id="cmdlist"></div>
+  <div class="vsc"><div class="vsc-title"><span class="logo"></span><span class="t">TERMINAL — powershell</span></div>
+  <div class="term-body" id="term"></div></div>`;
+}
+function renderTerm() {
+  const s = step(), st = S.st;
+  $('#cmdlist').innerHTML = s.cmds.map((c, i) => `<span class="${i < st.k ? 'done' : i === st.k ? 'cur' : ''}">${i < st.k ? esc(c.ghost) : (i + 1) + '. komut'}</span>`).join('');
+  const rows = st.log.map(r => r.t === 'cmd' ? `<div class="row"><span class="ps">PS ${esc(r.cwd)}&gt;</span> ${esc(r.v)}</div>`
+    : r.t === 'coach' ? `<div class="coach"><b>Koç:</b> ${esc(r.v)}</div>` : `<div class="row ${r.t}">${esc(r.v)}</div>`).join('');
+  const c = s.cmds[st.k];
+  const ph = c ? (S.ghost === 'code' ? c.ghost : S.ghost === 'desc' ? '# ' + c.d : '') : '';
+  $('#term').innerHTML = rows + (c ? `<div class="prompt"><span class="ps">PS ${esc(st.cwd)}&gt;</span><input id="tin-${S.lesson.id}-${S.i}" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${esc(ph)}" aria-label="Terminal komutu: ${esc(c.d)}"></div>` : '');
+  lapTerm();
+  const t = $('#term'); t.scrollTop = t.scrollHeight;
+  const inp = t.querySelector('input');
+  if (inp) {
+    inp.focus({ preventScroll: true });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runCmd(inp.value); } });
+  }
+}
+function runCmd(v) {
+  const s = step(), st = S.st, c = s.cmds[st.k];
+  const t = v.trim().replace(/\s+/g, ' ');
+  if (!t) return;
+  st.log.push({ t: 'cmd', v: t, cwd: st.cwd });
+  const okm = c.ok.find(o => o.re.test(t));
+  if (okm && okm.need && !okm.need.test(t)) {
+    const mm = (c.m || []).find(([re]) => re.test(t));
+    st.log.push({ t: 'err', v: `${t.split(' ')[0]} : The term '${t.split(' ')[0]}' is not recognized as the name of a cmdlet, function, script file, or operable program.` });
+    if (mm) st.log.push({ t: 'coach', v: mm[1] });
+  } else if (okm) {
+    if (okm.out) st.log.push({ t: 'out', v: okm.out });
+    if (okm.err) st.log.push({ t: 'err', v: okm.err });
+    if (okm.note) st.log.push({ t: 'coach', v: okm.note });
+    if (okm.cd) st.cwd = okm.cd;
+    st.k++; st.tier = 0; S.hint = null; renderHint();
+  } else {
+    const mm = (c.m || []).find(([re]) => re.test(t));
+    st.log.push({ t: 'err', v: mm ? 'Komut beklenen sonucu vermedi.' : `${t.split(' ')[0]} : komut tanınmadı ya da bu adımda beklenen komut bu değil.` });
+    st.log.push({ t: 'coach', v: mm ? mm[1] : 'Soluk yazıya ya da İPUCU\'ya bak. Boşluklara ve tirelere dikkat.' });
+  }
+  if (st.k >= s.cmds.length) S.fb = { kind: 'ok', title: 'Terminal adımı tamam', msg: 'Aynı komutları kendi terminalinde de çalıştırmayı unutma.' };
+  renderTerm(); renderFooter();
+}
+
+/* hint */
+const mask = s => s.replace(/[A-Za-zÇĞİÖŞÜçğıöşü0-9]+/g, w => w[0] + '·'.repeat(w.length - 1));
+function hint() {
+  const s = step();
+  if (['task', 'paste', 'folder'].includes(s.type)) { S.hint = { label: 'İpucu', tiers: 1, of: 1, text: s.hint }; return renderHint(); }
+  if (s.type === 'create') {
+    const st = S.st, g = s.goal.find(x => !st.paths.has(x));
+    if (Object.keys(st.bad).length) S.hint = { label: 'İpucu', tiers: 1, of: 1, text: 'Önce kırmızı (yanlış) öğeleri yanlarındaki Sil düğmesiyle kaldır.' };
+    else if (g) {
+      st.tier = Math.min(2, (st.tier || 0) + 1);
+      const why = g.startsWith('mobile') ? 'Tekrar kullanılan bileşenler components klasöründe durur.' : 'Java\'da klasör yolu = paket adı. Paket com.ellekod.bankapi ile başlar.';
+      S.hint = { label: 'İpucu', tiers: 1, of: 1, text: st.tier === 1 ? `Sıradaki: ${isDir(g) ? 'klasör' : 'dosya'} "${base(g)}". ${why}` : `${parentOf(g)} klasörüne tıkla → ${isDir(g) ? '+ Klasör' : '+ Dosya'} → ${base(g)} yaz → Enter` };
+    }
+    return renderHint();
+  }
+  if (s.type === 'quiz') {
+    if (s.hint && !S.st.hinted) { S.st.hinted = 1; S.hint = { label: 'Mantık', tiers: 1, of: 1, text: s.hint }; return renderHint(); }
+    const btns = [...document.querySelectorAll('.opt')];
+    const cand = s.options.map((o, i) => i).filter(i => !s.options[i].ok && !btns[i].disabled && i !== S.st.sel);
+    if (cand.length > 1) { btns[cand[0]].disabled = true; S.hint = { label: 'Eleme', tiers: 1, of: 1, text: 'Bir yanlış seçeneği eledim.' }; }
+    else S.hint = { label: 'Eleme', tiers: 1, of: 1, text: 'Daha fazla eleyemem. Kalanlardan birini seç ve gerekçesini oku.' };
+    return renderHint();
+  }
+  if (s.type === 'code') {
+    const idx = s.lines.findIndex((ln, i) => ln && !(S.st.res[i] && S.st.res[i].ok) && !(S.st.vals[i] || '').trim())
+      ;
+    const bad = s.lines.findIndex((ln, i) => ln && S.st.res[i] && !S.st.res[i].ok);
+    const i = bad >= 0 ? bad : idx;
+    if (i < 0) { S.hint = { label: 'Kontrol', tiers: 1, of: 1, text: 'Bütün satırlar dolu. KONTROL ET\'e bas.' }; return renderHint(); }
+    const ln = s.lines[i], tier = Math.min(3, (S.st.tier[i] || 0) + 1); S.st.tier[i] = tier;
+    if (tier === 3 && !S.st['k' + i]) { S.st['k' + i] = 1; S.kopya++; S.kopyaStep = true; }
+    S.hint = { line: i + 1, tiers: tier, of: 3, label: ['Mantık', 'İskelet', 'Kopya'][tier - 1], text: tier === 1 ? (ln.h || ln.d) : tier === 2 ? mask(ln.c) : ln.c, pre: tier > 1 };
+    const inp = document.querySelector(`.li[data-i="${i}"]`); if (inp) inp.focus();
+    return renderHint();
+  }
+  if (s.type === 'terminal') {
+    const c = s.cmds[S.st.k]; if (!c) return;
+    const tier = S.st.tier = Math.min(3, S.st.tier + 1);
+    if (tier === 3 && !S.st['k' + S.st.k]) { S.st['k' + S.st.k] = 1; S.kopya++; }
+    S.hint = { tiers: tier, of: 3, label: ['Mantık', 'İskelet', 'Kopya'][tier - 1], text: tier === 1 ? c.d : tier === 2 ? mask(c.ghost) : c.ghost, pre: tier > 1 };
+    renderHint(); const inp = $('#term input'); if (inp) inp.focus();
+  }
+}
+function renderHint() {
+  const h = S.hint, box = $('#hintbox');
+  if (!h) { box.innerHTML = ''; return; }
+  const tiers = h.of === 3 ? ['Mantık', 'İskelet', 'Kopya'].map((t, i) => `<span class="tier ${i < h.tiers ? 'on' : ''}">${i + 1}. ${t}</span>`).join('') : '';
+  box.innerHTML = `<div class="hintbox" role="status"><div class="ht">İpucu${h.line ? ' · satır ' + h.line : ''} ${tiers}</div>${h.pre ? `<pre>${esc(h.text)}</pre>` : `<div>${esc(h.text)}</div>`}${h.label === 'Kopya' ? '<div style="margin-top:6px;font-size:14px;color:var(--muted)">Kopya 2 XP götürür. Kopyalamadan, bakıp kendin yaz.</div>' : ''}</div>`;
+}
+
+/* footer */
+function renderFooter() {
+  const s = step(), f = S.fb, el = $('#fb');
+  el.className = 'fb' + (f ? ' ' + f.kind : '');
+  const canHint = (['quiz', 'code', 'terminal', 'create'].includes(s.type) || s.hint) && !(f && f.kind === 'ok');
+  const hintBtn = canHint ? '<button class="btn ghost" data-act="hint">İpucu</button>' : '';
+  let mainBtn;
+  if (f && f.kind === 'ok') mainBtn = '<button class="btn g" data-act="next">Devam</button>';
+  else if (s.type === 'info') mainBtn = '<button class="btn" data-act="next">Devam</button>';
+  else if (s.type === 'quiz') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="check" ${S.st.sel == null ? 'disabled' : ''}>Kontrol et</button>`;
+  else if (s.type === 'code') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="check">Kontrol et</button>`;
+  else if (s.type === 'task') mainBtn = `<button class="btn" data-act="next" ${s.items.every((_, i) => S.st.tk[i]) ? '' : 'disabled'}>Devam</button>`;
+  else if (s.type === 'paste') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="check">Kontrol et</button>`;
+  else if (s.type === 'folder') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="pickdir">${f ? 'Tekrar seç' : 'Klasörü seç'}</button>`;
+  else if (s.type === 'tour') mainBtn = `<button class="btn" data-act="next" ${S.st.seen.size >= TOUR.length ? '' : 'disabled'}>Devam (${S.st.seen.size}/${TOUR.length})</button>`;
+  else if (s.type === 'create') mainBtn = '<button class="btn" disabled>Önce oluştur</button>';
+  else mainBtn = '<button class="btn" disabled>Komutları çalıştır</button>';
+  el.innerHTML = `<div class="msg">${f ? `<h3>${esc(f.title)}</h3><p>${f.msg}</p>` : (s.type === 'code' ? '<p style="color:var(--muted)"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> ile de kontrol edebilirsin.</p>' : '')}</div><div class="right">${hintBtn}${mainBtn}</div>`;
+}
+function mainAction() {
+  const s = step();
+  if (S.fb && S.fb.kind === 'ok') return next();
+  if (s.type === 'info') return next();
+  if (s.type === 'task') { if (s.items.every((_, i) => S.st.tk[i])) next(); return; }
+  if (s.type === 'paste') return checkPaste();
+  if (s.type === 'tour') { if (S.st.seen.size >= TOUR.length) next(); return; }
+  if (s.type === 'folder') return $('[data-dir]').click();
+  if (s.type === 'code') checkCode();
+  else if (s.type === 'quiz' && S.st.sel != null) checkQuiz();
+}
+function next() {
+  S.kopyaStep = false;
+  if (S.i + 1 < S.steps.length) { S.i++; renderLesson(); window.scrollTo(0, 0); }
+  else finish();
+}
+
+/* VS Code turu */
+const TOUR = [
+  ['Activity Bar (sol şerit)', 'En üstteki simge Explorer (dosyalar). Altında Search (arama), Source Control (git), Run and Debug ve Extensions (Ctrl+Shift+X) var. Java ve Spring eklentilerini buradan kurarsın.'],
+  ['Explorer', 'Projendeki klasörler ve dosyalar. Yeni dosya ya da klasörü burada oluşturursun: klasöre sağ tık → New File… / New Folder…, ya da başlığın üstüne gelince çıkan ikonlar. Java\'da klasör yolu paket adıdır, bu yüzden dosyayı nereye oluşturduğun önemlidir.'],
+  ['Sekmeler ve yol', 'Açık dosyalar sekme olarak durur. Kaydedilmemiş dosyanın sekmesinde ● görünür, Ctrl+S ile kaydedersin. Altındaki yol (breadcrumb), dosyanın hangi klasörde olduğunu gösterir.'],
+  ['Editör', 'Kodu yazdığın yer. Kırmızı dalgalı çizgi derleme hatasıdır, üstüne gelince nedenini yazar. Ctrl+. hızlı düzeltme önerir, ama önce nedenini kendin anlamaya çalış. Ctrl+P ile adını yazarak dosya açarsın, Ctrl+Shift+P her komutu arayabileceğin komut paletidir.'],
+  ['Problems paneli', 'Projedeki bütün hataların listesi (Ctrl+Shift+M). Bir satıra tıklayınca hatalı satıra gider. Bu sitedeki PROBLEMS paneli de aynı mantıkla çalışır.'],
+  ['Terminal', 'Komutların yeri. Ctrl+` açar, + yeni terminal açar, çöp kutusu kapatır. Uygulamayı burada çalıştırırsın: .\\mvnw spring-boot:run ya da npx expo start. cd ile klasör değiştirirsin.'],
+  ['Status Bar (alt şerit)', 'Hata ve uyarı sayısı, imlecin satır ve sütunu, dosyanın dili (Java, TypeScript). Java eklentisi projeyi yüklerken burada dönen bir simge görürsün. Bitmesini bekle, yoksa hata çizgileri gelmez.'],
+];
+function tourHtml() {
+  return `<h2>VS Code turu</h2><p class="intro">VS Code'un her bölgesine tıkla ve ne işe yaradığını oku. Yedisini de görünce devam edebilirsin.</p>
+  <div class="vsc tour"><div class="vsc-title"><span class="logo"></span><span class="t">HealthController.java — ElleKodYazmayiOgren — Visual Studio Code</span></div>
+  <div class="tour-grid">
+    <button class="hs ta" data-act="hs" data-k="0" data-n="1" aria-label="1: ${TOUR[0][0]}"><span class="ai"></span><span class="ai"></span><span class="ai"></span><span class="ai"></span><span class="ai"></span></button>
+    <button class="hs te" data-act="hs" data-k="1" data-n="2" aria-label="2: ${TOUR[1][0]}"><span class="tl h">EXPLORER</span><span class="tl" style="--d:0">▾ backend</span><span class="tl" style="--d:1">▾ src/main/java</span><span class="tl" style="--d:2">▾ com/ellekod/bankapi</span><span class="tl" style="--d:3">▾ controller</span><span class="tl on" style="--d:4">HealthController.java</span><span class="tl" style="--d:3">BankApiApplication.java</span><span class="tl" style="--d:1">pom.xml</span></button>
+    <span class="tour-main">
+      <button class="hs tt" data-act="hs" data-k="2" data-n="3" aria-label="3: ${TOUR[2][0]}"><span class="tabx">HealthController.java ●</span><span class="crumbx">backend › src › main › java › com › ellekod › bankapi › controller › HealthController.java</span></button>
+      <button class="hs tc" data-act="hs" data-k="3" data-n="4" aria-label="4: ${TOUR[3][0]}"><span class="cl"><i>1</i>package com.ellekod.bankapi.controller;</span><span class="cl"><i>2</i></span><span class="cl"><i>3</i>@RestController</span><span class="cl"><i>4</i>public class HealthController {</span><span class="cl"><i>5</i>    @GetMapping("/api/health")</span><span class="cl"><i>6</i>    public String health() {</span><span class="cl"><i>7</i>        return <u>OK</u>;</span><span class="cl"><i>8</i>    }</span><span class="cl"><i>9</i>}</span></button>
+      <span class="tour-panel"><button class="hs tp" data-act="hs" data-k="4" data-n="5" aria-label="5: ${TOUR[4][0]}"><span class="ph2">PROBLEMS 1</span><span class="cl">● OK cannot be resolved to a variable [Ln 7]</span></button><button class="hs tm" data-act="hs" data-k="5" data-n="6" aria-label="6: ${TOUR[5][0]}"><span class="ph2">TERMINAL</span><span class="cl"><b>PS …\\backend&gt;</b> .\\mvnw spring-boot:run</span></button></span>
+    </span>
+  </div>
+  <button class="hs ts" data-act="hs" data-k="6" data-n="7" aria-label="7: ${TOUR[6][0]}"><span>⊗ 1  ⚠ 0</span><span>Ln 7, Col 16</span><span>UTF-8</span><span>Java</span></button>
+  </div><div id="tourinfo"></div>`;
+}
+function tourShow(k) {
+  S.st.seen.add(k);
+  document.querySelectorAll('.hs').forEach(h => { const j = +h.dataset.k; h.classList.toggle('seen', S.st.seen.has(j)); h.classList.toggle('cur', j === k); });
+  $('#tourinfo').innerHTML = `<div class="card"><h3>${k + 1}. ${esc(TOUR[k][0])}</h3><p class="ink" style="margin:0">${esc(TOUR[k][1])}</p></div>`;
+  renderFooter();
+}
+
+/* Explorer'da dosya/klasör oluşturma */
+const FOLDER_I = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5z"/></svg>';
+const FILE_I = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg>';
+const isDir = p => p.endsWith('/');
+const base = p => p.replace(/\/$/, '').split('/').pop();
+const parentOf = p => p.replace(/\/$/, '').split('/').slice(0, -1).join('/') + '/';
+function createHtml(s) {
+  return `<h2>${esc(s.title)}</h2><p class="intro">Kod yazmadan önce dosyanın <b>nerede</b> duracağına karar verilir. Explorer'da bir klasöre tıkla, başlıktaki <b>+ Klasör</b> ya da <b>+ Dosya</b> düğmesine bas, adını yaz ve <kbd>Enter</kbd>'a bas. Gerçek VS Code'da da aynısı: klasöre sağ tık → <b>New Folder…</b> / <b>New File…</b></p>
+  <div class="cmdlist" id="glist"></div>
+  <div class="vsc"><div class="vsc-title"><span class="logo"></span><span class="t">ElleKodYazmayiOgren — Visual Studio Code</span></div>
+    <div class="vsc-body ws"><div class="act"><i></i><i></i><i></i><i></i></div>
+      <div class="exp2"><div class="h2"><span>EXPLORER</span><span class="tools"><button data-act="newfile" title="New File…">+ Dosya</button><button data-act="newfolder" title="New Folder…">+ Klasör</button></span></div><div id="xtree"></div></div>
+      <div class="ed"><div class="tabs"><span class="tab">Nereye?</span></div><div class="cinfo" id="cinfo"></div></div>
+    </div></div>`;
+}
+function initCreate(s) { S.st = { paths: new Set(s.start), user: new Set(), bad: {}, sel: s.root + '/', creating: null, msg: null, tier: 0 }; renderTree(); }
+function selDir() { return isDir(S.st.sel) ? S.st.sel : parentOf(S.st.sel); }
+function renderTree() {
+  const s = step(), st = S.st;
+  const kids = dir => [...st.paths].filter(p => p !== dir && p.startsWith(dir) && !p.slice(dir.length).replace(/\/$/, '').includes('/'))
+    .sort((a, b) => (isDir(b) - isDir(a)) || base(a).localeCompare(base(b), 'tr', { sensitivity: 'base' }));
+  const row = (p, d) => {
+    const cls = [isDir(p) ? 'dir' : 'file', p === st.sel ? 'on' : '', st.bad[p] ? 'bad' : '', s.goal.includes(p) ? 'new' : ''].join(' ');
+    let h = `<div class="it2 ${cls}" style="--d:${d}" data-act="sel" data-p="${esc(p)}" title="${esc(st.bad[p] || p)}"><span class="chev">${isDir(p) ? '▾' : ''}</span><span class="ico">${isDir(p) ? FOLDER_I : FILE_I}</span><span class="nm">${esc(base(p))}</span>${st.bad[p] ? `<button class="del" data-act="del" data-p="${esc(p)}">Sil</button>` : ''}</div>`;
+    if (isDir(p)) {
+      if (st.creating && selDir() === p) h += `<div class="it2 newrow" style="--d:${d + 1}"><span class="chev"></span><span class="ico">${st.creating === 'folder' ? FOLDER_I : FILE_I}</span><input id="newname" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Yeni ${st.creating === 'folder' ? 'klasör' : 'dosya'} adı" placeholder="${st.creating === 'folder' ? 'klasör adı' : 'DosyaAdı.uzantı'}"></div>`;
+      kids(p).forEach(c => { h += row(c, d + 1); });
+    }
+    return h;
+  };
+  $('#xtree').innerHTML = row(s.root + '/', 0);
+  $('#glist').innerHTML = s.goal.map(g => `<span class="${st.paths.has(g) ? 'done' : ''}">${isDir(g) ? 'Klasör' : 'Dosya'}: ${esc(base(g))} → ${esc(base(parentOf(g)))} içine</span>`).join('');
+  $('#cinfo').innerHTML = `<div class="lbl">Seçili</div><code>${esc(st.sel)}</code><p>Yeni öğe <b>${esc(base(selDir()))}</b> klasörünün içine oluşturulur.</p>
+    ${st.msg ? `<div class="cmsg ${st.msg.ok ? 'ok' : 'bad'}">${esc(st.msg.t)}</div>` : ''}
+    <div class="lbl">Gerçek VS Code'da</div><ul><li>Klasöre sağ tık → New Folder… / New File…</li><li>Ya da klasörü seçip Explorer başlığındaki ikonlara bas.</li><li>Yanlış oluşturduğunu sağ tık → Delete ile silersin.</li><li>Dosya oluşunca editörde boş açılır. İçini yazıp Ctrl+S ile kaydedersin.</li></ul>`;
+  lapCreate();
+  const ni = $('#newname');
+  if (ni) {
+    ni.focus();
+    ni.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); createItem(ni.value); }
+      if (e.key === 'Escape') { st.creating = null; renderTree(); }
+    });
+  }
+}
+function createItem(name) {
+  const s = step(), st = S.st, kind = st.creating; name = name.trim();
+  if (!name) { st.creating = null; return renderTree(); }
+  if (/[\\/]/.test(name)) { st.msg = { ok: false, t: 'Ada / koyma. Önce bir klasör oluştur, sonra onu seçip içine yenisini ekle.' }; return renderTree(); }
+  const p = selDir() + name + (kind === 'folder' ? '/' : '');
+  st.creating = null;
+  if (st.paths.has(p)) { st.msg = { ok: false, t: 'Burada bu adla zaten bir öğe var.' }; return renderTree(); }
+  st.paths.add(p); st.user.add(p); st.sel = p;
+  if (s.goal.includes(p)) { st.tier = 0; st.msg = { ok: true, t: kind === 'folder' ? `${name} klasörü doğru yerde. Şimdi ona tıklayıp içine devam et.` : `${name} doğru yerde. Gerçek VS Code'da dosya şimdi editörde boş olarak açılırdı.` }; }
+  else { const m = diagnose(s, p, kind === 'folder'); st.bad[p] = m; st.msg = { ok: false, t: m + ' Yanlış öğeyi yanındaki Sil düğmesiyle kaldır.' }; loseHeart(); }
+  checkCreate(); renderTree();
+}
+function diagnose(s, p, dir) {
+  const name = base(p), par = parentOf(p);
+  const same = s.goal.find(g => base(g).toLowerCase() === name.toLowerCase());
+  if (same && isDir(same) !== dir) return dir ? `${name} bir dosya olmalı, klasör değil.` : `${name} bir klasör olmalı, dosya değil.`;
+  if (same && base(same) !== name) return isDir(same) ? `Ad yanlış yazılmış: ${base(same)} olmalı. Java paket klasörleri tamamen küçük harfle yazılır.` : `Ad yanlış yazılmış: ${base(same)} olmalı. Dosya adı, içindeki sınıf ya da bileşen adıyla büyük-küçük harf dahil aynıdır.`;
+  if (same) return `Doğru ad, yanlış yer. Olması gereken yer: ${parentOf(same)}. ${placeWhy(par)}`;
+  const stem = x => x.replace(/\.\w+$/, '').toLowerCase();
+  const f = s.goal.find(g => !isDir(g) && stem(base(g)) === stem(name));
+  if (f) return `Uzantı eksik ya da yanlış: ${base(f)} olmalı. VS Code dosyanın dilini uzantısından anlar.`;
+  return 'Bu derste buna gerek yok. Oluşturulacaklar yukarıdaki listede.';
+}
+function placeWhy(par) {
+  if (par.includes('/src/main/resources/')) return 'resources klasörü ayar dosyaları içindir. Buraya konan .java dosyası derlenmez.';
+  if (par.includes('/src/test/')) return 'src/test testler içindir. Uygulama kodu src/main/java altında durur.';
+  if (par.startsWith('backend/') && !par.includes('/com/ellekod/bankapi/')) return 'Java sınıfları com/ellekod/bankapi altında olmalı. Spring yalnızca ana sınıfın paketini ve alt paketlerini tarar.';
+  if (par.startsWith('mobile/src/app/')) return 'app/ içindeki her dosya bir ekran (adres) olur. Tekrar kullanılan bileşenler components/ içinde durur.';
+  return 'Klasör yolu ile paket adı aynı olmalı.';
+}
+function delItem(p) {
+  const st = S.st;
+  [...st.paths].filter(x => x.startsWith(p)).forEach(x => { st.paths.delete(x); st.user.delete(x); delete st.bad[x]; });
+  if (st.sel.startsWith(p)) st.sel = parentOf(p);
+  st.msg = { ok: true, t: base(p) + ' silindi.' };
+  checkCreate(); renderTree();
+}
+function checkCreate() {
+  const s = step(), st = S.st;
+  S.fb = s.goal.every(g => st.paths.has(g)) && !Object.keys(st.bad).length ? { kind: 'ok', title: 'Her şey doğru yerde', msg: 'Gerçek VS Code\'da da aynı yerlere oluşturacaksın. Şimdi dosyanın içini yazalım.' } : null;
+  renderFooter();
+}
+
+/* gerçek dünya adımları: yapılacaklar, yapıştır, klasör kontrolü */
+function taskHtml(s) {
+  return `<h2>${esc(s.title)}</h2><p class="intro">${s.intro}</p><div class="tasks">${s.items.map((t, i) => `<label class="task"><input type="checkbox" id="tk-${S.lesson.id}-${S.i}-${i}" data-tk="${i}"><span>${t}</span></label>`).join('')}</div>`;
+}
+function pasteHtml(s) {
+  return `<h2>${esc(s.title)}</h2><p class="intro">${s.intro}</p><textarea class="paste" id="pa-${S.lesson.id}-${S.i}" spellcheck="false" placeholder="${esc(s.ph)}" aria-label="Terminal çıktısı"></textarea><div id="pres"></div>`;
+}
+function folderHtml(s) {
+  return `<h2>${esc(s.title)}</h2><p class="intro">${s.intro}</p>
+  <label class="pick"><input type="file" id="dir-${S.lesson.id}-${S.i}" data-dir="1" webkitdirectory directory multiple><span class="btn ghost">${esc((s.root || 'backend'))} klasörünü seç</span></label>
+  <p class="small">Dosyaların bilgisayarından çıkmaz. Tarayıcı "yükle" diye sorsa da hiçbir yere gönderilmez, sadece bu sayfada okunur.</p><div id="fres"></div>`;
+}
+const checksHtml = R => `<div class="checks">${R.map(r => `<div class="chk ${r.ok ? 'ok' : r.soft ? 'warn' : 'bad'}"><span class="ic">${r.ok ? ICON.check : r.soft ? '!' : '×'}</span><div><b>${esc(r.label)}</b>${!r.ok && r.msg ? `<div>${esc(r.msg)}</div>` : ''}</div></div>`).join('')}</div>`;
+
+function checkPaste() {
+  const s = step(), t = $('.paste').value;
+  if (!t.trim()) { S.fb = { kind: 'bad', title: 'Kutu boş', msg: 'Terminal çıktısını kopyalayıp kutuya yapıştır.' }; return renderFooter(); }
+  const e = s.errs.find(([re]) => re.test(t));
+  const rows = s.need.map(([re, label]) => ({ ok: re.test(t), label }));
+  if (e) rows.unshift({ ok: false, label: 'Çıktıda bir hata buldum', msg: e[1] });
+  $('#pres').innerHTML = checksHtml(rows);
+  if (e) S.fb = { kind: 'bad', title: 'Çıktıda bir hata var', msg: 'Kırmızı kutudaki açıklamaya göre düzelt, komutu tekrar çalıştır ve yeni çıktıyı yapıştır.' };
+  else if (rows.every(r => r.ok)) S.fb = { kind: 'ok', title: 'Gerçekten çalışıyor!', msg: esc(s.okMsg) };
+  else S.fb = { kind: 'bad', title: 'Henüz tamam değil', msg: 'İşaretsiz satırları çıktında bulamadım. Komutun bitmesini bekleyip çıktının tamamını yapıştırdın mı?' };
+  renderFooter();
+}
+
+const SKIP = /(^|\/)(node_modules|target|\.git|\.expo|\.idea|\.vscode)(\/|$)/;
+function readList(files) { return [...files].map(f => ({ p: (f.webkitRelativePath || f.name).replace(/\\/g, '/'), f })).filter(x => !SKIP.test(x.p)); }
+function findBase(list, marker) {
+  const c = list.filter(x => x.p.split('/').pop() === marker).sort((a, b) => a.p.split('/').length - b.p.split('/').length)[0];
+  return c ? c.p.slice(0, c.p.length - marker.length) : null;
+}
+async function checkProject(list) {
+  const R = [], base = findBase(list, 'pom.xml'), L1 = 'pom.xml doğrudan backend klasöründe';
+  if (base == null) return [{ ok: false, label: L1, msg: 'Seçtiğin klasörde pom.xml yok. Zip\'i açtın mı? ElleKodYazmayiOgren\\backend klasörünü seçtiğinden emin ol.' }];
+  const segs = base.split('/').filter(Boolean), last = segs[segs.length - 1];
+  if (last === 'backend') R.push({ ok: true, label: L1 });
+  else if (segs.includes('backend')) R.push({ ok: false, label: L1, msg: `Zip iki kat açılmış: pom.xml "${base}" içinde. ${last} klasörünün içindekileri bir üst klasöre (backend) taşı, boş kalan ${last} klasörünü sil.` });
+  else R.push({ ok: false, label: L1, msg: `pom.xml "${base}" içinde. Proje ElleKodYazmayiOgren\\backend klasöründe olmalı. Klasörün adını backend yap ya da içindekileri oraya taşı.` });
+  const get = p => list.find(x => x.p === base + p);
+  const t = await get('pom.xml').f.text();
+  const g = /<groupId>com\.ellekod<\/groupId>/.test(t), a = /<artifactId>bank-api<\/artifactId>/.test(t);
+  R.push({ ok: g && a, label: 'Group ve Artifact: com.ellekod / bank-api', msg: !g ? 'pom.xml\'de groupId com.ellekod değil. Initializr\'da Group alanını düzeltip projeyi yeniden oluştur.' : 'pom.xml\'de artifactId bank-api değil. Initializr\'da Artifact alanını düzeltip projeyi yeniden oluştur.' });
+  R.push({ ok: /spring-boot-starter-web(mvc)?<\/artifactId>/.test(t), label: 'Spring Web bağımlılığı', msg: 'pom.xml\'de spring-boot-starter-web yok. Initializr\'da ADD DEPENDENCIES ile Spring Web eklenmemiş. Projeyi yeniden oluştur.' });
+  R.push({ ok: /spring-boot-devtools/.test(t), soft: true, label: 'Spring Boot DevTools bağımlılığı', msg: 'DevTools yok. Zorunlu değil, ama kaydettiğinde uygulamanın kendiliğinden yeniden başlaması için faydalı.' });
+  R.push({ ok: !!get('mvnw.cmd'), label: 'Maven Wrapper (mvnw.cmd)', msg: 'mvnw.cmd yok. Zip\'teki tüm dosyaları (gizli .mvn klasörü dahil) taşıdığından emin ol.' });
+  const appP = 'src/main/java/com/ellekod/bankapi/BankApiApplication.java';
+  if (get(appP)) R.push({ ok: true, label: 'Ana sınıf: com.ellekod.bankapi.BankApiApplication' });
+  else {
+    const other = list.find(x => x.p.startsWith(base + 'src/main/java/') && /Application\.java$/.test(x.p));
+    R.push({ ok: false, label: 'Ana sınıf: com.ellekod.bankapi.BankApiApplication', msg: other ? `Ana sınıf başka yerde: ${other.p.slice(base.length)}. Group veya Artifact farklı girilmiş. Doğru ayarlarla projeyi yeniden oluştur.` : 'src/main/java altında ana sınıf yok. Zip\'in tamamını taşıdın mı?' });
+  }
+  return R;
+}
+async function checkFile(s, list) {
+  const marker = s.root === 'mobile' ? 'package.json' : 'pom.xml';
+  const base = findBase(list, marker);
+  if (base == null) return { err: `Seçtiğin klasörde ${marker} yok. ElleKodYazmayiOgren\\${s.root} klasörünü seç.` };
+  const fe = list.find(x => x.p === base + s.file);
+  if (!fe) {
+    const name = s.file.split('/').pop(), other = list.find(x => x.p.endsWith('/' + name));
+    return { err: other ? `${name} bulundu ama yanlış yerde: ${other.p.slice(base.length)}. Olması gereken yer: ${s.file}` : `${s.file} dosyası yok. VS Code'da oluşturup kaydettin mi? Adındaki büyük/küçük harflere de bak.` };
+  }
+  const raw = (await fe.f.text()).replace(/\r/g, '').split('\n');
+  const got = raw.map((t, n) => ({ t, n })).filter(x => x.t.trim() && !/^\s*(\/\/|\/\*|\*)/.test(x.t));
+  const exp = s.lines.filter(Boolean), marks = {}, miss = {};
+  const ev = (e, g) => evalLine(e, g.t, s.lang);
+  const extra = g => ({ ok: false, msg: 'Bu satır burada beklenmiyor. Fazla mı, yoksa yanlış yere mi yazıldı?', html: `<span class="sq">${esc(g.t.trim())}</span>` });
+  let i = 0, j = 0;
+  while (i < got.length || j < exp.length) {
+    if (j >= exp.length) { marks[got[i].n] = extra(got[i]); i++; continue; }
+    if (i >= got.length) { (miss.end = miss.end || []).push(exp[j]); j++; continue; }
+    const r = ev(exp[j], got[i]);
+    if (r.ok) { marks[got[i].n] = r; i++; j++; continue; }
+    if (j + 1 < exp.length && ev(exp[j + 1], got[i]).ok) { (miss[got[i].n] = miss[got[i].n] || []).push(exp[j]); j++; continue; }
+    if (i + 1 < got.length && ev(exp[j], got[i + 1]).ok) { marks[got[i].n] = extra(got[i]); i++; continue; }
+    marks[got[i].n] = r; i++; j++;
+  }
+  return { raw, marks, miss };
+}
+function fileView(s, res) {
+  const probs = [];
+  const missRows = (arr, at) => arr.map(e => { probs.push([at, 'Eksik satır: ' + e.d]); return `<div class="ln bad miss"><span class="g">+</span><div class="lc" style="--ind:${e.i}"><div class="sqp"><div class="msg">Burada bir satır eksik: ${esc(e.d)}</div></div></div></div>`; }).join('');
+  let rows = '';
+  res.raw.forEach((t, n) => {
+    if (res.miss[n]) rows += missRows(res.miss[n], n + 1);
+    const m = res.marks[n];
+    if (m && !m.ok) probs.push([n + 1, m.msg]);
+    rows += `<div class="ln ${m ? (m.ok ? 'ok' : 'bad') : ''}"><span class="g">${n + 1}</span><div class="lc"><span class="ro">${esc(t) || ' '}</span>${m && !m.ok ? `<div class="sqp"><div class="code">${m.html}</div><div class="msg">${esc(m.msg)}</div></div>` : ''}</div></div>`;
+  });
+  if (res.miss.end) rows += missRows(res.miss.end, res.raw.length);
+  const html = `<div class="vsc"><div class="vsc-title"><span class="logo"></span><span class="t">${esc(s.file.split('/').pop())} — senin dosyan</span></div><div class="ed">
+    <div class="crumb">${(s.root + '/' + s.file).split('/').map(esc).join(' › ')}</div><div class="lines">${rows}</div>
+    <div class="panel"><div class="ph"><span class="on">PROBLEMS <span class="cnt">${probs.length}</span></span></div><div class="probs">${probs.length ? probs.map(([n, m]) => `<div class="pr"><span class="dot">●</span><span>${esc(m)}</span><span class="where">[Ln ${n}]</span></div>`).join('') : '<div class="none">Sorun yok.</div>'}</div></div></div></div>`;
+  return { html, count: probs.length };
+}
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (!S) return;
+  if (t.dataset.tk != null) { S.st.tk[+t.dataset.tk] = t.checked; renderFooter(); return; }
+  if (!t.dataset.dir) return;
+  const s = step(), list = readList(t.files || []); t.value = '';
+  if (!list.length) return;
+  $('#fres').innerHTML = '<p class="small">Okunuyor…</p>';
+  try {
+    if (s.mode === 'project') {
+      const R = await checkProject(list); $('#fres').innerHTML = checksHtml(R);
+      S.fb = R.every(r => r.ok || r.soft) ? { kind: 'ok', title: 'Proje doğru kurulmuş', msg: 'pom.xml\'in yeri, paket adı ve bağımlılıklar tamam.' } : { kind: 'bad', title: 'Kurulumda düzeltilecek yer var', msg: 'Kırmızı satırlardaki açıklamaya göre düzelt, sonra klasörü tekrar seç.' };
+    } else {
+      const res = await checkFile(s, list);
+      if (res.err) { $('#fres').innerHTML = checksHtml([{ ok: false, label: 'Dosya bulunamadı', msg: res.err }]); S.fb = { kind: 'bad', title: 'Dosyayı bulamadım', msg: 'Açıklamaya göre düzelt, sonra klasörü tekrar seç.' }; }
+      else { const v = fileView(s, res); $('#fres').innerHTML = v.html; S.fb = v.count ? { kind: 'bad', title: v.count + ' sorun var', msg: 'VS Code\'da düzelt, kaydet (Ctrl+S) ve klasörü tekrar seç.' } : { kind: 'ok', title: 'Dosyan doğru!', msg: 'Gerçek dosyan satır satır kontrol edildi.' }; }
+    }
+  } catch (err) { $('#fres').innerHTML = checksHtml([{ ok: false, label: 'Klasör okunamadı', msg: 'Tarayıcı dosyaları okuyamadı. Sayfayı yenileyip tekrar dene.' }]); }
+  renderFooter();
+});
+
+/* bitiş */
+function finish() {
+  const l = S.lesson, earned = Math.max(5, 15 - S.kopya * 2 - S.wrong);
+  P.count = P.count || {}; P.count[l.id] = cntOf(l.id) + 1;
+  P.done[l.id] = true; P.xp += earned;
+  const today = new Date().toISOString().slice(0, 10), y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  if (P.last !== today) { P.streak = P.last === y ? P.streak + 1 : 1; P.last = today; }
+  save(); renderStats();
+  const nxt = ALL[ALL.indexOf(l) + 1];
+  main.innerHTML = `<div class="done-wrap">
+    <div class="eyebrow">Ders ${l.num} bitti</div><h2>${esc(l.title)}: tamam!</h2>
+    <div class="tiles">
+      <div class="tile" style="border-color:var(--ok)"><div class="h" style="background:var(--ok)">Kazanılan XP</div><div class="v">+${earned}</div></div>
+      <div class="tile" style="border-color:var(--bad)"><div class="h" style="background:var(--bad)">Yanlış</div><div class="v">${S.wrong}</div></div>
+      <div class="tile" style="border-color:var(--accent)"><div class="h" style="background:var(--accent)">Kopya</div><div class="v">${S.kopya}</div></div></div>
+    <div class="vs-task"><h3>Şimdi VS Code'da</h3><p>${esc(l.vs)}</p></div>
+    <div class="card"><h3>Ustalık: seviye ${Math.min(P.count[l.id], 3)}/3</h3><p style="margin:0">${P.count[l.id] >= 3 ? 'Bu derste ustalaştın. Ara sıra tekrar ederek taze tut.' : `Bu dersi tekrar ettiğinde soluk yazı <b class="ink">${GHN[GH[Math.min(P.count[l.id], 2)]]}</b> olacak. Bir gün ara verip tekrar etmek en kalıcı öğrenmeyi sağlar.`}</p></div>
+    <div class="card"><h3>Pekiştir</h3><div class="links">${l.study.map(([t, u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>
+    <div class="row-btns">${nxt ? `<button class="btn g" data-act="start" data-id="${nxt.id}">Sonraki ders: ${esc(nxt.title)}</button>` : ''}<button class="btn ghost" data-act="home">Patikaya dön</button></div></div>`;
+  S = null; window.scrollTo(0, 0);
+}
+
+/* olaylar */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'home') { document.querySelector('.overlay')?.remove(); renderHome(); window.scrollTo(0, 0); }
+  if (a === 'start') startLesson(b.dataset.id);
+  if (a === 'restart') { document.querySelector('.overlay')?.remove(); startLesson(S.lesson.id); }
+  if (a === 'pick') pick(+b.dataset.i);
+  if (a === 'check') mainAction();
+  if (a === 'next') mainAction();
+  if (a === 'hint') hint();
+  if (a === 'pickdir') $('[data-dir]')?.click();
+  if (a === 'sel') { S.st.creating = null; S.st.sel = b.dataset.p; renderTree(); }
+  if (a === 'newfile' || a === 'newfolder') { S.st.creating = a === 'newfile' ? 'file' : 'folder'; renderTree(); }
+  if (a === 'del') delItem(b.dataset.p);
+  if (a === 'hs') tourShow(+b.dataset.k);
+  if (a === 'ghost') { S.ghost = b.dataset.g; applyGhost(); }
+  if (a === 'goline') document.querySelector(`.li[data-i="${b.dataset.i}"]`)?.focus();
+  if (a === 'reset') {
+    if (b.dataset.sure) { P = { done: {}, xp: 0, streak: 0, last: null }; save(); renderHome(); }
+    else { b.dataset.sure = '1'; b.textContent = 'Emin misin? Tekrar bas'; }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!S || e.target.matches('input, textarea')) return;
+  const s = step();
+  if (s.type === 'quiz' && /^[1-4]$/.test(e.key)) { const btn = document.querySelectorAll('.opt')[+e.key - 1]; if (btn && !btn.disabled) pick(+e.key - 1); }
+  if (e.key === 'Enter' && !e.target.matches('button')) { e.preventDefault(); if (s.type === 'info') next(); else mainAction(); }
+});
+
+renderHome();
+</script>
