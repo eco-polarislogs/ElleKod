@@ -2,6 +2,8 @@
 
 **Spring Boot ve React Native'i yapay zekaya yazdırmadan, kendi elinle yazarak öğrenmek için Duolingo tarzı bir öğrenme patikası.**
 
+**Hemen başla: https://eco-polarislogs.github.io/ElleKod/** (kurulum yok, tarayıcıda açılır)
+
 Banka uygulaması geliştirerek ilerlersin. Bakiye, para yatırma, transfer, işlem defteri gibi her kavram önce sitede küçük alıştırmalarla pekişir. Sonra aynı kodu VS Code'da gerçek projene yazarsın ve site gerçek dosyanı satır satır kontrol eder.
 
 > Yapay zeka elbette kullanılmalı. Ama ürettiği kodun doğru olup olmadığını görebilmek için önce kendi elinle yazabilmek gerekir. Bu proje o refleksi geri kazanmak için var.
@@ -66,6 +68,7 @@ Bitirdiğin her dersi istediğin kadar tekrar edebilirsin. Her tekrarda soluk ya
 | **Açıklamadan yaz** | Sadece açıklamaya bakarak satırı yazarsın | Hafızadan geri çağırma |
 | Gerçek dosya kontrolü | VS Code'daki dosyanı siteye okutursun | Gerçek projeye aktarma |
 | Çıktı yorumlama | Terminal çıktını yapıştırırsın | Hata ayıklama |
+| **Gerçek kodu oku** | Fineract, petclinic, iyzico gibi projelerden alınmış, notlu kısa kod parçalarını okursun | Başkasının kodunu anlama |
 
 ### Günlük tekrar
 
@@ -77,7 +80,7 @@ Ayrıca: günlük XP hedefi (10 / 20 / 30 / 50), gün serisi, 10 rozet, kalpler,
 
 ## Müfredat: Junior'dan Senior'a
 
-20 ünite, 62 ders. Her ünitenin altında kalıpların alındığı açık kaynak repolar listelenir.
+21 ünite, 66 ders. Her ünitenin altında kalıpların alındığı açık kaynak repolar listelenir.
 
 ### Junior: tek başına küçük bir özelliği uçtan uca yazabilmek
 
@@ -114,6 +117,12 @@ Ayrıca: günlük XP hedefi (10 / 20 / 30 / 50), gün serisi, 10 rozet, kalpler,
 | 19 | İleri mobil | `memo`, çek-yenile, offline, EAS Build |
 | 20 | Ekip ve liderlik | Kod incelemesi, tasarım dokümanı, mentorluk, teknik borç |
 
+### Türkiye: Türk bankacılığına özgü konular
+
+| Ünite | Konu | Öne çıkanlar |
+|---|---|---|
+| 21 | Türkiye'de bankacılık | TR IBAN ve mod 97 doğrulama, mobilde IBAN biçimlendirme, ÖHVPS açık bankacılık (rıza akışı, zorunlu başlıklar), FAST ve Kolay Adres, iyzico tarzı HMAC imzalama |
+
 Dersler Spring Boot 4 ve güncel Expo (`src/app` yapısı) ile uyumludur. Sürümler arasında değişen paketlerde (`@WebMvcTest`, Flyway) iki sürümün yazımı da kabul edilir.
 
 ---
@@ -122,15 +131,72 @@ Dersler Spring Boot 4 ve güncel Expo (`src/app` yapısı) ile uyumludur. Sürü
 
 ### Siteyi açmak
 
-`ogrenme-sitesi/elle-kod.html` dosyasını tarayıcıda aç. Kurulum gerekmez.
+Kurulum gerekmez. Üç yol var; en kolayı ilki.
 
-VS Code kullanıyorsan **Live Server** eklentisiyle açmak daha rahattır. Bir terminalden de açabilirsin:
+#### 1. İnternetten aç (herkes için, önerilen)
+
+Site GitHub Pages ile yayınlanır. Linke sahip herkes, tarayıcısından hiçbir şey kurmadan açabilir:
+
+**https://eco-polarislogs.github.io/ElleKod/**
+
+Telefonda da çalışır. Ana ekrana ekleyip (Paylaş → Ana Ekrana Ekle) uygulama gibi açabilirsin.
+
+> Bu adres, depo sahibinin GitHub Pages'i bir kez açmasıyla çalışmaya başlar. Nasıl yapıldığı aşağıda, [Depo sahibi için: GitHub Pages'i açmak](#depo-sahibi-için-github-pagesi-açmak) bölümünde.
+
+#### 2. Bilgisayarında aç (internet olmadan da)
+
+1. Depoyu indir: GitHub'da **Code → Download ZIP**, ya da:
+   ```bash
+   git clone https://github.com/eco-polarislogs/ElleKod.git
+   ```
+2. `ogrenme-sitesi/index.html` dosyasına **çift tıkla**. Varsayılan tarayıcında açılır.
+
+Her seferinde kolay açmak için masaüstüne kısayol koyabilirsin: `index.html`'e sağ tıkla → **Gönder → Masaüstü (kısayol oluştur)**. Ya da tarayıcıda açıkken yer imlerine ekle.
+
+> Yazı tipleri Google Fonts'tan gelir. İnternet yoksa site yine çalışır, sadece yazı tipleri sistem yazı tipine döner.
+
+#### 3. VS Code içinden aç
+
+Projeyi zaten VS Code'da açıyorsan: **Live Server** eklentisini kur, `ogrenme-sitesi/index.html`'e sağ tıkla → **Open with Live Server**. Ya da terminalden:
 
 ```bash
 npx serve ogrenme-sitesi
 ```
 
-İlerlemen (bitirilen dersler, XP, seri, rozetler, zayıf satırlar) tarayıcının yerel depolamasında saklanır. Başka bir tarayıcıda ya da cihazda sıfırdan başlar.
+### İlerlemen nerede saklanır?
+
+Bitirdiğin dersler, XP, seri, rozetler ve zorlandığın satırlar **tarayıcının yerel depolamasında** tutulur. Sunucuya gönderilmez, hesap gerekmez.
+
+Bunun bir sonucu var: her tarayıcı ve her adres ayrı bir ilerleme tutar. Örneğin GitHub Pages adresindeki ilerleme, dosyaya çift tıklayarak açtığındaki ilerlemeyle aynı değildir. Bu yüzden **hep aynı yoldan açman** en rahatıdır.
+
+Başka bir cihaza ya da adrese geçmen gerekirse sağdaki **İlerlemeni taşı** kartını kullan:
+
+1. Eski yerde **Kodu kopyala**.
+2. Yeni yerde **Kod yapıştır** → **Yükle**.
+
+### Depo sahibi için: GitHub Pages'i açmak
+
+Bir kez yapılır; sonra her `git push`'tan bir iki dakika sonra site kendiliğinden güncellenir.
+
+1. Değişiklikleri gönder: `git add .`, `git commit -m "..."`, `git push`
+2. GitHub'da depoyu aç → **Settings** → soldaki menüden **Pages**.
+3. **Build and deployment** altında **Source: Deploy from a branch** seç.
+4. **Branch: `main`**, klasör: **`/ (root)`** → **Save**.
+5. Bir iki dakika sonra aynı sayfanın üstünde adres görünür: `https://eco-polarislogs.github.io/ElleKod/`
+
+GitHub Pages ücretsiz hesapta sadece **herkese açık (public)** depolarda çalışır. Depo gizliyse **Settings → General → Danger Zone → Change visibility** ile herkese açık yap.
+
+Kök klasördeki `index.html`, ziyaretçiyi doğrudan `ogrenme-sitesi/` sayfasına yönlendirir. `.nojekyll` dosyası da GitHub'ın dosyaları değiştirmeden yayınlamasını sağlar.
+
+### Siteyi düzenleyenler için
+
+Kaynak dosya `ogrenme-sitesi/elle-kod.html`'dir. Bu dosya Claude Artifact biçimindedir; başında `<!doctype html>` ve `<head>` yoktur. Tarayıcıda ve GitHub Pages'te açılan `index.html` ondan üretilir. `elle-kod.html`'i değiştirdikten sonra şunu çalıştır:
+
+```bash
+node ogrenme-sitesi/build.js
+```
+
+Ders dosyalarını (`u-*.js`, `kaynak-kod.js`, `extras.js`) değiştirmek için derleme gerekmez; doğrudan kullanılırlar.
 
 ### Gerekenler
 
@@ -146,7 +212,7 @@ Maven kurmana gerek yok; Spring Initializr projeye `mvnw` (Maven Wrapper) ekler.
 
 ### İlk gün
 
-1. Siteyi aç ve **1.1 VS Code turu** dersiyle başla.
+1. Siteyi aç (en kolayı: https://eco-polarislogs.github.io/ElleKod/) ve **1.1 VS Code turu** dersiyle başla.
 2. **1.3**'te Spring Initializr ile `backend` klasörünü oluştur. Site klasörünü kontrol eder.
 3. **1.4**'te ilk endpoint'ini önce sitede, sonra VS Code'da yaz. Site gerçek dosyanı okur.
 4. Her gün en az bir **Günlük tekrar** yap.
@@ -158,11 +224,16 @@ Maven kurmana gerek yok; Spring Initializr projeye `mvnw` (Maven Wrapper) ekler.
 ```
 ElleKodYazmayiOgren/
 ├── README.md
+├── index.html          # Ziyaretçiyi ogrenme-sitesi/ sayfasına yönlendirir
+├── .nojekyll           # GitHub Pages dosyaları olduğu gibi yayınlasın
 ├── ogrenme-sitesi/
-│   ├── elle-kod.html   # Uygulama: arayüz, ders motoru, Ünite 1–4
+│   ├── index.html      # Tarayıcıda açılan sayfa (build.js üretir)
+│   ├── elle-kod.html   # Kaynak: arayüz, ders motoru, Ünite 1–4
+│   ├── build.js        # elle-kod.html → index.html
 │   ├── u-junior.js     # Ünite 5–7
 │   ├── u-mid.js        # Ünite 8–13
 │   ├── u-senior.js     # Ünite 14–20
+│   ├── kaynak-kod.js   # Gerçek kodu oku adımları ve Ünite 21
 │   └── extras.js       # Günlük tekrar, rozetler, hedef, ses, kaynaklar
 ├── backend/            # Senin yazacağın Spring Boot projesi (Ders 1.3'te oluşur)
 └── mobile/             # Senin yazacağın Expo projesi (Ders 3.1'de oluşur)
@@ -198,7 +269,7 @@ Sitedeki **Kaynaklar** sayfasında da aynı liste bulunur. Repolar kod okuma al�
 ### Açık kaynak banka backend projeleri
 
 - [apache/fineract](https://github.com/apache/fineract): gerçek ölçekte açık kaynak core banking, Spring Boot ile çalışır
-- [brtacer/BankofMars](https://github.com/brtacer/BankofMars): Spring Cloud (Gateway, Config, OpenFeign, Zipkin) ile mikroservis banka
+- [brtacer/BankofMars](https://github.com/brtacer/BankofMars): mikroservis banka (Account, Transaction, Card, Auth servisleri, API Gateway, Config Server); transfer RabbitMQ mesajıyla ilerler. Lisans dosyası yok, sadece okuma için
 - [radek203/MiniBankProject](https://github.com/radek203/MiniBankProject): Java 21, Spring Boot 3 ve Kafka ile dağıtık banka simülasyonu
 - [kartik1502/Spring-Boot-Microservices-Banking-Application](https://github.com/kartik1502/Spring-Boot-Microservices-Banking-Application): Spring Cloud ve Spring Security ile mikroservis banka
 - [spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic): Spring'in referans uygulaması
@@ -206,12 +277,22 @@ Sitedeki **Kaynaklar** sayfasında da aynı liste bulunur. Repolar kod okuma al�
 
 ### React Native banka ve fintech uygulamaları
 
-- [tanaka878/banking-app](https://github.com/tanaka878/banking-app): React Native ve Spring, bu projeyle aynı yığın
-- [edrickleong/smartbank](https://github.com/edrickleong/smartbank): Expo Router, TypeScript, react-hook-form + zod
+- [edrickleong/smartbank](https://github.com/edrickleong/smartbank): Expo Router grupları, react-hook-form + zod, Supabase. Lisans dosyası yok, sadece okuma için
+- [obytes/react-native-template-obytes](https://github.com/obytes/react-native-template-obytes): MIT; `src/lib/api` içinde axios istemcisi ve React Query sağlayıcısı
 - [FreeAppSource/bank-finance-app](https://github.com/FreeAppSource/bank-finance-app): Expo Router ile banka arayüzü
 - [codingwithashu/spendy-react-native](https://github.com/codingwithashu/spendy-react-native): ekranlardan ayrılmış API katmanı
 - [dluismendezpy/coop-bank-app](https://github.com/dluismendezpy/coop-bank-app): Apache-2.0 lisanslı banka uygulaması
 - [ReactNativeNews/React-Native-Apps](https://github.com/ReactNativeNews/React-Native-Apps): açık kaynak React Native uygulamaları listesi
+
+### Türkiye'de bankacılık
+
+Türk banka uygulamalarının kaynak kodu kapalıdır, ama uydukları kurallar ve bazı istemciler herkese açıktır:
+
+- [ÖHVPS API İlke ve Kuralları](https://ohvps.github.io/): BKM'nin açık bankacılık standardı (HBH, ÖBH, rıza akışı, `X-Request-ID`, `X-ASPSP-Code` gibi başlıklar). Aktif sürüm 2.0.1, yollar `/ohvps/hbh/s2.0/...`
+- [BKM: Ödeme Hizmetleri Veri Paylaşım Servisleri](https://bkm.com.tr/urunler-ve-hizmetler/odeme-hizmetleri-veri-paylasim-servisleri/) ve [Kolay Adres](https://bkm.com.tr/urunler-ve-hizmetler/kolay-adres/)
+- [TCMB: FAST](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Odeme+Sistemleri/Turkiyedeki+Odeme+Sistemleri/Elektronik+Fon+Transfer+%28EFT%29+Sistemi): 7/24 anlık ödeme sistemi
+- [iyzico/iyzipay-java](https://github.com/iyzico/iyzipay-java): MIT lisanslı ödeme istemcisi; HMAC-SHA256 imzalama, `BigDecimal` tutarlar
+- [Vikipedi: IBAN](https://tr.wikipedia.org/wiki/IBAN): TR IBAN yapısı ve mod 97 doğrulama
 
 ### Türkçe eğitmenler ve kurslar
 
@@ -237,6 +318,22 @@ Sitedeki **Kaynaklar** sayfasında da aynı liste bulunur. Repolar kod okuma al�
 Video bağlantıları belirli bir videoya değil, YouTube'da ilgili aramaya gider. Böylece her zaman en güncel anlatımı seçebilirsin.
 
 ---
+
+## Okunan gerçek kodlar
+
+Derslerdeki "Gerçek kodu oku" adımları, aşağıdaki dosyalar açılıp okunarak hazırlandı. Sadece lisansı izin veren (Apache-2.0, MIT) projelerden kısa, birebir alıntı yapıldı; lisansı olmayan projeler anlatıldı ama alıntılanmadı.
+
+| Ders | Proje | Dosya | Öğrettiği |
+|---|---|---|---|
+| 5.3 | spring-petclinic | `owner/OwnerRepository.java` | Metot adından sorgu, `Page`, `Optional` |
+| 6.1 | obytes şablonu | `src/lib/api/client.tsx` | axios, ortam değişkeninden API adresi |
+| 8.1 | Apache Fineract | `monetary/domain/Money.java` | Parayı para birimiyle sarmak, `setScale`, `compareTo` |
+| 9.2 | RealWorld | `api/exception/CustomizeExceptionHandler.java` | `@RestControllerAdvice`, 422, eski `javax` paketleri |
+| 10.3 | spring-petclinic | `owner/OwnerControllerTests.java` | `@WebMvcTest`, `@MockitoBean` |
+| 12.1 | obytes şablonu | `src/lib/api/provider.tsx` | React Query sağlayıcısı |
+| 17.1 | Apache Fineract | `journalentry/domain/JournalEntry.java` | Yevmiye kaydı, statik fabrika metodu, sabit enum kodları |
+| 17.2 | Apache Fineract | `commands/service/IdempotencyKeyResolver.java` | Idempotency anahtarı çözümleme |
+| 21.4 | iyzipay-java | `IyziAuthV2Generator.java` | HMAC-SHA256 ile istek imzalama |
 
 ## Öğrenme yöntemi
 

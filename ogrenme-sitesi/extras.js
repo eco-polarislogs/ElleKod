@@ -252,14 +252,14 @@ const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURICompo
 const RES = [
   ['Açık kaynak banka backend projeleri', 'Kod okuma alıştırması için. Kopyalama; paket yapısına, isimlendirmeye ve kuralların nerede durduğuna bak.', [
     ['apache/fineract', 'https://github.com/apache/fineract', 'Gerçek ölçekte açık kaynak core banking. Spring Boot ile tek jar olarak çalışır; muhasebe, kredi, tasarruf modülleri.'],
-    ['brtacer/BankofMars', 'https://github.com/brtacer/BankofMars', 'Mikroservis banka: Java 17, Spring Security, Spring Cloud (OpenFeign, Config Server, Gateway, Zipkin), PostgreSQL.'],
+    ['brtacer/BankofMars', 'https://github.com/brtacer/BankofMars', 'Mikroservis banka: Account, Transaction, Card, Customer, Auth servisleri, API Gateway ve Config Server. Transfer RabbitMQ mesajıyla AccountService\'e gider. Lisans dosyası yok: sadece okuma için.'],
     ['radek203/MiniBankProject', 'https://github.com/radek203/MiniBankProject', 'Dağıtık banka simülasyonu: Java 21, Spring Boot 3, Kafka.'],
     ['kartik1502/Spring-Boot-Microservices-Banking-Application', 'https://github.com/kartik1502/Spring-Boot-Microservices-Banking-Application', 'Spring Data JPA, Spring Cloud ve Spring Security ile mikroservis banka.'],
     ['spring-projects/spring-petclinic', 'https://github.com/spring-projects/spring-petclinic', 'Banka değil ama Spring\'in referans uygulaması: en temiz başlangıç.'],
     ['Java Guides: Banking Application using Spring Boot', 'https://www.javaguides.net/2023/08/banking-application-using-spring-boot.html', 'Yazılı adım adım banka REST API rehberi (JPA, MySQL).']]],
   ['React Native banka ve fintech uygulamaları', 'Ekran akışları, klasör yapısı ve form/doğrulama kalıpları için.', [
-    ['tanaka878/banking-app', 'https://github.com/tanaka878/banking-app', 'React Native önyüz + Spring backend: senin yığınının aynısı.'],
-    ['edrickleong/smartbank', 'https://github.com/edrickleong/smartbank', 'Expo Router, TypeScript, react-hook-form + zod.'],
+    ['edrickleong/smartbank', 'https://github.com/edrickleong/smartbank', 'Expo Router grupları: (onboarding) ve (unauthenticated); react-hook-form + zod; Supabase. Lisans dosyası yok: sadece okuma için.'],
+    ['obytes/react-native-template-obytes', 'https://github.com/obytes/react-native-template-obytes', 'MIT. src/lib/api: axios istemcisi ve React Query sağlayıcısı; env.ts ile zod doğrulamalı ortam değişkenleri.'],
     ['FreeAppSource/bank-finance-app', 'https://github.com/FreeAppSource/bank-finance-app', 'Expo Router; her ekran bir dosya.'],
     ['codingwithashu/spendy-react-native', 'https://github.com/codingwithashu/spendy-react-native', 'API katmanı ekranlardan ayrı (src/lib/api).'],
     ['dluismendezpy/coop-bank-app', 'https://github.com/dluismendezpy/coop-bank-app', 'Apache-2.0 lisanslı React Native banka uygulaması.'],
@@ -286,10 +286,55 @@ const RES = [
     ['notJust.dev', YT('notJust dev React Native'), 'Uçtan uca React Native uygulama yapımları.'],
     ['Expo belgeleri', 'https://docs.expo.dev', 'Expo Router, SecureStore, EAS Build.'],
     ['react.dev', 'https://react.dev/learn', 'React\'in resmi öğrenme yolu.']]],
+  ['Türkiye\'de bankacılık', 'Türk banka uygulamalarının kaynak kodu kapalıdır; ama uydukları kurallar ve bazı istemciler açıktır. Ünite 21 bunlardan yazıldı.', [
+    ['ÖHVPS API İlke ve Kuralları', 'https://ohvps.github.io/', 'BKM\'nin açık bankacılık standardı: HBH, ÖBH, rıza akışı, X-Request-ID gibi zorunlu başlıklar. Aktif sürüm 2.0.1.'],
+    ['BKM: Ödeme Hizmetleri Veri Paylaşım Servisleri', 'https://bkm.com.tr/urunler-ve-hizmetler/odeme-hizmetleri-veri-paylasim-servisleri/', 'Katılımcı bankalar ve hizmetlerin tanımı.'],
+    ['TCMB: FAST ve EFT', 'https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Odeme+Sistemleri/Turkiyedeki+Odeme+Sistemleri/Elektronik+Fon+Transfer+%28EFT%29+Sistemi', '7/24 anlık ödeme sistemi FAST\'in resmi tanımı.'],
+    ['BKM: Kolay Adres', 'https://bkm.com.tr/urunler-ve-hizmetler/kolay-adres/', 'Telefon, e-posta, TCKN ile para gönderme; en fazla 5 tanım.'],
+    ['iyzico/iyzipay-java', 'https://github.com/iyzico/iyzipay-java', 'MIT. Türk ödeme kuruluşunun Java istemcisi: HMAC-SHA256 imzalama, BigDecimal tutarlar.'],
+    ['Vikipedi: IBAN', 'https://tr.wikipedia.org/wiki/IBAN', 'TR IBAN 26 hane: TR + 2 kontrol + 5 banka kodu + 1 rezerv + 16 hesap; mod 97 doğrulama.']]],
   ['Bu sitenin öğrenme yöntemi', 'Alıştırma türlerinin dayandığı araştırmalar.', [
     ['Parsons Problems and Beyond (sistematik literatür taraması)', 'https://acris.aalto.fi/ws/portalfiles/portal/131069230/Parsons_Problems_and_Beyond_-_Systematic_Literature_Review_and_Empirical_Study_Designs_.pdf', 'Satır sıralama alıştırmalarının etkisi üzerine yapılan çalışmaların derlemesi.'],
     ['Parsons problemleri ve öz yeterlik (arXiv)', 'https://arxiv.org/abs/2311.18115', 'Satır sıralamanın, sıfırdan kod yazmaya göre daha az bilişsel yük getirdiğini tartışan çalışma.']]],
 ];
+/* ---------- İlerlemeyi taşı (her adres ve tarayıcı ayrı saklar) ---------- */
+function backupHtml() {
+  return `<div class="card"><h3>İlerlemeni taşı</h3><p style="margin:0 0 8px">İlerleme her tarayıcıda ve her adreste ayrı saklanır. Başka bir cihaza ya da adrese geçerken kodu kopyala, orada yapıştır.</p>
+    <div class="links"><button class="chip" data-act="bk-copy">Kodu kopyala</button><button class="chip" data-act="bk-open">Kod yapıştır</button></div>
+    <div id="bk" hidden><textarea id="bk-text" class="bk-text" rows="3" spellcheck="false" aria-label="İlerleme kodu"></textarea><button class="chip" data-act="bk-load">Yükle</button></div></div>`;
+}
+const encodeP = () => btoa(unescape(encodeURIComponent(JSON.stringify(P))));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'bk-copy') {
+    const code = encodeP();
+    const show = () => { $('#bk').hidden = false; const t = $('#bk-text'); t.value = code; t.select(); toast('Kodu seçtim; Ctrl+C ile kopyala.'); };
+    try { navigator.clipboard.writeText(code).then(() => toast('İlerleme kodu kopyalandı.'), show); } catch (err) { show(); }
+  }
+  if (a === 'bk-open') { $('#bk').hidden = false; $('#bk-text').focus(); }
+  if (a === 'bk-load') {
+    try {
+      const d = JSON.parse(decodeURIComponent(escape(atob($('#bk-text').value.trim()))));
+      if (!d || typeof d.done !== 'object') throw new Error('biçim');
+      P = Object.assign({ done: {}, count: {}, xp: 0, streak: 0, last: null }, d);
+      save(); renderHome(); toast('İlerleme yüklendi.');
+    } catch (err) { toast('Kod okunamadı. Tamamını kopyaladığından emin ol.'); }
+  }
+});
+
+/* ---------- Gerçek kodu oku ---------- */
+function readHtml(s) {
+  const lines = s.code.split('\n'), at = {};
+  s.notes.forEach(([n], k) => { at[n] = (at[n] ? at[n] + ',' : '') + (k + 1); });
+  return `<h2>${esc(s.title)}</h2><p class="intro">${s.intro}</p>
+  <div class="vsc"><div class="vsc-title"><span class="logo"></span><span class="t">${esc(s.src.path.split('/').pop())} · ${esc(s.src.repo)}</span></div>
+    <div class="crumb">${esc(s.src.path)}</div>
+    <div class="rlines">${lines.map((t, i) => `<div class="rl${at[i + 1] ? ' mark' : ''}"><span class="g">${at[i + 1] ? `<b>${at[i + 1]}</b>` : i + 1}</span><span class="ro">${esc(t) || ' '}</span></div>`).join('')}</div></div>
+  <ol class="rnotes">${s.notes.map(([, t]) => `<li>${t}</li>`).join('')}</ol>
+  <p class="small">Kaynak: <a href="${s.src.url}" target="_blank" rel="noopener">${esc(s.src.repo)} / ${esc(s.src.path)}</a> · Lisans: ${esc(s.src.license)} · Öğrenme amaçlı kısa alıntı.</p>`;
+}
+
 function renderResources() {
   S = null; renderStats();
   main.innerHTML = `<div class="res"><div class="eyebrow">Kaynaklar</div><h1 class="res-h">Banka projeleri, eğitmenler ve uzmanlar</h1>

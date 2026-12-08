@@ -348,6 +348,19 @@ button.chip { cursor: pointer; }
 .res { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
 .res-h { font-size: clamp(26px, 4vw, 36px); }
 
+/* gerçek kodu oku */
+.rlines { padding: 8px 0 12px; overflow-x: auto; font-size: 13px; }
+.rl { display: grid; grid-template-columns: 46px minmax(0, 1fr); min-height: 22px; }
+.rl .g { text-align: right; padding-right: 12px; color: var(--ed-dim); line-height: 22px; font-size: 12px; user-select: none; }
+.rl .ro { line-height: 22px; min-height: 22px; }
+.rl.mark { background: rgba(255,122,51,.12); box-shadow: inset 3px 0 0 var(--accent); }
+.rl.mark .g b { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: var(--accent); color: #fff; font-family: var(--f-body); font-size: 11px; }
+.rnotes { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 75ch; }
+.rnotes li::marker { font-weight: 800; color: var(--accent); }
+.q small { font-weight: 600; color: var(--muted); font-size: 13px; }
+
+.bk-text { width: 100%; margin: 8px 0; font-family: var(--f-mono); font-size: 12px; border: 2px solid var(--line); border-radius: 10px; padding: 8px; background: var(--surface-2); color: var(--ink); resize: vertical; }
+
 /* create workspace */
 .vsc-body.ws { grid-template-columns: 44px 290px minmax(0,1fr); min-height: 330px; }
 .exp2 { background: var(--ed-side); border-right: 1px solid var(--ed-line); padding: 6px 0 10px; font-size: 13px; min-width: 0; overflow-x: auto; }
@@ -475,10 +488,11 @@ const SDT = q => ['Sadık Turan: ' + q, yt('Sadık Turan ' + q)];
 const BTKL = q => ['BTK Akademi: ' + q, BTK];
 const REPO = (n, why) => [n, 'https://github.com/' + n, why];
 </script>
+<script src="extras.js"></script>
 <script src="u-junior.js"></script>
 <script src="u-mid.js"></script>
 <script src="u-senior.js"></script>
-<script src="extras.js"></script>
+<script src="kaynak-kod.js"></script>
 <script>
 
 /* ---------- Ders içerikleri ---------- */
@@ -954,10 +968,12 @@ const COURSE = [
   ] },
  ] },
 
- ...UNITS_JUNIOR, ...UNITS_MID, ...UNITS_SENIOR,
+ ...UNITS_JUNIOR, ...UNITS_MID, ...UNITS_SENIOR, ...UNITS_TR,
 ];
 COURSE.forEach((u, ui) => (u.lessons || []).forEach((l, li) => { l.unit = u; l.num = (ui + 1) + '.' + (li + 1); }));
 const ALL = COURSE.flatMap(u => u.lessons || []);
+/* Gerçek kodu oku adımları (kaynak-kod.js) her dersin sonuna eklenir */
+ALL.forEach(l => { if (READS[l.id]) l.steps.push(...READS[l.id]); });
 /* Her kod adımından sonra: aynı dosyayı VS Code'da yaz, site gerçek dosyayı kontrol etsin */
 const FILECHECK = {
   'l-health': ['backend', 'src/main/java/com/ellekod/bankapi/controller/HealthController.java'],
@@ -1021,7 +1037,7 @@ function renderStats() {
 /* ---------- Ana sayfa: patika ---------- */
 const OFFS = [0, 44, 64, 44, 0, -44, -64, -44];
 const cntOf = id => (P.count && P.count[id] != null) ? P.count[id] : (P.done[id] ? 1 : 0);
-const LEVELS = [['Junior', 'Temeller: küçük bir özelliği uçtan uca kendi başına yazabilmek'], ['Mid', 'Gerçek projede güvenle çalışmak: tutarlılık, test, güvenlik, altyapı'], ['Senior', 'Sistemi tasarlamak: mimari, ölçek, gözlemlenebilirlik, banka domain\'i, ekip']];
+const LEVELS = [['Junior', 'Temeller: küçük bir özelliği uçtan uca kendi başına yazabilmek'], ['Mid', 'Gerçek projede güvenle çalışmak: tutarlılık, test, güvenlik, altyapı'], ['Senior', 'Sistemi tasarlamak: mimari, ölçek, gözlemlenebilirlik, banka domain\'i, ekip'], ['Türkiye', 'Türk bankacılığına özgü: IBAN, FAST, Kolay Adres, açık bankacılık, ödeme imzası']];
 function renderHome() {
   S = null;
   const curId = (ALL.find(l => !P.done[l.id]) || {}).id;
@@ -1057,7 +1073,7 @@ function renderHome() {
 
 function sideHtml() {
   return `
-  ${goalHtml()}${achHtml()}<div class="card"><h3>Nasıl çalışır?</h3><ul>
+  ${goalHtml()}${achHtml()}${backupHtml()}<div class="card"><h3>Nasıl çalışır?</h3><ul>
     <li><b class="ink">Günlük tekrar</b> bitirdiğin derslerden dört tür alıştırma üretir: satırları sırala, boşluğu doldur, hatayı bul, açıklamadan yaz. Zorlandığın satırlar daha sık gelir.</li>
     <li><b class="ink">Soluk yazı</b> nereye ne yazacağını gösterir. Üç seviye: <b class="ink">Kod</b> (bakarak), <b class="ink">Açıklama</b> (hatırlayarak), <b class="ink">Kapalı</b> (ezbere).</li>
     <li>Bitirdiğin her dersi <b class="ink">istediğin kadar tekrar edebilirsin</b>. Her tekrarda soluk yazı bir kademe azalır. Üç nokta dolunca o derste ustalaşmış olursun.</li>
@@ -1112,6 +1128,7 @@ function renderLesson() {
   if (s.type === 'tour') { body += tourHtml(); S.st.seen = new Set(); }
   if (s.type === 'parsons') { body += parsonsHtml(s); S.st.ans = []; }
   if (s.type === 'cloze') body += clozeHtml(s);
+  if (s.type === 'read') body += readHtml(s);
   if (s.type === 'bug') body += bugHtml(s);
   main.innerHTML = `<div class="lesson${lap ? ' wide' : ''}">
     <div class="ltop"><button class="iconbtn" data-act="home" aria-label="Dersten çık">×</button>
@@ -1435,7 +1452,7 @@ function renderFooter() {
   let mainBtn;
   if (f && f.kind === 'ok') mainBtn = '<button class="btn g" data-act="next">Devam</button>';
   else if (f && f.next) mainBtn = '<button class="btn r" data-act="next">Devam</button>';
-  else if (s.type === 'info') mainBtn = '<button class="btn" data-act="next">Devam</button>';
+  else if (s.type === 'info' || s.type === 'read') mainBtn = '<button class="btn" data-act="next">Devam</button>';
   else if (s.type === 'parsons' || s.type === 'cloze') mainBtn = '<button class="btn" data-act="check">Kontrol et</button>';
   else if (s.type === 'bug') mainBtn = `<button class="btn" data-act="check" ${S.st.sel == null ? 'disabled' : ''}>Kontrol et</button>`;
   else if (s.type === 'quiz') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="check" ${S.st.sel == null ? 'disabled' : ''}>Kontrol et</button>`;
@@ -1451,7 +1468,7 @@ function renderFooter() {
 function mainAction() {
   const s = step();
   if (S.fb && (S.fb.kind === 'ok' || S.fb.next)) return next();
-  if (s.type === 'info') return next();
+  if (s.type === 'info' || s.type === 'read') return next();
   if (s.type === 'parsons') return checkParsons();
   if (s.type === 'cloze') return checkCloze();
   if (s.type === 'bug') { if (S.st.sel != null) checkBug(); return; }
