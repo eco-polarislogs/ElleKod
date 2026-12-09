@@ -85,7 +85,18 @@ code, kbd { font-family: var(--f-mono); font-size: .88em; background: var(--surf
 :root:not([data-theme="light"]) .node.cur .start { color: var(--accent); }
 
 /* sidebar */
-.side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - env(safe-area-inset-top, 0px) - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 12px 0; margin-right: -8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.side::-webkit-scrollbar { width: 8px; }
+.side::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+.side::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+.side > * { flex: none; }
+details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary h3 { margin: 0; }
+details.fold > summary::after { content: "+"; font: 800 20px/1 var(--f-body); color: var(--muted); }
+details.fold[open] > summary::after { content: "\2212"; }
+details.fold[open] > summary { margin-bottom: 10px; }
+details.fold > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 .card { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; }
 .card h3 { font-size: 18px; margin-bottom: 8px; }
 .card p, .card li { font-size: 14.5px; color: var(--muted); }
@@ -268,6 +279,57 @@ code, kbd { font-family: var(--f-mono); font-size: .88em; background: var(--surf
 .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .pick:focus-within .btn { outline: 3px solid var(--accent); outline-offset: 2px; }
 .small { font-size: 13.5px; color: var(--muted); margin: 0; max-width: 70ch; }
+.ftabs { display: flex; gap: 6px; background: var(--surface-2); border: 2px solid var(--line); border-radius: 14px; padding: 4px; align-self: flex-start; flex-wrap: wrap; }
+.ftab { border: 0; background: transparent; border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 14px; color: var(--muted); cursor: pointer; }
+.ftab.on { background: var(--surface); color: var(--ink); box-shadow: 0 2px 0 var(--line); }
+.ftab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vsc.fw .vsc-body { grid-template-columns: 44px 180px minmax(0,1fr); }
+.fwbox { display: grid; grid-template-columns: 46px minmax(0,1fr); height: 420px; position: relative; }
+.fwgw { overflow: hidden; background: var(--ed-bg); }
+.fwg { font-family: var(--f-mono); font-size: 12.5px; line-height: 22px; color: var(--ed-dim); text-align: right; padding: 8px 12px 0 0; user-select: none; }
+.fwg > div { position: relative; }
+.fwg .cur { color: var(--ed-fg); }
+.fwg .ok { color: var(--ed-ok); }
+.fwg .bad { color: var(--ed-bad); }
+.fwg .bad::after { content: ""; position: absolute; right: -9px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--ed-bad); }
+.fwg .miss::before { content: "+"; position: absolute; left: 6px; color: var(--ed-bad); font-weight: 800; }
+.fww { position: relative; overflow: hidden; min-width: 0; }
+.fwhl, .fww .fed { font-family: var(--f-mono); font-size: 13.5px; line-height: 22px; padding: 8px 12px 60px 4px; tab-size: 4; white-space: pre; margin: 0; letter-spacing: 0; word-spacing: 0; }
+.fwhl { position: absolute; top: 0; left: 0; min-width: 100%; color: transparent; pointer-events: none; }
+.fwhl > div { min-height: 22px; }
+.fwhl > div.cur { background: var(--ed-cur); }
+.fwhl .wv { text-decoration: underline wavy var(--ed-bad); text-underline-offset: 5px; text-decoration-skip-ink: none; }
+.fww .fed { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; color: var(--ed-fg); border: 0; outline: 0; resize: none; overflow: auto; caret-color: var(--ed-acc); }
+.fww .fed::placeholder { color: var(--ed-ghost); }
+.tab .dt { display: none; margin-left: 8px; color: var(--ed-fg); }
+button.tab { border: 0; border-top: 2px solid transparent; background: var(--ed-side); color: var(--ed-dim); font: inherit; font-size: 12.5px; cursor: pointer; }
+button.tab.on { background: var(--ed-bg); color: var(--ed-fg); border-top-color: var(--ed-acc); }
+.tab .pc { color: var(--ed-bad); margin-left: 6px; font-weight: 700; }
+.tab .pc:empty { display: none; }
+.runb { margin-left: auto; background: none; border: 0; color: var(--ed-ok); font: 800 12.5px var(--f-body); padding: 0 14px; cursor: pointer; white-space: nowrap; }
+.runb:hover { background: var(--ed-cur); }
+.exp button.it { display: block; width: 100%; text-align: left; background: none; border: 0; font: inherit; font-size: 12.5px; cursor: pointer; padding: 2px 8px 2px calc(10px + var(--d) * 12px); color: var(--ed-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.exp button.it.on { background: #37373d; color: var(--ed-fg); }
+.panel .ph button { background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; padding: 0 0 2px; cursor: pointer; }
+.panel .ph button.on { color: var(--ed-fg); border-bottom: 1px solid var(--ed-fg); }
+.fwterm { margin: 0; padding: 8px 14px 12px; font-family: var(--f-mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; color: var(--ed-fg); }
+.fwterm .e { color: var(--ed-bad); } .fwterm .o { color: var(--ed-ok); } .fwterm .d { color: var(--ed-dim); } .fwterm .p { color: var(--ed-acc); } .fwterm .w { color: var(--ed-warn); }
+.tab.dirty .dt { display: inline; }
+.fwsb { display: flex; gap: 16px; background: var(--ed-acc); color: #fff; font-family: var(--f-body); font-size: 12px; padding: 3px 12px; flex-wrap: wrap; }
+.fwsb .l { margin-right: auto; display: flex; gap: 14px; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--muted); }
+.lap .lkop { margin-top: 6px; background: transparent; border: 1px solid var(--ed-warn); color: var(--ed-warn); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 800; cursor: pointer; justify-self: start; }
+.lap .lkop.soft { border-color: var(--ed-line); color: var(--ed-dim); }
+.lap .lkop:focus-visible { outline: 2px solid var(--ed-acc); outline-offset: 2px; }
+.lap .lwhat { display: grid; }
+.lap .lwhy p { margin: 0 0 6px; }
+.lap .lwhy p:last-child { margin: 0; }
+.lap .lprob { color: var(--ed-bad); font-size: 13px; }
+.iform .f select, .iform .f input[type=text] { font-family: var(--f-mono); font-size: 14px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); padding: 6px 9px; border-radius: 8px; width: 100%; }
+.iform .f select:focus, .iform .f input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.iform .deps label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 14px; background: var(--surface-2); cursor: pointer; }
+.iform .deps label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.iform .deps input { accent-color: var(--accent); }
 .ro { display: block; white-space: pre; line-height: 24px; padding: 0 4px; min-height: 24px; }
 .ln.bad .ro { text-decoration: underline wavy var(--ed-bad); text-underline-offset: 4px; }
 .ln.miss .g { color: var(--ed-bad); }
@@ -454,9 +516,11 @@ button.chip { cursor: pointer; }
 }
 @media (max-width: 900px) {
   .home { grid-template-columns: minmax(0,1fr); }
-  .side { position: static; }
+  .side { position: static; max-height: none; overflow: visible; padding: 0; margin: 0; }
   .vsc-body { grid-template-columns: minmax(0,1fr); }
   .act, .exp { display: none; }
+  .vsc.fw .vsc-body { grid-template-columns: minmax(0,1fr); }
+  .fwbox { height: 340px; }
 }
 @media (max-width: 520px) {
   .www { grid-template-columns: minmax(0,1fr); }
@@ -999,10 +1063,23 @@ const FILECHECK = {
   'l-dto': ['backend', 'src/main/java/com/ellekod/bankapi/dto/DepositRequest.java'],
 };
 ALL.forEach(l => { if (l.file) FILECHECK[l.id] = l.file; });
+/* Dosyanın tamamı mı, yoksa var olan dosyaya eklenen birkaç satır mı? */
+function isFull(c) {
+  const ls = c.lines.filter(Boolean), first = (ls[0] || {}).c || '', last = (ls[ls.length - 1] || {}).c || '';
+  if (c.lang === 'java') return /^package /.test(first);
+  return /^(import|export) /.test(first) && ls.some(x => /^export /.test(x.c)) && /^[})]/.test(last);
+}
+const asFile = c => ({ root: c.path[0] === 'bank-api' ? 'backend' : c.path[0], file: c.path.slice(1).join('/'), lines: c.lines, lang: c.lang });
 ALL.forEach(l => {
   const fc = FILECHECK[l.id]; if (!fc || (fc[2] && fc[2].check === false)) return;
   const k = l.steps.findIndex(s => s.type === 'code'), code = l.steps[k];
-  l.steps.splice(k + 1, 0, { type: 'folder', mode: 'file', once: l.id !== 'l-health2', root: fc[0], file: fc[1], lines: code.lines, lang: code.lang, title: 'Şimdi VS Code\'da yaz',
+  const prim = { root: fc[0], file: fc[1], lines: code.lines, lang: code.lang };
+  const more = l.steps.filter(c => c !== code && c.type === 'code' && isFull(c) && c.path.join('/') !== code.path.join('/'));
+  const files = [prim, ...more.map(asFile)].filter((F, i, a) => a.findIndex(G => G.root + '/' + G.file === F.root + '/' + F.file) === i);
+  const at = Math.max(k, ...more.map(c => l.steps.indexOf(c))) + 1;
+  l.steps.splice(at, 0, { type: 'genwhy', F: prim }, { type: 'fix', files: [prim], title: 'Hatayı sen bul',
+    hint: 'Satır satır oku ve mini ekrandaki "Nasıl aranır" listesini sırayla uygula. İkinci kez İpucu\'na basarsan bir hatanın satırını söylerim.' });
+  l.steps.splice(at, 0, { type: 'folder', mode: 'file', root: fc[0], file: fc[1], lines: code.lines, lang: code.lang, files, title: 'Şimdi VS Code\'da yaz',
     intro: `VS Code'da <code>${fc[0]}/${fc[1]}</code> dosyasını oluştur (yoksa klasörlerini de). Az önce yazdığını <b>bu sayfaya bakmadan</b> yaz ve kaydet (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Sonra <code>${fc[0]}</code> klasörünü seç: site gerçek dosyanı satır satır kontrol eder.`,
     hint: 'VS Code\'da Explorer\'da klasöre sağ tıkla → New File. Yol içinde olmayan klasörleri New Folder ile oluştur. Dosyayı kaydetmeden kontrol edersen eski hâli okunur.' });
 });
@@ -1087,7 +1164,7 @@ function renderHome() {
 
 function sideHtml() {
   return `
-  ${goalHtml()}${achHtml()}${backupHtml()}<div class="card"><h3>Nasıl çalışır?</h3><ul>
+  ${goalHtml()}${achHtml()}${backupHtml()}<details class="card fold"><summary><h3>Nasıl çalışır?</h3></summary><ul>
     <li><b class="ink">Günlük tekrar</b> bitirdiğin derslerden dört tür alıştırma üretir: satırları sırala, boşluğu doldur, hatayı bul, açıklamadan yaz. Zorlandığın satırlar daha sık gelir.</li>
     <li><b class="ink">Soluk yazı</b> nereye ne yazacağını gösterir. Üç seviye: <b class="ink">Kod</b> (bakarak), <b class="ink">Açıklama</b> (hatırlayarak), <b class="ink">Kapalı</b> (ezbere).</li>
     <li>Bitirdiğin her dersi <b class="ink">istediğin kadar tekrar edebilirsin</b>. Her tekrarda soluk yazı bir kademe azalır. Üç nokta dolunca o derste ustalaşmış olursun.</li>
@@ -1095,14 +1172,14 @@ function sideHtml() {
     <li><b class="ink">İpucu</b> üç kademe: mantık → iskelet → kopya. Kopya 2 XP götürür.</li>
     <li>Yanlış satırın <b class="ink">altı dalgalı çizilir</b>, sorunlar panelinde nedeni yazar. Düzeltmeyi sen yaparsın.</li>
     <li>5 kalbin var. Biterse ders baştan başlar.</li>
-    <li>Her dersin sonunda aynısını <b class="ink">VS Code'da gerçek dosyaya</b> yaz. Buradaki sadece ısınma.</li></ul></div>
-  <div class="card"><h3>Gerçek dosyaların da kontrol edilir</h3><p>Derslerdeki <b class="ink">Klasörü seç</b> adımında VS Code'daki projeni seçersin. Site, dosyanı satır satır okuyup hataların altını çizer. Terminalde hata alırsan çıktıyı <b class="ink">yapıştır</b> adımına koy, ne olduğunu açıklar. Dosyaların bilgisayarından çıkmaz.</p></div>
-  <div class="card"><h3>İncelenecek kaynak kodlar</h3><p style="margin:0 0 8px">Kopyalama, sadece klasör yapısına ve isimlendirmeye bak.</p>
+    <li>Her dersin sonunda aynısını <b class="ink">VS Code'da gerçek dosyaya</b> yaz. Buradaki sadece ısınma.</li></ul></details>
+  <details class="card fold"><summary><h3>Dosya kontrolü</h3></summary><p>Dosya adımlarında iki yol var. <b class="ink">Sitede yaz</b>: dosyanın tamamını boş bir sayfaya bakmadan yazarsın, site satır satır kontrol eder. <b class="ink">VS Code klasörümü seç</b>: gerçek projeni seçersin, site gerçek dosyanı okur. Dosyaların bilgisayarından çıkmaz. Terminal çıktısı isteyen adımları şimdilik geçebilirsin.</p></details>
+  <details class="card fold"><summary><h3>İncelenecek kaynak kodlar</h3></summary><p style="margin:0 0 8px">Kopyalama, sadece klasör yapısına ve isimlendirmeye bak.</p>
     <div class="repo"><a href="https://github.com/edrickleong/smartbank" target="_blank" rel="noopener">edrickleong/smartbank</a><span>Expo Router + TypeScript. <code>src/app/(onboarding)</code> gibi grup klasörleri, react-hook-form + zod ile form doğrulama.</span></div>
     <div class="repo"><a href="https://github.com/FreeAppSource/bank-finance-app" target="_blank" rel="noopener">FreeAppSource/bank-finance-app</a><span>Expo Router, JavaScript. Her ekran bir dosya: <code>src/app/cards.jsx</code>, <code>earnings.jsx</code>.</span></div>
     <div class="repo"><a href="https://github.com/codingwithashu/spendy-react-native" target="_blank" rel="noopener">codingwithashu/spendy-react-native</a><span>TypeScript. <code>src/screens/Accounts</code>, <code>Transactions</code>; API çağrıları ekranlardan ayrı, <code>src/lib/api</code> içinde.</span></div>
     <div class="repo"><a href="https://github.com/spring-projects/spring-petclinic" target="_blank" rel="noopener">spring-projects/spring-petclinic</a><span>Spring Boot örneği. Özellik bazlı paketler: <code>owner/</code> içinde Owner, OwnerController, OwnerRepository.</span></div>
-    <div class="repo"><a href="https://github.com/ReactNativeNews/React-Native-Apps" target="_blank" rel="noopener">ReactNativeNews/React-Native-Apps</a><span>Açık kaynak React Native uygulama listesi. Yeni proje fikri için.</span></div></div>
+    <div class="repo"><a href="https://github.com/ReactNativeNews/React-Native-Apps" target="_blank" rel="noopener">ReactNativeNews/React-Native-Apps</a><span>Açık kaynak React Native uygulama listesi. Yeni proje fikri için.</span></div></details>
   <div class="card"><h3>Konu tekrarı</h3><div class="links">
     <a class="chip" href="${yt('Enes Bayram Spring Boot')}" target="_blank" rel="noopener">Enes Bayram · Spring Boot</a>
     <a class="chip" href="${yt('Enes Bayram Java dersleri')}" target="_blank" rel="noopener">Enes Bayram · Java</a>
@@ -1114,10 +1191,69 @@ function sideHtml() {
 
 /* ---------- Ders ---------- */
 const GH = ['code', 'desc', 'none'], GHN = { code: 'Kod', desc: 'Açıklama', none: 'Kapalı' };
+/* Şıkları ve art arda gelen soruları karıştır; "neden" sorularını her seferinde yeniden üret */
+function prepSteps(arr) {
+  const out = arr.flatMap(s => s.type === 'genwhy' ? genWhy(s.F) : [s]).map(s => s.type === 'quiz' ? { ...s, options: shuffle(s.options) } : s);
+  for (let i = 0; i < out.length;) {
+    if (out[i].type !== 'quiz') { i++; continue; }
+    let j = i; while (j < out.length && out[j].type === 'quiz') j++;
+    const from = i > 0 && /Sonraki soru/.test(JSON.stringify(out[i - 1])) ? i + 1 : i;
+    if (j - from > 1) out.splice(from, j - from, ...shuffle(out.slice(from, j)));
+    i = j;
+  }
+  return out;
+}
+const pickN = (a, n) => shuffle(a).slice(0, n);
+const stripB = t => t.replace(/^<b>[^<]*<\/b>:\s*/, '');
+const whoOf = t => (t.match(/<b>([^<]*)<\/b>/) || [, 'başka bir klasör'])[1];
+function genWhy(F) {
+  const path = [F.root, ...F.file.split('/')], name = path[path.length - 1], out = [], n = () => Math.random() < .5 ? 3 : 4;
+  const wi = WHERE_WHY.findIndex(([re]) => re.test(path.join('/')));
+  if (wi >= 0) {
+    out.push(Q(`<code>${esc(name)}</code> neden <code>${esc(path[path.length - 2])}/</code> klasöründe?`,
+      [[stripB(WHERE_WHY[wi][1]), 'Doğru. Dosyanın durduğu klasör, onun görevini söyler.', 1],
+       ...pickN(WHERE_WHY.filter((_, j) => j !== wi), n()).map(([, t]) => [stripB(t), `Bu, ${whoOf(t)} klasörünün görevi.`])],
+      'Bu dosya isteği mi karşılıyor, kuralı mı uyguluyor, veriyi mi taşıyor, yoksa test mi ediyor?'));
+  }
+  if (/\.java$/.test(name)) {
+    const i = path.indexOf('java'), pk = path.slice(i + 1, -1), right = `package ${pk.join('.')};`;
+    const wrongs = [
+      [`package ${pk.join('/')};`, 'Paket adında / değil nokta kullanılır.'],
+      [`package ${[...path.slice(1, i + 1), ...pk].join('.')};`, 'src/main/java (ya da src/test/java) paketin parçası değil, Java kaynaklarının kök klasörüdür. Paket adı ondan sonra başlar.'],
+      pk.length > 3 && [`package ${pk.slice(0, -1).join('.')};`, `Dosya ${pk[pk.length - 1]} klasöründe; o klasör de paket adına dahildir.`],
+      pk.includes('bankapi') && [`package ${pk.join('.').replace('bankapi', 'bank-api')};`, 'Java paket adında tire (-) olamaz. Bu yüzden bank-api değil bankapi.'],
+      [`import ${pk.join('.')};`, 'import başka bir paketten sınıf almak içindir. Dosyanın kendi paketi package ile bildirilir.'],
+    ].filter(Boolean);
+    out.push(Q(`<code>${esc(name)}</code> dosyasının ilk satırı hangisi olmalı?`,
+      [[`<code>${esc(right)}</code>`, 'Doğru. Paket adı, java/ klasöründen sonraki klasör yolunun noktalı hâlidir.', 1], ...pickN(wrongs, n()).map(([t, w]) => [`<code>${esc(t)}</code>`, w])],
+      'Dosyanın klasör yoluna bak: java/ klasöründen sonrası.'));
+  }
+  if (/\.tsx?$/.test(name)) {
+    const jsx = /\.tsx$/.test(name), ext = jsx ? 'tsx' : 'ts';
+    out.push(Q(`<code>${esc(name)}</code> neden <code>.${ext}</code> uzantılı?`, [
+      [jsx ? 'İçinde JSX var: ekrana çizilen &lt;View&gt;, &lt;Text&gt; gibi etiketler.' : 'İçinde JSX yok; sadece TypeScript mantığı (fonksiyon, tip, istek) var.', 'Doğru. JSX varsa .tsx, yoksa .ts.', 1],
+      ...pickN([
+        [jsx ? 'İçinde JSX yok; sadece TypeScript mantığı var.' : 'İçinde JSX var: ekrana çizilen etiketler.', jsx ? 'Tersi: bu dosya ekrana bir şey çiziyor.' : 'Tersi: bu dosya ekrana bir şey çizmiyor.'],
+        [`.${ext} daha yeni bir sürüm, ${jsx ? '.ts' : '.tsx'} eskidi.`, 'İkisi de güncel; fark sürüm değil, içinde JSX olup olmaması.'],
+        ['Expo yalnızca bu uzantıdaki dosyaları okur.', 'Expo ikisini de okur.'],
+        ['Fark yok; rastgele seçilir.', 'Fark var: JSX yalnızca .tsx dosyasında yazılabilir.'],
+        ['.ts telefonda, .tsx tarayıcıda çalışır.', 'İkisi de aynı yerde çalışır; fark JSX.'],
+      ], n())], 'Dosyada &lt;Text&gt; gibi bir etiket var mı?'));
+  }
+  const cands = F.lines.filter(l => l && l.c.length > 3 && (l.h || EXPLAIN_RULES.some(([re]) => re.test(l.c))));
+  if (cands.length) {
+    const ln = pickN(cands, 1)[0], right = explain(ln);
+    const pool = EXPLAIN_RULES.filter(([re, t]) => !re.test(ln.c) && t !== right).map(r => r[1]);
+    out.push(Q(`<code>${esc(ln.c)}</code> satırı ne işe yarar?`,
+      [[esc(right), 'Doğru.', 1], ...pickN(pool, n()).map(t => [esc(t), 'Bu başka türden bir satırın görevi.'])],
+      'Satırın ilk kelimesine bak: package, import, @, return, private…'));
+  }
+  return out;
+}
 function startLesson(id) {
   const lesson = ALL.find(l => l.id === id), cnt = cntOf(id);
   const ghost = GH[Math.max(GH.indexOf(lesson.ghost || 'code'), Math.min(cnt, 2))];
-  const steps = lesson.steps.filter(s => !(s.once && cnt > 0));
+  const steps = prepSteps(lesson.steps.filter(s => !(s.once && cnt > 0)));
   S = { lesson, steps, cnt, i: 0, hearts: 5, wrong: 0, kopya: 0, ghost, fb: null, st: {}, hint: null };
   renderLesson();
   window.scrollTo(0, 0);
@@ -1129,7 +1265,8 @@ function renderLesson() {
   const s = step(), l = S.lesson;
   const pct = Math.round(S.i / S.steps.length * 100);
   S.st = {}; S.fb = null; S.hint = null;
-  const lap = ['code', 'terminal', 'create'].includes(s.type);
+  const fw = isFw(s);
+  const lap = ['code', 'terminal', 'create'].includes(s.type) || fw;
   let body = `<div class="eyebrow">Ders ${l.num} · ${esc(l.title)} · Adım ${S.i + 1}/${S.steps.length}${S.cnt ? ` · ${S.cnt + 1}. tekrar, soluk yazı: ${GHN[S.ghost]}` : ''}</div>`;
   if (s.type === 'info') body += infoHtml(s);
   if (s.type === 'quiz') body += quizHtml(s);
@@ -1138,6 +1275,7 @@ function renderLesson() {
   if (s.type === 'task') { body += taskHtml(s); S.st.tk = []; }
   if (s.type === 'paste') body += pasteHtml(s);
   if (s.type === 'folder') body += folderHtml(s);
+  if (s.type === 'fix') body += fixHtml(s);
   if (s.type === 'create') body += createHtml(s);
   if (s.type === 'tour') { body += tourHtml(); S.st.seen = new Set(); }
   if (s.type === 'parsons') { body += parsonsHtml(s); S.st.ans = []; }
@@ -1154,6 +1292,7 @@ function renderLesson() {
   renderHearts(); renderFooter();
   if (s.type === 'code') { initCode(s); }
   if (s.type === 'create') initCreate(s);
+  if (fw) fwInit();
   if (s.type === 'parsons') renderParsons();
   if (s.type === 'cloze') { const ci = $('.czin'); ci.focus(); ci.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); mainAction(); } }); }
   if (s.type === 'terminal') { S.st = { k: 0, log: [], cwd: s.cwd, tier: 0 }; renderTerm(); }
@@ -1184,7 +1323,7 @@ function infoHtml(s) {
 
 /* quiz */
 function quizHtml(s) {
-  return `<p class="q">${s.q}</p><div class="opts">${s.options.map((o, i) => `<button class="opt" data-act="pick" data-i="${i}"><span class="n">${i + 1}</span><span>${o.t}</span></button>`).join('')}</div>`;
+  return `<p class="q">${s.q}</p><div class="opts">${s.options.map((o, i) => `<button class="opt" data-act="pick" data-i="${i}"><span class="n">${'ABCDE'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
 }
 function pick(i) {
   if (S.fb && (S.fb.kind === 'ok' || S.fb.next)) return;
@@ -1254,9 +1393,7 @@ function applyGhost() {
 }
 
 /* Mini laptop: nereye, ne, neden */
-function explain(ln) {
-  if (ln.h) return ln.h;
-  const R = [
+const EXPLAIN_RULES = [
     [/^package /, 'Bu dosyanın paketini bildirir. Paket adı, dosyanın klasör yolunun noktalı hâlidir.'],
     [/^import /, 'Başka bir paketteki sınıfı ya da bileşeni bu dosyada kullanabilmek için içeri alır.'],
     [/^@/, 'Anotasyon: altındaki sınıfa ya da metoda Spring için bir anlam yükler.'],
@@ -1271,10 +1408,45 @@ function explain(ln) {
     [/^(type|interface) /, 'TypeScript tipi: bir nesnenin hangi alanlara sahip olduğunu tarif eder.'],
     [/^export /, 'export: bu fonksiyon başka dosyalardan import edilebilir.'],
   ];
-  const m = R.find(([re]) => re.test(ln.c));
+function explain(ln) {
+  if (ln.h) return ln.h;
+  const m = EXPLAIN_RULES.find(([re]) => re.test(ln.c));
   return m ? m[1] : ln.d;
 }
-const lapShow = (code, desc) => S.ghost === 'code' ? `<pre>${esc(code)}</pre>` : S.ghost === 'desc' ? `<p>${esc(desc)}</p>` : '<p>Ezbere mod: hatırlamaya çalış. Takılırsan İPUCU.</p>';
+/* Neden bu klasörde? Yoldan (path) çıkarılan açıklamalar */
+const WHERE_WHY = [
+  [/src\/test\//, 'Testler <code>src/test</code> altında, test ettikleri sınıfla aynı paket yolunda durur. Aynı pakette oldukları için sınıfa rahat erişirler, ama uygulama paketlenirken (jar) içine girmezler.'],
+  [/\/controller\//, '<b>controller</b>: dışarıdan gelen HTTP isteğini ilk karşılayan katman. İsteği alır, service\'e iletir, cevabı döndürür. İş kuralı burada yazılmaz.'],
+  [/\/service\//, '<b>service</b>: iş kurallarının yeri. "Bakiye yetersizse reddet" gibi bir kural tek bir yerde durursa hem test edilir hem iki kez yazılmaz. Controller ile repository arasında durur.'],
+  [/\/model\//, '<b>model</b>: uygulamanın kavramları (hesap, hareket). Kendi verisini ve o veriyi değiştiren kuralları taşır.'],
+  [/\/dto\//, '<b>dto</b>: dışarıyla konuşulan JSON\'un şekli. Model\'i doğrudan dışarı açmazsın; istek ve cevap için ayrı, küçük sınıflar yazarsın.'],
+  [/\/repository\//, '<b>repository</b>: veritabanıyla konuşan katman. Service verinin nereden geldiğini bilmez, sadece repository\'ye sorar.'],
+  [/\/exception\//, '<b>exception</b>: uygulamanın kendi hata sınıfları ve hepsini tek yerde düzgün bir JSON cevaba çeviren handler.'],
+  [/\/(config|security)\//, '<b>config / security</b>: Spring\'in nasıl çalışacağını ayarlayan sınıflar. İş kuralı değil, altyapı.'],
+  [/\/(iban|fraud|notification|ohvps)\//, 'Özelliğe göre paket: bir konuya ait sınıflar kendi klasöründe toplanır. Katman klasörleri büyüyünce şirketlerde bu yapı tercih edilir.'],
+  [/src\/main\/resources\//, '<b>resources</b>: Java olmayan dosyalar (ayarlar, SQL). Uygulama çalışırken classpath\'ten okunur.'],
+  [/src\/app\/\(.*\)\//, 'Parantezli klasör bir <b>route grubu</b>dur: adrese eklenmez, sadece ekranları ortak bir düzen (ör. alt sekmeler) altında toplar.'],
+  [/src\/app\//, '<b>src/app</b>: Expo Router\'da her dosya bir ekrandır ve dosyanın adı ekranın adresidir. <code>_layout.tsx</code> o klasördeki ekranları saran düzendir.'],
+  [/src\/components\//, '<b>src/components</b>: birden fazla ekranda kullanılan küçük parçalar. Ekran değildir, adres oluşturmaz.'],
+  [/src\/api\//, '<b>src/api</b>: backend\'e yapılan istekler ekranlardan ayrı durur. Adres ya da istek şekli değişirse sadece bu dosya değişir.'],
+  [/src\/hooks\//, '<b>src/hooks</b>: veri çekme gibi tekrar eden mantık bir hook\'ta toplanır; ekran sadece sonucu kullanır.'],
+  [/src\/(utils|validation)\//, '<b>utils / validation</b>: ekrandan bağımsız saf fonksiyonlar ve kurallar. React\'a ihtiyaç duymadıkları için kolay test edilir.'],
+  [/docs\//, '<b>docs</b>: kararlar (ADR) ve tasarım notları kodun yanında, aynı repoda durur. Neden böyle yaptığımızı sonradan gelen de okur.'],
+];
+function whereWhy(path) {
+  const p = path.join('/'), name = path[path.length - 1], out = [];
+  const m = WHERE_WHY.find(([re]) => re.test(p)); if (m) out.push(m[1]);
+  if (/\.java$/.test(name)) {
+    const i = path.indexOf('java'), pk = path.slice(i + 1, -1);
+    if (i >= 0 && pk.length) out.push(`Java'da klasör yolu paket adıdır: <code>java/${esc(pk.join('/'))}</code> → <code>package ${esc(pk.join('.'))};</code>`);
+    out.push(`public sınıfın adı dosya adıyla aynı olmalı: <code>${esc(name.replace('.java', ''))}</code>.`);
+  }
+  if (/\.tsx$/.test(name)) out.push('<code>.tsx</code>: içinde JSX (ekrana çizilen etiketler) olan TypeScript dosyası. JSX yoksa <code>.ts</code> yeterli.');
+  return out.length ? out : ['Bu dosya projenin kök klasöründe durur, çünkü onu okuyan araç (Maven, Docker, Git, Expo) onu orada arar.'];
+}
+const whyHtml = path => whereWhy(path).map(t => `<p>${t}</p>`).join('');
+const KOPBTN = i => `<button class="lkop" data-act="lapkop" data-i="${i}">Kopya çek · −2 XP</button>`;
+const lapShow = (code, desc, i) => S.ghost === 'code' || (i != null && S.st.shown && S.st.shown[i]) ? `<pre>${esc(code)}</pre>` : (S.ghost === 'desc' ? `<p>${esc(desc)}</p>` : '<p>Ezbere mod: hatırlamaya çalış. Takılırsan İPUCU.</p>') + (i != null ? KOPBTN(i) : '');
 const lapLine = (code, desc, n) => S.ghost === 'code' ? esc(code) : S.ghost === 'desc' ? '// ' + esc(desc) : `<span class="bar" style="width:${Math.min(n, 44)}ch"></span>`;
 function lapCode(i) {
   const s = step(), lap = $('#lap'); if (!lap) return;
@@ -1283,8 +1455,9 @@ function lapCode(i) {
   const rows = s.lines.map((l, k) => !l ? '<div class="lr"></div>' : `<div class="lr${k === i ? ' cur' : ''}${S.st.res[k] && S.st.res[k].ok ? ' ok' : ''}" style="--ind:${l.i}">${lapLine(l.c, l.d, l.c.length)}</div>`).join('');
   lap.innerHTML = `<div class="lh">NEREYE</div><div class="lpath">${s.path.slice(0, -1).map(esc).join(' › ')} › <b>${esc(s.path[s.path.length - 1])}</b></div>
     <div class="lh">DOSYANIN HARİTASI</div><div class="lmap" id="lmap">${rows}</div>
-    <div class="lh">SATIR ${i + 1} · NE YAZILACAK</div><div class="lwhat">${lapShow(ln.c, ln.d)}</div>
-    <div class="lh">NEDEN</div><div class="lwhy">${esc(explain(ln))}</div>`;
+    <div class="lh">SATIR ${i + 1} · NE YAZILACAK</div><div class="lwhat">${lapShow(ln.c, ln.d, i)}</div>
+    <div class="lh">NEDEN BÖYLE</div><div class="lwhy">${esc(explain(ln))}</div>
+    <div class="lh">NEDEN BU KLASÖRDE</div><div class="lwhy">${whyHtml(s.path)}</div>`;
   const map = $('#lmap'), cur = map.querySelector('.cur');
   if (cur) map.scrollTop = cur.offsetTop - map.clientHeight / 2;
 }
@@ -1411,6 +1584,13 @@ function runCmd(v) {
 const mask = s => s.replace(/[A-Za-zÇĞİÖŞÜçğıöşü0-9]+/g, w => w[0] + '·'.repeat(w.length - 1));
 function hint() {
   const s = step();
+  if (s.type === 'folder' && FTAB() === 'site') { S.hint = { label: 'İpucu', tiers: 1, of: 1, text: s.mode === 'project' ? 'Önceki adımdaki "Proje iskeletini araçla üret" ekranını hatırla. Package name: Group + "." + Artifact, ama tiresiz.' : fwName(fwF()) + ' satırlarının sırası ve ne işe yaradıkları:\n' + fwF().lines.filter(Boolean).map((l, n) => `${n + 1}. ${l.d}`).join('\n'), pre: s.mode !== 'project' }; return renderHint(); }
+  if (s.type === 'fix') {
+    S.st.hints = (S.st.hints || 0) + 1;
+    if (S.st.hints === 1) { S.hint = { label: 'İpucu', tiers: 1, of: 2, text: s.hint }; return renderHint(); }
+    const R = fwCompute(s.files[0], $('.fed').value), first = R.probs[0];
+    S.hint = { label: 'Yer', tiers: 2, of: 2, text: first ? `Satır ${first[0]}'e dikkatle bak.` : 'Hata kalmamış görünüyor. KONTROL ET\'e bas.' }; return renderHint();
+  }
   if (['task', 'paste', 'folder'].includes(s.type)) { S.hint = { label: 'İpucu', tiers: 1, of: 1, text: s.hint }; return renderHint(); }
   if (s.type === 'create') {
     const st = S.st, g = s.goal.find(x => !st.paths.has(x));
@@ -1473,10 +1653,12 @@ function renderFooter() {
   else if (s.type === 'code') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="check">Kontrol et</button>`;
   else if (s.type === 'task') mainBtn = `<button class="btn" data-act="next" ${s.items.every((_, i) => S.st.tk[i]) ? '' : 'disabled'}>Devam</button>`;
   else if (s.type === 'paste') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="check">Kontrol et</button>`;
+  else if (s.type === 'fix' || s.type === 'folder' && FTAB() === 'site') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="check">Kontrol et</button>`;
   else if (s.type === 'folder') mainBtn = `<button class="btn${f ? ' r' : ''}" data-act="pickdir">${f ? 'Tekrar seç' : 'Klasörü seç'}</button>`;
   else if (s.type === 'tour') mainBtn = `<button class="btn" data-act="next" ${S.st.seen.size >= TOUR.length ? '' : 'disabled'}>Devam (${S.st.seen.size}/${TOUR.length})</button>`;
   else if (s.type === 'create') mainBtn = '<button class="btn" disabled>Önce oluştur</button>';
   else mainBtn = '<button class="btn" disabled>Komutları çalıştır</button>';
+  if (s.type === 'paste' && !(f && f.kind === 'ok')) mainBtn = '<button class="btn ghost" data-act="skip" title="Gerçek terminal çıktısı olmadan devam et">Şimdilik geç</button>' + mainBtn;
   el.innerHTML = `<div class="msg">${f ? `<h3>${esc(f.title)}</h3><p>${f.msg}</p>` : (s.type === 'code' ? '<p style="color:var(--muted)"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> ile de kontrol edebilirsin.</p>' : '')}</div><div class="right">${hintBtn}${mainBtn}</div>`;
 }
 function mainAction() {
@@ -1489,7 +1671,8 @@ function mainAction() {
   if (s.type === 'task') { if (s.items.every((_, i) => S.st.tk[i])) next(); return; }
   if (s.type === 'paste') return checkPaste();
   if (s.type === 'tour') { if (S.st.seen.size >= TOUR.length) next(); return; }
-  if (s.type === 'folder') return $('[data-dir]').click();
+  if (s.type === 'fix') return fwCheck();
+  if (s.type === 'folder') return FTAB() === 'site' ? checkSiteFolder() : $('[data-dir]').click();
   if (s.type === 'code') checkCode();
   else if (s.type === 'quiz' && S.st.sel != null) checkQuiz();
 }
@@ -1627,8 +1810,25 @@ function taskHtml(s) {
 function pasteHtml(s) {
   return `<h2>${esc(s.title)}</h2><p class="intro">${s.intro}</p><textarea class="paste" id="pa-${S.lesson.id}-${S.i}" spellcheck="false" placeholder="${esc(s.ph)}" aria-label="Terminal çıktısı"></textarea><div id="pres"></div>`;
 }
+const FTAB = () => P.ftab === 'real' ? 'real' : 'site';
+const DEPS = ['Spring Web', 'Spring Boot DevTools', 'Spring Data JPA', 'Spring Security', 'Lombok'];
 function folderHtml(s) {
-  return `<h2>${esc(s.title)}</h2><p class="intro">${s.intro}</p>
+  const site = FTAB() === 'site', proj = s.mode === 'project';
+  const tab = (t, label) => `<button class="ftab${FTAB() === t ? ' on' : ''}" role="tab" aria-selected="${FTAB() === t}" data-act="ftab" data-t="${t}">${label}</button>`;
+  const tabs = `<div class="ftabs" role="tablist" aria-label="Kontrol yolu">${tab('site', proj ? 'Sitede kur' : 'Sitede yaz')}${tab('real', 'VS Code klasörümü seç')}</div>`;
+  if (site && proj) {
+    const sel = (k, label, opts) => `<label class="f"><span>${label}</span><select data-if="${k}"><option value="">seç…</option>${opts.map(o => `<option>${o}</option>`).join('')}</select></label>`;
+    const txt = (k, label) => `<label class="f"><span>${label}</span><input type="text" data-if="${k}" spellcheck="false" autocomplete="off" autocapitalize="off"></label>`;
+    return `<h2>Projeyi sitede kur</h2>${tabs}<p class="intro">Bu form <a href="https://start.spring.io" target="_blank" rel="noopener">start.spring.io</a>'nun aynısı. Ayarları <b>hatırlayarak</b> doldur, sonra kontrol et. Package name alanını da sen yaz: Initializr onu Group ve Artifact'tan nasıl üretiyor?</p>
+    <div class="init iform" aria-label="Spring Initializr formu">
+      ${sel('project', 'Project', ['Gradle - Groovy', 'Gradle - Kotlin', 'Maven'])}${sel('lang', 'Language', ['Java', 'Kotlin', 'Groovy'])}
+      ${sel('boot', 'Spring Boot', ['x.y.0 (SNAPSHOT)', 'x.y.0 (M1)', 'x.y.z (kararlı)'])}${sel('java', 'Java', ['25', '21', '17'])}
+      ${txt('group', 'Group')}${txt('artifact', 'Artifact')}${txt('pkg', 'Package name')}
+      ${sel('packaging', 'Packaging', ['Jar', 'War'])}${sel('config', 'Configuration', ['Properties', 'YAML'])}
+      <div class="f wide"><span>Dependencies</span><div class="deps">${DEPS.map((d, i) => `<label><input type="checkbox" data-dep="${i}">${d}</label>`).join('')}</div></div></div><div id="fres"></div>`;
+  }
+  if (site) return `<h2>Şimdi bakmadan yaz</h2>${tabs}<p class="intro">${s.files.length > 1 ? `Bu derste ${s.files.length} dosya var: ${s.files.map(F => `<code>${esc(F.file.split('/').pop())}</code>`).join(', ')}. Üstteki sekmelerle ya da Explorer'dan aralarında geç ve hepsini` : `<code>${esc(s.root + '/' + s.file)}</code> dosyasının <b>tamamını</b>`} boş editöre, önceki adımlara bakmadan yaz. Takıldığın satırda yandaki mini ekran ne yazacağını ve nedenini söyler; gerekirse oradan kopya çekebilirsin. <b>▶ Run</b> ile çalıştırıp sonucu terminalde gör.</p>${fwHtml(s)}`;
+  return `<h2>${esc(s.title)}</h2>${tabs}<p class="intro">${s.intro}</p>
   <label class="pick"><input type="file" id="dir-${S.lesson.id}-${S.i}" data-dir="1" webkitdirectory directory multiple><span class="btn ghost">${esc((s.root || 'backend'))} klasörünü seç</span></label>
   <p class="small">Dosyaların bilgisayarından çıkmaz. Tarayıcı "yükle" diye sorsa da hiçbir yere gönderilmez, sadece bu sayfada okunur.</p><div id="fres"></div>`;
 }
@@ -1684,7 +1884,10 @@ async function checkFile(s, list) {
     const name = s.file.split('/').pop(), other = list.find(x => x.p.endsWith('/' + name));
     return { err: other ? `${name} bulundu ama yanlış yerde: ${other.p.slice(base.length)}. Olması gereken yer: ${s.file}` : `${s.file} dosyası yok. VS Code'da oluşturup kaydettin mi? Adındaki büyük/küçük harflere de bak.` };
   }
-  const raw = (await fe.f.text()).replace(/\r/g, '').split('\n');
+  return compareText(s, await fe.f.text());
+}
+function compareText(s, text) {
+  const raw = text.replace(/\r/g, '').replace(/\n+$/, '').split('\n');
   const got = raw.map((t, n) => ({ t, n })).filter(x => x.t.trim() && !/^\s*(\/\/|\/\*|\*)/.test(x.t));
   const exp = s.lines.filter(Boolean), marks = {}, miss = {};
   const ev = (e, g) => evalLine(e, g.t, s.lang);
@@ -1717,6 +1920,254 @@ function fileView(s, res) {
     <div class="panel"><div class="ph"><span class="on">PROBLEMS <span class="cnt">${probs.length}</span></span></div><div class="probs">${probs.length ? probs.map(([n, m]) => `<div class="pr"><span class="dot">●</span><span>${esc(m)}</span><span class="where">[Ln ${n}]</span></div>`).join('') : '<div class="none">Sorun yok.</div>'}</div></div></div></div>`;
   return { html, count: probs.length };
 }
+/* Sitede yaz: VS Code benzeri editör (bir ya da birden çok dosya) */
+const LANGN = { java: 'Java', tsx: 'TypeScript JSX', ts: 'TypeScript', sql: 'SQL', xml: 'XML', yaml: 'YAML', yml: 'YAML', properties: 'Properties', md: 'Markdown', json: 'JSON' };
+const isCode = r => r.trim() && !/^\s*(\/\/|\/\*|\*)/.test(r);
+const isFw = s => !!s && ((s.type === 'folder' && s.mode === 'file' && FTAB() === 'site') || s.type === 'fix');
+const fwF = () => step().files[S.st.fi || 0];
+const fwPath = F => [F.root, ...F.file.split('/')];
+const fwName = F => F.file.split('/').pop();
+const fwKey = k => (S.st.fi || 0) + ':' + k;
+const fwHide = () => step().type === 'fix' && !S.st.reveal;
+function fwHtml(s) {
+  const seen = new Set(); let tree = '';
+  s.files.forEach((F, i) => { const parts = fwPath(F); parts.forEach((n, d) => {
+    const key = parts.slice(0, d + 1).join('/'); if (seen.has(key)) return; seen.add(key);
+    tree += d === parts.length - 1 ? `<button class="it" style="--d:${d}" data-act="fwtab" data-f="${i}">${esc(n)}</button>` : `<div class="it dir" style="--d:${d}">${esc(n)}</div>`;
+  }); });
+  const tabs = s.files.map((F, i) => `<button class="tab" data-act="fwtab" data-f="${i}">${esc(fwName(F))}<span class="dt" title="Kaydedilmedi">●</span><span class="pc"></span></button>`).join('');
+  return `<div class="vsc fw" id="vsc">
+    <div class="vsc-title"><span class="logo"></span><span class="t" id="fwtitle"></span></div>
+    <div class="vsc-body"><div class="act"><i></i><i></i><i></i><i></i></div>
+      <div class="exp"><div class="h">EXPLORER</div>${tree}</div>
+      <div class="ed"><div class="tabs">${tabs}<button class="runb" data-act="fwrun" title="Run (F5)">▶ Run</button></div>
+        <div class="crumb" id="fwcrumb"></div>
+        <div class="fwbox"><div class="fwgw"><div class="fwg" id="fwg"></div></div>
+          <div class="fww"><div class="fwhl" id="fwhl" aria-hidden="true"></div><textarea class="fed" id="fed-${S.lesson.id}-${S.i}" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Dosyanın içeriği"></textarea></div></div>
+        <div class="panel"><div class="ph"><button data-act="fwpanel" data-p="probs">PROBLEMS <span class="cnt" id="fwpc">0</span></button><span>OUTPUT</span><button data-act="fwpanel" data-p="term">TERMINAL</button></div>
+          <div class="probs" id="fwprobs"></div><pre class="fwterm" id="fwterm" hidden><span class="d">Henüz çalıştırılmadı. ▶ Run (F5) ile çalıştır.</span></pre></div>
+        <div class="fwsb"><span class="l"><span>main</span><span id="fwsbp">⊗ 0</span></span><span id="fwpos">Ln 1, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span id="fwlang"></span></div>
+      </div></div></div>
+    <div class="keys"><span><kbd>Ctrl</kbd>+<kbd>S</kbd> kaydet ve kontrol et</span><span><kbd>F5</kbd> çalıştır</span><span><kbd>Enter</kbd> girintiyi korur, <code>{</code> sonrası bir kademe içeri</span><span><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> girinti</span><span><code>}</code> yazınca kendiliğinden geri çekilir</span></div>`;
+}
+function fixHtml(s) {
+  return `<h2>${esc(s.title)}</h2><p class="intro"><code>${esc(fwName(s.files[0]))}</code> dosyasına birkaç hata sakladım. Satır satır oku, bul ve düzelt. <b>Kontrol et</b> sadece kaç hata kaldığını söyler; ikinci yanlış denemeden sonra yerlerini gösterir. Her yanlış kontrol bir kalp götürür.</p>${fwHtml(s)}`;
+}
+/* Rastgele hata ekleyiciler: her biri satırı bozar ya da null döner */
+const BUGS = [
+  c => /;$/.test(c) ? c.slice(0, -1) : null,
+  c => /\S\s*\{$/.test(c) ? c.replace(/\s*\{$/, '') : null,
+  c => { const m = [...c.matchAll(/\b[A-Z][a-z]+[A-Za-z]*\b/g)]; if (!m.length) return null; const x = m[Math.random() * m.length | 0]; return c.slice(0, x.index) + x[0][0].toLowerCase() + c.slice(x.index + 1); },
+  c => { const m = [...c.matchAll(/[A-Za-z]{6,}/g)]; if (!m.length) return null; const x = m[Math.random() * m.length | 0], k = x.index + 2 + (Math.random() * (x[0].length - 3) | 0); return c.slice(0, k) + c.slice(k + 1); },
+  (c, lang) => lang === 'java' && /"/.test(c) ? c.replace(/"/g, "'") : null,
+  c => /^@/.test(c) ? c.slice(1) : null,
+  c => /\([^()]*\)\s*[;{]?$/.test(c) ? c.replace(/\)(\s*[;{]?)$/, '$1') : null,
+];
+function makeBugs(F) {
+  const rows = F.lines.map(l => l ? '    '.repeat(l.i) + l.c : ''), want = F.lines.filter(Boolean).length >= 12 ? 3 : 2, used = [];
+  for (const i of shuffle(F.lines.map((l, i) => l ? i : -1).filter(i => i >= 0))) {
+    if (used.length >= want) break;
+    const l = F.lines[i], m = shuffle(BUGS).map(f => f(l.c, F.lang)).find(x => x && x !== l.c && !evalLine(l, x, F.lang).ok);
+    if (m) { rows[i] = '    '.repeat(l.i) + m; used.push(i); }
+  }
+  return { text: rows.join('\n'), lines: used };
+}
+function fwInit() {
+  const s = step(); if (!$('.fed')) return;
+  Object.assign(S.st, { fi: 0, txts: {}, ress: {}, dirty: {}, line: 0, panel: 'probs' }, S.carry || {}); delete S.carry;
+  if (s.type === 'fix') { const b = makeBugs(s.files[0]); S.st.txts[0] = b.text; S.st.bugs = b.lines; S.st.fails = 0; }
+  const ta = $('.fed');
+  ta.addEventListener('scroll', () => { $('#fwg').style.transform = `translateY(${-ta.scrollTop}px)`; $('#fwhl').style.transform = `translate(${-ta.scrollLeft}px, ${-ta.scrollTop}px)`; });
+  ['keyup', 'click', 'select'].forEach(ev => ta.addEventListener(ev, () => fwCursor()));
+  fwShow(0); ta.focus({ preventScroll: true });
+}
+function fwShow(i) {
+  const ta = $('.fed'); S.st.fi = i; const F = fwF(), ext = fwName(F).split('.').pop();
+  ta.value = S.st.txts[i] || ''; ta.placeholder = fwName(F) + ' dosyasını buraya baştan sona yaz…'; ta.setAttribute('aria-label', fwName(F) + ' dosyasının içeriği');
+  ta.scrollTop = 0; ta.scrollLeft = 0; ta.dispatchEvent(new Event('scroll')); ta.setSelectionRange(0, 0);
+  $('#fwtitle').textContent = `${fwName(F)} — ${F.root} — Visual Studio Code`;
+  $('#fwcrumb').textContent = fwPath(F).join(' › ');
+  $('#fwlang').textContent = LANGN[ext] || ext;
+  document.querySelectorAll('[data-act="fwtab"]').forEach(b => b.classList.toggle('on', +b.dataset.f === i));
+  fwPanel(); fwProbs(); fwCursor();
+}
+function fwPanel() {
+  const term = S.st.panel === 'term';
+  $('#fwprobs').hidden = term; $('#fwterm').hidden = !term;
+  document.querySelectorAll('[data-act="fwpanel"]').forEach(b => b.classList.toggle('on', (b.dataset.p === 'term') === term));
+}
+function fwSync() {
+  const i = S.st.fi || 0, rows = (S.st.txts[i] || '').split('\n'), R = fwHide() ? null : S.st.ress[i], cur = S.st.line || 0;
+  $('#fwg').innerHTML = rows.map((_, n) => `<div class="${R ? (R.bad[n] ? 'bad' : R.ok[n] ? 'ok' : '') : ''}${R && R.miss[n] ? ' miss' : ''}${n === cur ? ' cur' : ''}">${n + 1}</div>`).join('');
+  $('#fwhl').innerHTML = rows.map((r, n) => `<div class="${n === cur ? 'cur' : ''}">${R && R.bad[n] ? `<span class="wv">${esc(r) || ' '}</span>` : esc(r) || ' '}</div>`).join('');
+  document.querySelectorAll('.tabs [data-act="fwtab"]').forEach(b => { const f = +b.dataset.f, r = S.st.ress[f];
+    b.classList.toggle('dirty', !!S.st.dirty[f]); b.querySelector('.pc').textContent = r && !fwHide() && r.probs.length ? r.probs.length : ''; });
+}
+function fwProbs() {
+  const R = S.st.ress[S.st.fi || 0], n = R ? R.probs.length : 0;
+  $('#fwpc').textContent = n; $('#fwsbp').textContent = '⊗ ' + n;
+  $('#fwprobs').innerHTML = !R ? '<div class="none">Henüz kontrol edilmedi. Ctrl+S ile kaydet ya da KONTROL ET\'e bas.</div>'
+    : !n ? '<div class="none">Sorun yok.</div>'
+    : fwHide() ? `<div class="none">${n} hata var. Yerlerini sen bulacaksın.</div>`
+    : R.probs.map(([ln, m]) => `<button data-act="fwgo" data-n="${ln}"><span class="dot">●</span><span>${esc(m)}</span><span class="where">[Ln ${ln}]</span></button>`).join('');
+}
+function fwCursor() {
+  const ta = $('.fed'); if (!ta) return;
+  const before = ta.value.slice(0, ta.selectionStart), line = before.split('\n').length - 1, col = before.length - before.lastIndexOf('\n');
+  $('#fwpos').textContent = `Ln ${line + 1}, Col ${col}`;
+  S.st.line = line; fwSync(); fwLap();
+}
+function fwInput() {
+  const ta = $('.fed'), i = S.st.fi || 0; S.st.txts[i] = ta.value; S.st.dirty[i] = true; S.st.ress[i] = null;
+  if (S.fb) { S.fb = null; renderFooter(); }
+  fwProbs(); fwCursor();
+}
+function fwCompute(F, text) {
+  const res = compareText(F, text), R = { ok: {}, bad: {}, miss: {}, probs: [] };
+  Object.entries(res.marks).forEach(([n, m]) => { if (m.ok) R.ok[n] = 1; else { R.bad[n] = 1; R.probs.push([+n + 1, m.msg]); } });
+  Object.entries(res.miss).forEach(([n, arr]) => { const at = n === 'end' ? Math.max(0, res.raw.length - 1) : +n; R.miss[at] = 1; arr.forEach(e => R.probs.push([at + 1, (n === 'end' ? 'Dosyanın sonunda eksik satır: ' : 'Bu satırdan önce eksik satır: ') + e.d])); });
+  R.probs.sort((x, y) => x[0] - y[0]);
+  return R;
+}
+function fwCheck(run) {
+  const s = step(), fs = s.files, ta = $('.fed');
+  S.st.txts[S.st.fi || 0] = ta.value;
+  fs.forEach((F, i) => { const t = S.st.txts[i] || ''; S.st.dirty[i] = false;
+    S.st.ress[i] = t.trim() ? fwCompute(F, t) : { ok: {}, bad: {}, miss: {}, probs: [[1, fwName(F) + ' boş. Dosyanın tamamını yaz.']] }; });
+  const tot = fs.reduce((n, F, i) => n + S.st.ress[i].probs.length, 0);
+  if (s.type === 'fix') {
+    if (tot && !run) { S.st.fails = (S.st.fails || 0) + 1; if (S.st.fails >= 2) S.st.reveal = true; loseHeart(); }
+    S.fb = tot ? { kind: 'bad', title: `${tot} hata kaldı`, msg: S.st.reveal ? 'Artık yerleri işaretli: altı dalgalı çizili satırlara ve PROBLEMS paneline bak.' : S.st.fails ? 'Yerlerini söylemiyorum, satır satır oku. Bir yanlış deneme daha olursa yerlerini gösteririm.' : 'Yerlerini söylemiyorum, satır satır oku.' }
+      : { kind: 'ok', title: 'Hepsini buldun!', msg: S.st.reveal ? 'Yerleri gösterildikten sonra düzelttin. Bir dahaki sefere önce kendin bulmayı dene.' : 'Hataları yerlerini görmeden buldun. Gerçek hayatta da derleyici sana önce sadece "hata var" der; satırı bulup nedenini anlamak senin işin.' };
+  } else {
+    const bad = fs.map((F, i) => [F, S.st.ress[i].probs.length]).filter(x => x[1]);
+    S.fb = tot ? { kind: 'bad', title: tot + ' sorun var', msg: (fs.length > 1 ? 'Sorunlu dosyalar: ' + bad.map(([F, n]) => `${esc(fwName(F))} (${n})`).join(', ') + '. ' : '') + 'Altı dalgalı çizili satırlara bak. PROBLEMS panelindeki bir soruna tıklarsan o satıra gidersin; mini ekran da nedenini söyler.' }
+      : { kind: 'ok', title: fs.length > 1 ? 'Bütün dosyalar doğru!' : 'Dosyan doğru!', msg: S.kopyaStep ? 'Bu adımda kopya çektin. Bir sonraki tekrarda o satırları kendin hatırlamayı dene.' : 'Bakmadan yazdın ve satır satır doğru. VS Code\'daki projene de aynısını yazmayı unutma.' };
+  }
+  if (!run) S.st.panel = 'probs';
+  fwPanel(); fwSync(); fwProbs(); fwLap(); renderFooter();
+  return tot;
+}
+/* ▶ Run: dosya doğruysa uygulamanın çıktısını, değilse derleme hatasını göster */
+function fwRun() {
+  const s = step(), tot = fwCheck(true);
+  $('#fwterm').innerHTML = fwRunOut(s, tot); S.st.panel = 'term'; fwPanel();
+}
+function fwRunOut(s, tot) {
+  const fs = s.files, F0 = fs[0], cwd = ROOT + '\\' + F0.root, hide = fwHide();
+  const P = t => `<span class="p">PS ${esc(cwd)}&gt;</span> ${esc(t)}\n`, c = (k, t) => `<span class="${k}">${esc(t)}</span>\n`;
+  const errs = fs.flatMap((F, i) => (S.st.ress[i] || { probs: [] }).probs.map(([ln, m]) => [F, ln, m]));
+  const errLines = pre => hide ? c('e', `${pre}${tot} hata var. Hangi satırda olduklarını burada sen bulacaksın.`) : errs.slice(0, 8).map(([F, ln, m]) => c('e', `${pre}${fwName(F)}:[${ln}] ${m}`)).join('');
+  if (F0.root === 'backend' && fs.some(F => /\.java$/.test(F.file))) {
+    const test = fs.some(F => /Test\.java$/.test(F.file));
+    let o = P(test ? '.\\mvnw.cmd test' : '.\\mvnw.cmd spring-boot:run') + c('d', '[INFO] Scanning for projects...\n[INFO] --- compiler:compile (default-compile) @ bank-api ---');
+    if (tot) return o + c('e', '[ERROR] COMPILATION ERROR :') + errLines('[ERROR] ') + c('e', '[INFO] BUILD FAILURE') + c('d', '\nDerleyici hata varken uygulamayı başlatmaz. PROBLEMS paneline bak, düzelt ve tekrar çalıştır.');
+    if (test) {
+      const n = fs.reduce((a, F) => a + F.lines.filter(x => x && /^@(Test|ParameterizedTest)\b/.test(x.c)).length, 0);
+      return o + c('d', '[INFO] --- surefire:test (default-test) @ bank-api ---\n[INFO]  T E S T S') + fs.filter(F => /Test\.java$/.test(F.file)).map(F => c('d', `[INFO] Running ${F.file.replace(/^src\/test\/java\//, '').replace(/\.java$/, '').replace(/\//g, '.')}`)).join('')
+        + c('o', `[INFO] Tests run: ${n}, Failures: 0, Errors: 0, Skipped: 0\n[INFO] BUILD SUCCESS`) + c('d', '\nYeşil: bütün testler geçti. Bir testi bilerek bozup (ör. beklenen değeri değiştirip) kırmızıyı da görmeyi dene.');
+    }
+    let o2 = o + c('d', ` :: Spring Boot ::\nINFO  Starting BankApiApplication using Java 21\nINFO  Tomcat initialized with port 8080 (http)`);
+    const eps = [];
+    fs.forEach((F, i) => { const t = S.st.txts[i] || ''; const base = (t.match(/@RequestMapping\(\s*"([^"]*)"/) || [, ''])[1];
+      for (const m of t.matchAll(/@(Get|Post|Put|Delete|Patch)Mapping(?:\(\s*(?:value\s*=\s*)?"([^"]*)")?/g)) eps.push(m[1].toUpperCase() + ' ' + (base + (m[2] || '') || '/')); });
+    o2 += c('o', 'INFO  Tomcat started on port 8080 (http)\nINFO  Started BankApiApplication in 2.1 seconds');
+    if (eps.length) o2 += c('w', '\n# Bu dosyadaki uç noktalar (endpoint):\n' + eps.map(e => '#   ' + e).join('\n'));
+    const isReq = x => /curl|Invoke-RestMethod|\birm\b/i.test(x.ghost) && x.ok && x.ok[0] && x.ok[0].out;
+    const cmdsOf = ls => ls.flatMap(l => l.steps).filter(x => x.type === 'terminal').flatMap(x => x.cmds).filter(isReq);
+    const paths = eps.map(e => e.split(' ')[1].replace(/\{[^}]*\}/g, ''));
+    const req = cmdsOf([S.lesson])[0] || (eps.length ? cmdsOf(ALL).find(x => paths.some(p => p.length > 1 && x.ghost.includes(p))) : null);
+    if (req) o2 += c('d', '\n# İkinci terminalden istek atılıyor:') + P(req.ghost) + esc(req.ok[0].out) + '\n';
+    else if (eps.length) o2 += c('d', '\nUygulama çalışıyor. GET uç noktalarını tarayıcıda localhost:8080 adresinde açarak deneyebilirsin.');
+    else o2 += c('d', '\nUygulama çalışıyor. Bu dosya kendi başına bir uç nokta açmıyor; onu kullanan sınıflar çağırınca çalışır.');
+    return o2;
+  }
+  if (F0.root === 'mobile') {
+    let o = P('npx expo start') + c('d', 'Starting Metro Bundler\n› Metro waiting on exp://192.168.1.20:8081');
+    if (tot) return o + c('e', 'Android Bundling failed') + errLines('ERROR  ') + c('d', '\nTelefonda kırmızı hata ekranı görünür. Düzeltip kaydedince ekran kendiliğinden yenilenir.');
+    return o + c('o', `Android Bundled ${400 + (Math.random() * 500 | 0)}ms ${F0.file}`) + c('d', /src\/app\//.test(F0.file) ? '› Telefondaki Expo Go ekranı yenilendi: bu dosya bir ekran (route), adresi dosya adından gelir.' : '› Bu dosya bir ekran değil; onu import eden ekran yenilendi.');
+  }
+  return P('# ' + fwName(F0)) + (tot ? errLines('') : c('o', 'Dosya doğru.')) + c('d', 'Bu dosya tek başına çalıştırılmaz; onu okuyan araç (Maven, Spring, Docker, Git) çalışınca kullanılır.');
+}
+function fwLap() { if (step().type === 'fix') lapFix(); else lapFree(); }
+function lapFree() {
+  const lap = $('#lap'); if (!lap) return;
+  const F = fwF(), rows = (S.st.txts[S.st.fi || 0] || '').split('\n'), L = S.st.line || 0, exp = F.lines.filter(Boolean), typed = rows.filter(isCode);
+  const k = Math.min(rows.slice(0, L).filter(isCode).length, exp.length - 1), ln = exp[k], key = fwKey(k);
+  const ok = exp.map((e, j) => !!typed[j] && evalLine(e, typed[j], F.lang).ok);
+  const map = exp.map((e, j) => `<div class="lr${j === k ? ' cur' : ''}${ok[j] ? ' ok' : ''}" style="--ind:${e.i}">${ok[j] ? esc(typed[j].trim()) : `<span class="bar" style="width:${Math.min(e.c.length, 44)}ch"></span>`}</div>`).join('');
+  const shown = S.st.shown && S.st.shown[key], descOk = S.ghost !== 'none' || (S.st.desc && S.st.desc[key]);
+  const what = shown ? `<pre>${esc(ln.c)}</pre>` : (descOk ? `<p>${esc(ln.d)}</p>` : `<button class="lkop soft" data-act="lapdesc" data-i="${key}">Ne yazılacaktı? Açıklamayı göster</button>`) + KOPBTN(key);
+  const R = S.st.ress[S.st.fi || 0], probs = R ? R.probs.filter(p => p[0] === L + 1) : [];
+  lap.innerHTML = `<div class="lh">NEREYE</div><div class="lpath">${fwPath(F).slice(0, -1).map(esc).join(' › ')} › <b>${esc(fwName(F))}</b></div>
+    <div class="lh">DOSYANIN HARİTASI · ${ok.filter(Boolean).length}/${exp.length} SATIR</div><div class="lmap" id="lmap">${map}</div>
+    ${probs.length ? `<div class="lh">BU SATIRDAKİ SORUN</div>${probs.map(p => `<div class="lprob">${esc(p[1])}</div>`).join('')}` : ''}
+    <div class="lh">KOD SATIRI ${k + 1}/${exp.length} · NE YAZILACAK</div><div class="lwhat">${what}</div>
+    <div class="lh">NEDEN BÖYLE</div><div class="lwhy">${esc(explain(ln))}</div>
+    <div class="lh">NEDEN BU KLASÖRDE</div><div class="lwhy">${whyHtml(fwPath(F))}</div>`;
+  const m = $('#lmap'), c = m.querySelector('.cur'); if (c) m.scrollTop = c.offsetTop - m.clientHeight / 2;
+}
+function lapFix() {
+  const lap = $('#lap'); if (!lap) return;
+  const F = fwF(), R = S.st.ress[0], left = R ? R.probs.length : null, java = F.lang === 'java';
+  const probs = R && !fwHide() ? R.probs.filter(p => p[0] === (S.st.line || 0) + 1) : [];
+  const tips = [java || /\.tsx?$/.test(F.file) ? 'Her ifade <code>;</code> ile bitiyor mu?' : '', 'Her <code>{</code> ve <code>(</code> kapanmış mı?', 'Büyük/küçük harf: sınıf ve tip adları (<code>String</code>, <code>BigDecimal</code>) büyük harfle başlar.', 'İsimlerde eksik harf var mı? Uzun kelimeleri yavaş oku.', java ? 'Anotasyonların başında <code>@</code> var mı? Metin çift tırnakla mı yazılmış?' : ''].filter(Boolean);
+  lap.innerHTML = `<div class="lh">NEREYE</div><div class="lpath">${fwPath(F).slice(0, -1).map(esc).join(' › ')} › <b>${esc(fwName(F))}</b></div>
+    <div class="lh">GÖREV</div><div class="lwhy">Bu dosyada <b>${S.st.bugs.length} hata</b> saklı. ${left == null ? 'Kontrol etmeden önce kendin bulmaya çalış.' : left ? `Son kontrolde ${left} hata kaldı.` : 'Hepsi düzeldi.'}</div>
+    ${probs.length ? `<div class="lh">BU SATIRDAKİ SORUN</div>${probs.map(p => `<div class="lprob">${esc(p[1])}</div>`).join('')}` : ''}
+    <div class="lh">NASIL ARANIR</div><div class="lwhy">${tips.map((t, i) => `<p>${i + 1}. ${t}</p>`).join('')}</div>
+    <div class="lh">NEDEN BU KLASÖRDE</div><div class="lwhy">${whyHtml(fwPath(F))}</div>`;
+}
+function checkSiteFolder() {
+  const s = step();
+  if (s.mode === 'project') {
+    const v = k => ($(`[data-if="${k}"]`).value || '').trim(), dep = i => $(`[data-dep="${i}"]`).checked;
+    const R = [
+      { ok: v('project') === 'Maven', label: 'Project: Maven', msg: v('project') ? 'Gradle başka dosyalar üretir (build.gradle, gradlew). Bu derslerde pom.xml ve mvnw kullanıyoruz.' : 'Project seçilmedi.' },
+      { ok: v('lang') === 'Java', label: 'Language: Java', msg: 'Backend\'i Java ile yazıyoruz.' },
+      { ok: v('boot') === 'x.y.z (kararlı)', label: 'Spring Boot: kararlı sürüm', msg: v('boot') ? 'SNAPSHOT ve M (milestone) sürümleri henüz bitmemiş sürümlerdir. Şirkette de kararlı sürüm seçilir.' : 'Spring Boot sürümü seçilmedi.' },
+      { ok: v('java') === '21', label: 'Java: 21', msg: 'Bu projede Java 21 kullanıyoruz (uzun süre desteklenen LTS sürüm).' },
+      { ok: v('group') === 'com.ellekod', label: 'Group: com.ellekod', msg: v('group') ? `"${v('group')}" yazdın. Group şirketin alan adının tersidir, bu projede com.ellekod.` : 'Group boş.' },
+      { ok: v('artifact') === 'bank-api', label: 'Artifact: bank-api', msg: v('artifact') ? `"${v('artifact')}" yazdın. Artifact projenin adıdır: bank-api.` : 'Artifact boş.' },
+      { ok: v('pkg') === 'com.ellekod.bankapi', label: 'Package name: com.ellekod.bankapi', msg: v('pkg') === 'com.ellekod.bank-api' ? 'Java paket adında tire (-) olamaz. Initializr tireyi siler: bank-api → bankapi.' : 'Paket adı Group + nokta + Artifact\'tan oluşur. Ama Java paket adında tire olamaz, Initializr onu siler.' },
+      { ok: v('packaging') === 'Jar', label: 'Packaging: Jar', msg: 'Spring Boot uygulaması kendi sunucusuyla tek bir jar olarak çalışır. War, ayrı bir sunucuya (Tomcat) yüklemek içindir.' },
+      { ok: v('config') === 'Properties', soft: true, label: 'Configuration: Properties', msg: 'YAML da çalışır, ama dersler application.properties dosyasını kullanıyor.' },
+      { ok: dep(0), label: 'Spring Web eklendi', msg: 'Spring Web olmadan @RestController ve gömülü sunucu yok, /api/health çalışmaz.' },
+      { ok: dep(1), soft: true, label: 'Spring Boot DevTools eklendi', msg: 'Zorunlu değil, ama kaydettiğinde uygulama kendiliğinden yeniden başlar.' },
+    ];
+    if (dep(2)) R.push({ ok: false, label: 'Spring Data JPA şimdilik fazla', msg: 'JPA bir veritabanı ister. Şimdi eklersen uygulama veritabanı bulamayıp başlamaz. Ünite 5\'te ekleyeceğiz.' });
+    if (dep(3)) R.push({ ok: false, label: 'Spring Security şimdilik fazla', msg: 'Security eklersen her endpoint şifre ister ve /api/health 401 döner. Güvenlik ünitesinde ekleyeceğiz.' });
+    if (dep(4)) R.push({ ok: false, label: 'Lombok şimdilik fazla', msg: 'Getter\'ları önce elle yazacaksın. Lombok\'un ne ürettiğini bildikten sonra ekleriz.' });
+    $('#fres').innerHTML = checksHtml(R);
+    S.fb = R.every(r => r.ok || r.soft) ? { kind: 'ok', title: 'Ayarlar doğru', msg: 'Gerçekte de aynı ayarlarla GENERATE\'e basıp zip\'i backend klasörüne açacaksın.' } : { kind: 'bad', title: 'Düzeltilecek ayar var', msg: 'Kırmızı satırlardaki açıklamaya göre formu düzelt ve tekrar kontrol et.' };
+    return renderFooter();
+  }
+  return fwCheck();
+}
+document.addEventListener('input', e => { if (S && e.target.matches('.fed')) fwInput(); });
+document.addEventListener('keydown', e => {
+  if (!S || !e.target.matches('.fed')) return;
+  const t = e.target, v = t.value, a = t.selectionStart, z = t.selectionEnd, mod = e.ctrlKey || e.metaKey;
+  const ls = v.lastIndexOf('\n', a - 1) + 1, line = v.slice(ls, a), ind = line.match(/^ */)[0];
+  if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); if (!(S.fb && S.fb.kind === 'ok')) fwCheck(); return; }
+  if (e.key === 'F5') { e.preventDefault(); return fwRun(); }
+  if (mod && e.key === 'Enter') { e.preventDefault(); return mainAction(); }
+  if (mod || e.altKey) return;
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    const open = /[{(\[]\s*$/.test(line), ins = '\n' + ind + (open ? '    ' : '');
+    t.setRangeText(ins + (open && /^[}\])]/.test(v.slice(z)) ? '\n' + ind : ''), a, z, 'start');
+    t.selectionStart = t.selectionEnd = a + ins.length; return fwInput();
+  }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    if (e.shiftKey) { const n = Math.min(4, (v.slice(ls).match(/^ */)[0]).length); if (n) t.setRangeText('', ls, ls + n, 'preserve'); }
+    else t.setRangeText('    ', a, z, 'end');
+    return fwInput();
+  }
+  if ((e.key === '}' || e.key === ')' || e.key === ']') && a === z && /^ {4,}$/.test(line)) { e.preventDefault(); t.setRangeText(e.key, a - 4, a, 'end'); return fwInput(); }
+  if (e.key === 'Backspace' && a === z && /^ {4,}$/.test(line) && line.length % 4 === 0) { e.preventDefault(); t.setRangeText('', a - 4, a, 'end'); return fwInput(); }
+});
 document.addEventListener('change', async e => {
   const t = e.target;
   if (!S) return;
@@ -1772,6 +2223,21 @@ document.addEventListener('click', e => {
   if (a === 'next') mainAction();
   if (a === 'hint') hint();
   if (a === 'pickdir') $('[data-dir]')?.click();
+  if (a === 'ftab' && S) { P.ftab = b.dataset.t; save(); S.carry = S.st.txts ? { txts: S.st.txts } : S.carry; renderLesson(); }
+  if (a === 'fwtab' && S) fwShow(+b.dataset.f);
+  if (a === 'fwrun' && S) fwRun();
+  if (a === 'fwpanel' && S) { S.st.panel = b.dataset.p; fwPanel(); }
+  if (a === 'lapkop' && S) {
+    const i = b.dataset.i; S.st.shown = S.st.shown || {}; S.st.shown[i] = 1;
+    if (!S.st['k' + i]) { S.st['k' + i] = 1; S.kopya++; S.kopyaStep = true; }
+    if (step().type === 'code') lapCode(+i); else lapFree();
+  }
+  if (a === 'lapdesc' && S) { S.st.desc = S.st.desc || {}; S.st.desc[b.dataset.i] = 1; lapFree(); }
+  if (a === 'fwgo' && S) {
+    const ta = $('.fed'), n = +b.dataset.n, rows = ta.value.split('\n'), off = rows.slice(0, n - 1).reduce((x, r) => x + r.length + 1, 0);
+    ta.focus(); ta.setSelectionRange(off, off); ta.scrollTop = Math.max(0, (n - 4) * 22); fwCursor();
+  }
+  if (a === 'skip' && S) next();
   if (a === 'sel') { S.st.creating = null; S.st.sel = b.dataset.p; renderTree(); }
   if (a === 'newfile' || a === 'newfolder') { S.st.creating = a === 'newfile' ? 'file' : 'folder'; renderTree(); }
   if (a === 'del') delItem(b.dataset.p);
@@ -1791,7 +2257,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (!S || e.target.matches('input, textarea')) return;
   const s = step();
-  if (s.type === 'quiz' && /^[1-4]$/.test(e.key)) { const btn = document.querySelectorAll('.opt')[+e.key - 1]; if (btn && !btn.disabled) pick(+e.key - 1); }
+  if (s.type === 'quiz' && /^([1-5]|[a-eA-E])$/.test(e.key)) { const k = /\d/.test(e.key) ? +e.key - 1 : 'abcde'.indexOf(e.key.toLowerCase()), btn = document.querySelectorAll('.opt')[k]; if (btn && !btn.disabled) pick(k); }
   if (e.key === 'Enter' && !e.target.matches('button')) { e.preventDefault(); if (s.type === 'info') next(); else mainAction(); }
 });
 
